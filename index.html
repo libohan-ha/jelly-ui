@@ -1,0 +1,1670 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#ffffff" />
+    <title>Jelly UI · 八个可以捏一捏的弹性控件</title>
+    <meta
+      name="description"
+      content="试试拉动摇杆、拨动日期或长按计数键。八个用原生 JavaScript 实现的弹性控件，打开即玩。"
+    />
+    <meta property="og:title" content="Jelly UI · 弹性控件游乐场" />
+    <meta
+      property="og:description"
+      content="Eight spring-driven interactions in one HTML file. Press, drag and let go."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="https://libohan-ha.github.io/jelly-ui/assets/cover.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='2' y='2' width='60' height='60' rx='22' fill='%23f37a84'/%3E%3Cpath d='M21 20v6m22-6v6M20 38q12 15 24 0' stroke='white' fill='none' stroke-width='6' stroke-linecap='round'/%3E%3C/svg%3E"
+    />
+    <!-- Independent, unofficial implementation inspired by ゆいどっと (@yu1dot).
+     Reference: https://x.com/yu1dot/status/2120825584947487170
+     Source and MIT license: https://github.com/libohan-ha/jelly-ui -->
+    <style>
+      :root {
+        --ink: #292929;
+        --deep: #171717;
+        --paper: #fff;
+        --tile: #f2f2f2;
+        --soft: #dcdcdc;
+        --w: min(92vw, 1580px, max(900px, 171svh));
+        --gap: calc(var(--w)/51);
+        --col: calc((var(--w) - 3 * var(--gap)) / 4);
+        --caption: max(12px, calc(0.057 * var(--col)));
+        --detail: max(11px, calc(0.05 * var(--col)));
+        --medium: max(12px, calc(0.071 * var(--col)));
+        --large: calc(0.115 * var(--col));
+        color-scheme: light;
+        scrollbar-color: #bdbdbd white;
+      }
+      * {
+        box-sizing: border-box;
+        -webkit-tap-highlight-color: transparent;
+      }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        min-height: 100svh;
+        display: grid;
+        place-items: center;
+        background: var(--paper);
+        color: var(--ink);
+        font-family: 'Segoe UI', 'PingFang SC', system-ui, sans-serif;
+        font-size: var(--caption);
+        font-weight: 700;
+        line-height: 1.15;
+        user-select: none;
+        -webkit-user-select: none;
+        touch-action: manipulation;
+      }
+      button {
+        position: relative;
+        display: grid;
+        place-items: center;
+        flex: none;
+        color: inherit;
+        font: inherit;
+        letter-spacing: inherit;
+        background: none;
+        border: none;
+        border-radius: 1em;
+        margin: 0;
+        padding: 0;
+        cursor: pointer;
+        outline-offset: 3px;
+        touch-action: none;
+      }
+      button:focus-visible {
+        outline: 2px dashed var(--ink);
+      }
+      button:active {
+        cursor: grabbing;
+      }
+      svg {
+        display: block;
+        width: 100%;
+        height: 100%;
+        fill: none;
+        stroke: currentColor;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        pointer-events: none;
+        overflow: visible;
+      }
+      h1,
+      h2 {
+        margin: 0;
+        font: inherit;
+      }
+      .frame {
+        width: var(--w);
+        padding-block: calc(0.055 * var(--col));
+      }
+      header,
+      footer {
+        position: relative;
+        display: grid;
+        place-items: center;
+        height: calc(0.34 * var(--col));
+      }
+      h1 {
+        width: calc(0.785 * var(--col));
+        z-index: 2;
+        position: absolute;
+        bottom: calc(-0.104 * var(--col));
+        pointer-events: none;
+        transform: rotate(-4deg);
+      }
+      h1 svg {
+        height: auto;
+      }
+      main {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        grid-template-areas: 'signals tabs transfer analog' 'date radios letters counter';
+        gap: var(--gap);
+      }
+      section {
+        position: relative;
+        isolation: isolate;
+        container-type: inline-size;
+        background: var(--tile);
+        border-radius: 17.5% / 23.66%;
+        aspect-ratio: 480/355;
+        min-width: 0;
+      }
+      section h2,
+      #play {
+        font-size: var(--caption);
+        letter-spacing: 0.07em;
+        font-weight: 750;
+      }
+      section h2 {
+        position: absolute;
+        inset: auto 0 11.3%;
+        transform: translateY(50%);
+        text-align: center;
+        pointer-events: none;
+      }
+      .row {
+        position: absolute;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        inset: 0 0 0;
+        height: 100%;
+      }
+      #signals {
+        grid-area: signals;
+      }
+      #tabs {
+        grid-area: tabs;
+        overflow: hidden;
+      }
+      #date {
+        grid-area: date;
+        overflow: hidden;
+      }
+      #radios {
+        grid-area: radios;
+      }
+      #transfer {
+        grid-area: transfer;
+      }
+      #analog {
+        grid-area: analog;
+      }
+      #letters {
+        grid-area: letters;
+      }
+      #counter {
+        grid-area: counter;
+      }
+      #signals .row {
+        inset: 1.5% 6.8% auto;
+        height: 100%;
+        pointer-events: none;
+      }
+      .lamp {
+        width: 33.333%;
+        aspect-ratio: 1;
+        pointer-events: auto;
+        border-radius: 50%;
+      }
+      .lamp i,
+      .lamp svg {
+        position: absolute;
+        pointer-events: none;
+      }
+      .lamp i {
+        width: 61.5%;
+        aspect-ratio: 1;
+        border-radius: 50%;
+        background: var(--lamp);
+      }
+      .lamp svg {
+        width: 39%;
+        height: auto;
+        stroke-width: 13;
+        stroke: white;
+      }
+      .lamp:first-child {
+        --lamp: #f37a84;
+      }
+      .lamp:nth-child(2) {
+        --lamp: #f0c562;
+      }
+      .lamp:last-child {
+        --lamp: #79e0ae;
+      }
+      #tabs::before {
+        content: '';
+        position: absolute;
+        inset: 62.2% 0 0;
+        background: var(--soft);
+      }
+      .tabline {
+        position: absolute;
+        display: flex;
+        align-items: flex-end;
+        top: 28%;
+        left: 2.5%;
+        width: 97.5%;
+        height: 34.4%;
+        font-size: var(--detail);
+      }
+      #strip {
+        display: flex;
+        align-items: flex-end;
+        position: relative;
+        height: 100%;
+        max-width: 86.7%;
+        overflow: hidden;
+        flex: 0 1 auto;
+        scrollbar-width: none;
+      }
+      .tab {
+        position: relative;
+        display: flex;
+        align-items: stretch;
+        height: 60%;
+        width: 42cqw;
+        flex: 0 0 auto;
+        color: #686868;
+        transition: color 0.15s;
+      }
+      .tab.chosen {
+        color: var(--ink);
+      }
+      .tab button:focus-visible {
+        outline-offset: -3px;
+      }
+      .tab [role='tab'] {
+        flex: 1;
+        text-align: left;
+        justify-items: start;
+        padding-left: 5cqw;
+        white-space: nowrap;
+      }
+      .tab .close,
+      #add {
+        width: 12cqw;
+        flex: none;
+      }
+      .tab .close svg {
+        width: 4.2cqw;
+        height: auto;
+        stroke-width: 4;
+      }
+      #add {
+        height: 60%;
+        width: 13cqw;
+      }
+      #add svg {
+        width: 4.6cqw;
+        height: auto;
+        stroke-width: 3.8;
+      }
+      .tab .close:before,
+      #add:before {
+        position: absolute;
+        content: '';
+        background: #0000;
+        border-radius: 50%;
+        width: 8cqw;
+        aspect-ratio: 1;
+        transition: background 0.16s;
+      }
+      #cap {
+        position: absolute;
+        bottom: -1px;
+        left: 0;
+        width: 42cqw;
+        height: calc(60% + 1px);
+        background: var(--soft);
+        border-radius: 5.8cqw 5.8cqw 0 0;
+        transform-origin: 50% 100%;
+        pointer-events: none;
+      }
+      #date .reel {
+        top: 51.5%;
+      }
+      .reel {
+        position: absolute;
+        display: flex;
+        align-items: center;
+        left: 0;
+        right: 0;
+        top: 50%;
+        height: 54%;
+        transform: translateY(-50%);
+        touch-action: none;
+        cursor: grab;
+        letter-spacing: 0;
+      }
+      .reel:active,
+      .reel button:active {
+        cursor: grabbing;
+      }
+      .reel button {
+        flex: 1;
+        height: 100%;
+        z-index: 1;
+        cursor: grab;
+        border-radius: 50%;
+        outline-offset: -4px;
+      }
+      .reel button:focus-visible {
+        outline-color: #707070;
+      }
+      .window,
+      .strip-text {
+        position: absolute;
+        pointer-events: none;
+        top: 50%;
+        translate: -50% -50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        left: 50%;
+        width: 34%;
+        aspect-ratio: 1;
+      }
+      .window {
+        overflow: hidden;
+        color: white;
+        background: var(--ink);
+        border-radius: 50%;
+      }
+      .strip-text {
+        width: 33.3333%;
+        color: #6d6d6d;
+      }
+      .reel b {
+        position: absolute;
+        display: flex;
+        align-items: baseline;
+        justify-content: center;
+        line-height: 1;
+        font-family: 'Segoe UI', Arial, sans-serif;
+        font-weight: 800;
+        font-size: var(--large);
+        font-variant-numeric: tabular-nums;
+        letter-spacing: -0.03em;
+        -webkit-text-stroke: 0.22cqw currentColor;
+        white-space: nowrap;
+      }
+      .reel small {
+        font:
+          500 var(--detail)/1 system-ui,
+          sans-serif;
+        margin-left: 1cqw;
+        -webkit-text-stroke: 0;
+      }
+      #letters .window {
+        width: 19.6%;
+        left: 16.25%;
+      }
+      #letters .window:nth-of-type(2) {
+        width: 35.2%;
+        left: 50%;
+      }
+      #letters .window:nth-of-type(3) {
+        left: 83.75%;
+      }
+      #letters b {
+        -webkit-text-stroke: 0.12cqw currentColor;
+      }
+      #radios .row {
+        top: -1.25%;
+        gap: 1%;
+      }
+      #radios button {
+        width: 47%;
+        height: 27%;
+        gap: 6%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: var(--medium);
+        border-radius: 3.4cqw;
+        white-space: nowrap;
+      }
+      #radios button:before {
+        position: absolute;
+        content: '';
+        inset: 0;
+        border-radius: inherit;
+        transition: background 0.17s;
+      }
+      .ring {
+        position: relative;
+        display: grid;
+        place-items: center;
+        width: 22.7%;
+        aspect-ratio: 1;
+        border-radius: 50%;
+        color: #858585;
+        background: currentColor;
+      }
+      .ring:before,
+      .ring i {
+        position: absolute;
+        content: '';
+        width: 76%;
+        background: var(--tile);
+        border-radius: 50%;
+        aspect-ratio: 1;
+      }
+      .ring:before {
+        width: calc(var(--hole, 0.76) * 100%);
+      }
+      .ring i {
+        width: 45%;
+        background: currentColor;
+      }
+      #radios span {
+        position: relative;
+      }
+      #transfer .row {
+        gap: 7.1%;
+        top: -3.75%;
+      }
+      #transfer button {
+        width: 36.5%;
+        aspect-ratio: 1;
+        display: grid;
+        place-items: center;
+        border-radius: 24%;
+      }
+      .keycap {
+        width: 100%;
+        height: 100%;
+        border-radius: inherit;
+        background: white;
+        position: absolute;
+        pointer-events: none;
+      }
+      #transfer svg {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        stroke-width: 13;
+        pointer-events: none;
+      }
+      #analog {
+        touch-action: pan-y;
+      }
+      #stick {
+        position: absolute;
+        left: 50%;
+        top: 47.6%;
+        translate: -50% -50%;
+        width: 50%;
+        aspect-ratio: 1;
+        border-radius: 50%;
+        cursor: grab;
+        touch-action: none;
+      }
+      #stick:active {
+        cursor: grabbing;
+      }
+      #stick i {
+        pointer-events: none;
+        position: absolute;
+        aspect-ratio: 1;
+        border-radius: 50%;
+      }
+      .socket {
+        width: 79%;
+        background: var(--soft);
+      }
+      #stick .gel {
+        width: 60%;
+        background: var(--soft);
+      }
+      .knob {
+        width: 51.5%;
+        background: var(--ink);
+        border: 2.8cqw solid var(--deep);
+      }
+      #counter .row {
+        gap: 15%;
+        top: -2.4%;
+      }
+      #counter button {
+        position: relative;
+        width: 29.9%;
+        aspect-ratio: 1/1.21;
+        border-radius: 8cqw;
+        align-items: start;
+      }
+      #counter button:before {
+        position: absolute;
+        content: '';
+        width: 100%;
+        top: 16%;
+        bottom: 0;
+        border-radius: inherit;
+        background: var(--deep);
+      }
+      .key {
+        position: absolute;
+        top: 0;
+        width: 100%;
+        aspect-ratio: 1;
+        background: var(--ink);
+        border-radius: inherit;
+        display: grid;
+        place-items: center;
+        color: white;
+        pointer-events: none;
+      }
+      .key svg {
+        width: 49%;
+        height: auto;
+        stroke-width: 12;
+      }
+      output {
+        position: absolute;
+        font:
+          750 var(--medium)/1 'Segoe UI',
+          Arial,
+          sans-serif;
+        font-variant-numeric: tabular-nums;
+        letter-spacing: -0.03em;
+        min-width: 10%;
+        text-align: center;
+        pointer-events: none;
+      }
+      footer {
+        height: calc(0.35 * var(--col));
+      }
+      .source {
+        display: flex;
+        align-items: center;
+        gap: 0.38em;
+        position: absolute;
+        left: 0;
+        color: var(--ink);
+        text-decoration: none;
+        min-height: 42px;
+        outline-offset: 3px;
+      }
+      .source svg {
+        width: 0.92em;
+        height: 0.92em;
+        stroke-width: 3.8;
+        transition: transform 0.24s cubic-bezier(0.2, 1.85, 0.4, 1);
+      }
+      .source:is(:hover, :focus-visible) svg {
+        transform: translate(15%, -15%);
+      }
+      #play {
+        position: absolute;
+        right: 0;
+        display: flex;
+        gap: 0.52em;
+        align-items: center;
+        min-height: 42px;
+        touch-action: manipulation;
+        letter-spacing: 0.06em;
+      }
+      #play svg {
+        width: 0.93em;
+        height: 0.93em;
+        fill: var(--ink);
+        stroke-width: 3.5;
+        transition: transform 0.3s cubic-bezier(0.2, 2, 0.4, 1);
+      }
+      #play .stop,
+      #play[aria-pressed='true'] .start {
+        display: none;
+      }
+      #play[aria-pressed='true'] .stop {
+        display: block;
+      }
+      #play:active svg {
+        transform: scale(0.65, 1.1);
+      }
+      .pet {
+        position: absolute;
+        width: calc(0.39 * var(--col));
+        align-self: end;
+        bottom: 0;
+        cursor: pointer;
+        transform-origin: 50% 90%;
+        transition: transform 0.35s cubic-bezier(0.2, 1.8, 0.45, 1);
+      }
+      .pet svg {
+        height: auto;
+        stroke-width: 11;
+      }
+      .eyes {
+        transform-origin: 44% 55%;
+        animation: blink 5.4s infinite;
+      }
+      @keyframes blink {
+        0%,
+        43%,
+        46%,
+        100% {
+          transform: scaleY(1);
+        }
+        44.5% {
+          transform: scaleY(0.1);
+        }
+      }
+      @media (hover: hover) {
+        .tab .close:hover:before,
+        #add:hover:before {
+          background: #0000000e;
+        }
+        #radios button:hover:before {
+          background: #00000009;
+        }
+        #play:hover svg {
+          transform: scale(1.16);
+        }
+        .pet:hover {
+          transform: scale(1.05, 0.94) rotate(-5deg);
+        }
+      }
+      @media (max-width: 720px), (max-width: 980px) and (orientation: portrait) {
+        :root {
+          --w: min(93vw, 685px, max(350px, 49.5svh));
+          --gap: calc(var(--w)/25);
+          --col: calc((var(--w) - var(--gap)) / 2);
+        }
+        main {
+          grid-template-columns: repeat(2, 1fr);
+          grid-template-areas: 'signals tabs' 'date radios' 'transfer analog' 'letters counter';
+        }
+        header {
+          height: calc(0.37 * var(--col));
+        }
+        footer {
+          height: calc(0.44 * var(--col));
+        }
+        #play {
+          min-height: 40px;
+        }
+        #strip {
+          max-width: 85.5%;
+        }
+        .tab {
+          width: 41.6cqw;
+        }
+        #cap {
+          width: 41.6cqw;
+        }
+        .tab [role='tab'] {
+          padding-left: 3.4cqw;
+        }
+        .tab .close,
+        #add {
+          width: 13.4cqw;
+        }
+        .tab .close svg {
+          width: max(9px, 4.5cqw);
+        }
+        #add svg {
+          width: max(11px, 5cqw);
+        }
+      }
+      @media (max-width: 480px) {
+        #radios .row {
+          gap: 0;
+        }
+        #radios button {
+          width: 49%;
+          gap: 5%;
+        }
+        .ring {
+          width: 24%;
+        }
+        .tabline {
+          height: 39%;
+          top: 23.4%;
+        }
+        .tab [role='tab'] {
+          padding-left: 3cqw;
+        }
+        .tab .close {
+          width: 14.5cqw;
+        }
+        #play {
+          font-size: var(--caption);
+        }
+        .reel small {
+          margin-left: 0.55cqw;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          animation: none !important;
+          transition: none !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="frame">
+      <header>
+        <h1 aria-label="Jelly，弹性界面互动演示">
+          <svg viewBox="0 0 370 165" aria-hidden="true">
+            <defs>
+              <g id="script" stroke-width="12.5">
+                <path
+                  d="M37 52C17 59 17 36 42 24Q66 13 99 18C88 55 62 144 29 140C7 137 12 114 39 99C65 85 102 83 128 67C158 47 143 31 126 44C102 63 106 93 132 92C167 91 211 25 193 14C180 6 156 91 188 91C218 91 262 20 241 14C228 10 207 91 237 91Q255 92 273 54C252 119 302 86 319 51C311 85 283 164 256 150C237 138 286 109 312 96Q333 86 350 64"
+                />
+                <path d="M348 111h.1" stroke-width="20" />
+              </g>
+            </defs>
+            <use href="#script" stroke="white" stroke-width="36" style="filter: drop-shadow(0 9px 0 white)" />
+            <path
+              d="M18 119Q23 153 49 125L76 91M253 145Q263 164 285 123M348 111h.1"
+              stroke="white"
+              stroke-width="53"
+            />
+            <use href="#script" />
+          </svg>
+        </h1>
+      </header>
+      <main aria-label="八种弹性控件">
+        <section id="signals" aria-label="信号灯">
+          <div class="row">
+            <button class="lamp" aria-label="红灯" aria-pressed="false">
+              <i></i><svg viewBox="0 0 54 54"><path d="M12 12L42 42M42 12L12 42" /></svg>
+            </button>
+            <button class="lamp" aria-label="黄灯" aria-pressed="true">
+              <i></i><svg viewBox="0 0 54 54"><path d="M6 27H48" /></svg>
+            </button>
+            <button class="lamp" aria-label="绿灯" aria-pressed="false">
+              <i></i
+              ><svg viewBox="0 0 54 54">
+                <path d="M8 8H35L8 35ZM46 46H19L46 19Z" fill="white" stroke="none" />
+              </svg>
+            </button>
+          </div>
+          <h2>信号灯</h2>
+        </section>
+        <section id="tabs" aria-label="标签页">
+          <div class="tabline">
+            <div id="strip" role="tablist" aria-label="切换标签"><div id="cap"></div></div>
+            <button id="add" aria-label="新建标签页">
+              <svg viewBox="0 0 22 22"><path d="M11 3V19M3 11H19" /></svg>
+            </button>
+          </div>
+          <h2>标签页</h2>
+        </section>
+        <section id="date" aria-label="日期选择">
+          <div class="reel" role="group" aria-label="点击或左右拖动日期">
+            <div class="strip-text" aria-hidden="true"></div>
+            <div class="window" aria-hidden="true"></div>
+          </div>
+          <h2>日期选择</h2>
+        </section>
+        <section id="radios" aria-label="单选按钮">
+          <div class="row" role="radiogroup" aria-label="选择一个选项">
+            <button role="radio" aria-checked="true">
+              <i class="ring"><i></i></i><span>选项 A</span>
+            </button>
+            <button role="radio" aria-checked="false">
+              <i class="ring"><i></i></i><span>选项 B</span>
+            </button>
+          </div>
+          <h2>单选按钮</h2>
+        </section>
+        <section id="transfer" aria-label="下载与上传动效演示">
+          <div class="row">
+            <button aria-label="演示下载">
+              <i class="keycap"></i
+              ><svg viewBox="0 0 176 176">
+                <path d="M88 48V97M70 79L88 97L106 79" />
+                <path d="M45 106V128H131V106" />
+              </svg>
+            </button>
+            <button aria-label="演示上传">
+              <i class="keycap"></i
+              ><svg viewBox="0 0 176 176">
+                <path d="M88 100V51M70 69L88 51L106 69" />
+                <path d="M45 128H131" />
+              </svg>
+            </button>
+          </div>
+          <h2>下载与上传</h2>
+        </section>
+        <section id="analog" aria-label="模拟摇杆">
+          <button id="stick" aria-label="模拟摇杆，居中">
+            <i class="socket"></i><i class="gel"></i><i class="knob"></i>
+          </button>
+          <h2>模拟摇杆</h2>
+        </section>
+        <section id="letters" aria-label="字母指示器">
+          <div class="reel" role="group" aria-label="点击或左右拖动字母">
+            <div class="window" aria-hidden="true"></div>
+            <div class="window" aria-hidden="true"></div>
+            <div class="window" aria-hidden="true"></div>
+          </div>
+          <h2>字母指示器</h2>
+        </section>
+        <section id="counter" aria-label="加减计数">
+          <div class="row">
+            <button id="minus" aria-label="减一">
+              <span class="key"
+                ><svg viewBox="0 0 72 72"><path d="M8 36H64" /></svg
+              ></span>
+            </button>
+            <output aria-label="当前计数">0</output>
+            <button id="plus" aria-label="加一">
+              <span class="key"
+                ><svg viewBox="0 0 72 72"><path d="M8 36H64M36 8V64" /></svg
+              ></span>
+            </button>
+          </div>
+          <h2>加减计数</h2>
+        </section>
+      </main>
+      <footer>
+        <a
+          class="source"
+          href="https://github.com/libohan-ha/jelly-ui"
+          aria-label="在 GitHub 查看源代码"
+          target="_blank"
+          rel="noopener noreferrer"
+          >GitHub<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5H19V18" /></svg
+        ></a>
+        <button class="pet" aria-label="让小兔跳起来">
+          <svg viewBox="0 0 188 145">
+            <path
+              d="M49 69C20 64 7 83 14 96Q22 110 42 95M60 56C75 5 99 2 99 25Q99 37 89 51Q97 50 106 52C125 0 156 4 148 30Q144 43 132 59C173 85 170 129 125 131H70C25 131 22 88 60 56Z"
+            />
+            <path d="M88 106q9 10 18 0" stroke-width="7" />
+            <g class="eyes"><path stroke-width="12" d="M73 84v6M119 84v6" /></g>
+          </svg>
+        </button>
+        <button id="play" aria-pressed="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path class="start" d="M5 3L20 12L5 21Z" />
+            <rect class="stop" x="4" y="4" width="16" height="16" rx="2" /></svg
+          ><span>播放演示</span>
+        </button>
+      </footer>
+    </div>
+    <script>
+      'use strict';
+      const $ = (s, root = document) => root.querySelector(s);
+      const $$ = (s, root = document) => Array.from(root.querySelectorAll(s));
+      const clamp = (n, lo, hi) => Math.min(hi, Math.max(lo, n));
+      const wrap = (n, m) => ((n % m) + m) % m;
+      const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+      const tr = (x = 0, y = 0, sx = 1, sy = sx, angle = 0) =>
+        `translate(${x}px,${y}px) rotate(${angle}deg) scale(${sx},${sy})`;
+
+      // Each control owns a group of damped oscillators. Only moving groups request frames.
+      const live = new Set();
+      let frame = 0,
+        previous = 0;
+      function tick(now) {
+        const dt = previous ? Math.min(0.05, (now - previous) / 1000) : 1 / 60;
+        previous = now;
+        const count = Math.max(1, Math.ceil(dt * 150)),
+          h = dt / count;
+        for (const group of live) {
+          let busy = false;
+          for (const s of group.axes) {
+            for (let n = 0; n < count; n++) {
+              s.v += ((s.goal - s.x) * s.k - s.v * s.d) * h;
+              s.x += s.v * h;
+            }
+            if (reduce.matches || (Math.abs(s.v) < 0.005 && Math.abs(s.goal - s.x) < 0.0005)) {
+              s.x = s.goal;
+              s.v = 0;
+            } else busy = true;
+          }
+          group.draw();
+          if (!busy) live.delete(group);
+        }
+        frame = live.size ? requestAnimationFrame(tick) : 0;
+        if (!frame) previous = 0;
+      }
+      function motion(draw) {
+        const group = { axes: [], draw };
+        function wake() {
+          live.add(group);
+          if (!frame) frame = requestAnimationFrame(tick);
+        }
+        return (x = 0, k = 465, d = 21) => {
+          const axis = {
+            x,
+            goal: x,
+            v: 0,
+            k,
+            d,
+            to(value, velocity) {
+              this.goal = value;
+              if (velocity !== undefined) this.v = velocity;
+              wake();
+            },
+            set(value) {
+              this.x = this.goal = value;
+              this.v = 0;
+              wake();
+            },
+            kick(velocity) {
+              this.v = velocity;
+              wake();
+            },
+          };
+          group.axes.push(axis);
+          return axis;
+        };
+      }
+
+      // Capture follows a drag even outside the tile. Native keyboard / AT clicks use tap().
+      const cancels = new Set();
+      function gesture(el, fn) {
+        let drag = null;
+        const delta = (e) => ({ x: e.clientX - drag.x, y: e.clientY - drag.y, px: e.clientX, py: e.clientY });
+        function finish(e, cancel) {
+          if (!drag || (e && e.pointerId !== drag.id)) return;
+          const end = e ? delta(e) : { x: 0, y: 0 },
+            id = drag.id;
+          drag = null;
+          cancels.delete(abort);
+          if (el.hasPointerCapture(id)) el.releasePointerCapture(id);
+          fn.up?.(end, cancel);
+        }
+        const abort = () => finish(null, true);
+        el.addEventListener('pointerdown', (e) => {
+          if (drag || e.button !== 0 || !e.isPrimary) return;
+          el.setPointerCapture(e.pointerId);
+          drag = { x: e.clientX, y: e.clientY, id: e.pointerId };
+          cancels.add(abort);
+          fn.down?.(delta(e));
+        });
+        el.addEventListener('pointermove', (e) => {
+          if (drag && drag.id === e.pointerId) fn.move?.(delta(e));
+        });
+        el.addEventListener('pointerup', (e) => finish(e, false));
+        for (const type of ['pointercancel', 'lostpointercapture'])
+          el.addEventListener(type, (e) => finish(e, true));
+        el.addEventListener('click', (e) => {
+          if (e.detail === 0) fn.tap?.();
+        });
+        el.addEventListener('dragstart', (e) => e.preventDefault());
+      }
+      window.addEventListener('blur', () => {
+        for (const cancel of cancels) cancel();
+      });
+      function arrows(button, fn) {
+        button.addEventListener('keydown', (e) => {
+          const dir = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: 1, ArrowDown: -1 }[e.key];
+          if (dir) {
+            e.preventDefault();
+            fn(dir);
+          }
+        });
+      }
+
+      // Both choice groups scrub across stable hit targets; the ink moves independently.
+      function choices(selector, isLight) {
+        const nodes = $$(selector);
+        let selected = isLight ? 1 : 0;
+        const bodies = nodes.map((node, i) => {
+          const shape = $('i', node),
+            mark = $(isLight ? 'svg' : 'i i', node);
+          const spring = motion(draw),
+            value = spring(+(i === selected), 395, 20),
+            press = spring(0, 720, 30),
+            x = spring(0, 800, 34),
+            y = spring(0, 800, 34),
+            pulse = spring(0, 455, 18);
+          function draw() {
+            const p = press.x,
+              v = value.x,
+              r = pulse.x,
+              dx = x.x,
+              dy = y.x;
+            if (isLight) {
+              const size = 1 + 0.39 * v,
+                stretch = 1 + 0.11 * p + 0.004 * Math.abs(dx) + r;
+              shape.style.transform = tr(dx, dy, size * stretch, size * (1 - 0.21 * p - 0.72 * r), dx * 0.42);
+              shape.style.borderRadius = `${clamp(50 - 16 * v - 5 * p, 27, 50)}%`;
+              mark.style.transform = tr(dx * 1.13, dy * 1.13, 1 - 0.22 * p - r, 1 - 0.24 * p + r, dx * 0.75);
+            } else {
+              const a = clamp(v, 0, 1),
+                grey = Math.round(133 - 92 * a);
+              shape.style.color = `rgb(${grey} ${grey} ${grey})`;
+              shape.style.transform = tr(dx, dy, 1 + 0.074 * v + 0.18 * p + r, 1 + 0.074 * v - 0.2 * p - r);
+              shape.style.setProperty(
+                '--hole',
+                clamp(0.78 - 0.46 * Math.sin(a * Math.PI) - 0.12 * p, 0.12, 0.84),
+              );
+              mark.style.transform = `scale(${Math.max(0, v * 1.1 - 0.1 + r)})`;
+              $('span', node).style.transform = tr(dx * 0.5, dy * 0.45, 1 - 0.07 * p);
+            }
+          }
+          draw();
+          return { value, press, pulse, x, y };
+        });
+        function choose(index, animate = true) {
+          selected = index;
+          nodes.forEach((el, i) => {
+            const on = i === index;
+            el.setAttribute(isLight ? 'aria-pressed' : 'aria-checked', String(on));
+            if (!isLight) el.tabIndex = on ? 0 : -1;
+            bodies[i].value.to(+on);
+            if (on && animate) bodies[i].pulse.kick(-4.3);
+          });
+        }
+        choose(selected, false);
+        nodes.forEach((node, i) => {
+          const m = bodies[i];
+          let over = i;
+          const point = (d) => {
+            const box = node.getBoundingClientRect();
+            over = clamp(i + Math.round(d.x / box.width), 0, nodes.length - 1);
+            m.x.to(Math.tanh((d.x / box.width) * 2) * box.width * 0.22);
+            m.y.to(Math.tanh((d.y / box.width) * 2) * box.width * 0.22);
+            bodies.forEach((a, n) => a.value.to(+(n === over)));
+          };
+          gesture(node, {
+            down() {
+              over = i;
+              m.press.to(1);
+              m.pulse.kick(2.5);
+            },
+            move: point,
+            up(d, cancel) {
+              if (!cancel) point(d);
+              m.x.to(0);
+              m.y.to(0);
+              m.press.to(0);
+              choose(cancel ? selected : over);
+            },
+            tap() {
+              choose(i);
+            },
+          });
+          arrows(node, (dir) => {
+            const n = wrap(i + dir, nodes.length);
+            choose(n);
+            nodes[n].focus();
+          });
+          if (isLight) {
+            node.addEventListener('pointerenter', (e) => {
+              if (!e.buttons && e.pointerType === 'mouse') m.pulse.kick(1.8);
+            });
+          }
+        });
+        return choose;
+      }
+      const light = choices('#signals button', true),
+        radio = choices('#radios button', false);
+
+      // Tab shapes share a spring-loaded base. A grabbed tab can be slid to a neighbour.
+      const strip = $('#strip'),
+        cap = $('#cap'),
+        add = $('#add');
+      const tabMotion = motion(() => {
+        const stretch = Math.min(0.19, Math.abs(tabX.v) * 0.01);
+        cap.style.transform = `translateX(${tabX.x * 100}%) scale(${1 + stretch + 0.05 * tabP.x},${1 - stretch * 0.7 - 0.18 * tabP.x + tabBounce.x})`;
+      });
+      const tabX = tabMotion(1, 445, 24),
+        tabP = tabMotion(),
+        tabBounce = tabMotion(0, 455, 18);
+      let current = 0,
+        nextTab = 0;
+      const tabItems = () => $$('.tab', strip);
+      function selectTab(index, jump = false) {
+        const items = tabItems();
+        cap.hidden = !items.length;
+        current = clamp(index, 0, Math.max(0, items.length - 1));
+        items.forEach((tab, i) => {
+          const chosen = current === i;
+          tab.classList.toggle('chosen', chosen);
+          const b = tab.firstElementChild;
+          b.setAttribute('aria-selected', String(chosen));
+          b.tabIndex = chosen ? 0 : -1;
+          tab.style.transform = '';
+        });
+        if (!items.length) return;
+        const target = items[current],
+          left = target.offsetLeft,
+          right = left + target.offsetWidth;
+        if (right > strip.scrollLeft + strip.clientWidth) strip.scrollLeft = right - strip.clientWidth;
+        if (left < strip.scrollLeft) strip.scrollLeft = left;
+        if (jump) tabX.set(current);
+        else tabX.to(current);
+        if (!jump) tabBounce.kick(4.9);
+      }
+      function newTab(initial = false) {
+        const item = document.createElement('div');
+        item.className = 'tab';
+        const n = ++nextTab;
+        item.innerHTML = `<button role="tab">标签${n}</button><button class="close" aria-label="关闭标签${n}"><svg viewBox="0 0 20 20"><path d="M4 4L16 16M16 4L4 16"/></svg></button>`;
+        strip.append(item);
+        const [label, close] = item.children;
+        const index = () => tabItems().indexOf(item);
+        gesture(label, {
+          down() {
+            tabP.to(1);
+            tabX.to(index());
+          },
+          move(d) {
+            const t = d.x / item.offsetWidth;
+            tabX.to(clamp(index() + t, -0.12, tabItems().length - 0.88));
+            item.style.transform = tr(
+              Math.tanh(t) * item.offsetWidth * 0.12,
+              clamp(d.y * 0.22, -5, 5),
+              1.04,
+              0.88,
+            );
+          },
+          up(d, cancel) {
+            tabP.to(0);
+            selectTab(cancel ? current : index() + Math.round(d.x / item.offsetWidth));
+          },
+          tap() {
+            selectTab(index());
+          },
+        });
+        function remove() {
+          const i = index();
+          if (i < 0) return;
+          const keyboard = close.matches(':focus-visible') || label.matches(':focus-visible');
+          item.remove();
+          selectTab(current - (i < current ? 1 : 0));
+          if (keyboard) (tabItems()[current]?.firstElementChild || add).focus();
+        }
+        close.addEventListener('click', remove);
+        label.addEventListener('keydown', (e) => {
+          if (e.key === 'Delete') remove();
+        });
+        arrows(label, (dir) => {
+          selectTab(wrap(index() + dir, tabItems().length));
+          tabItems()[current].firstElementChild.focus();
+        });
+        if (!initial) {
+          selectTab(index(), true);
+          tabBounce.kick(4.9);
+          if (!reduce.matches)
+            item.animate(
+              [
+                { transform: 'translateY(70%) scale(.68,.35)' },
+                { transform: 'translateY(-8%) scale(1.08,1.08)', offset: 0.58 },
+                { transform: 'none' },
+              ],
+              { duration: 355, easing: 'ease-out' },
+            );
+        }
+      }
+      newTab(true);
+      newTab(true);
+      selectTab(1, true);
+      add.addEventListener('click', () => newTab());
+      strip.addEventListener(
+        'wheel',
+        (e) => {
+          if (strip.scrollWidth > strip.clientWidth) {
+            e.preventDefault();
+            strip.scrollLeft += e.deltaY || e.deltaX;
+          }
+        },
+        { passive: false },
+      );
+      window.addEventListener('resize', () => selectTab(current, true));
+
+      // Day numbers pass beneath a dark aperture; letters roll independently inside three lenses.
+      function reel(selector, letters) {
+        const root = $(selector + ' .reel'),
+          mod = letters ? 5 : 31;
+        const label = (n) => (letters ? 'ABCDE'[wrap(n, mod)] : String(1 + wrap(n, mod)));
+        let target = letters ? 0 : 24,
+          origin = target,
+          pressed = null;
+        const track = $$('.strip-text,.window', root).map((lens, i) => {
+          const offset = letters ? i - 1 : 0;
+          const cells = [];
+          for (let n = -2; n <= 2; n++) {
+            const b = document.createElement('b'),
+              text = document.createTextNode('');
+            b.append(text);
+            if (!letters) {
+              const unit = document.createElement('small');
+              unit.textContent = '日';
+              b.append(unit);
+            }
+            lens.append(b);
+            cells.push({ b, text, n });
+          }
+          return { lens, cells, offset, plain: lens.classList.contains('strip-text') };
+        });
+        const spring = motion(draw),
+          position = spring(target, 440, 27),
+          press = spring(0, 670, 28),
+          squash = spring(0, 395, 17),
+          lift = spring(0, 540, 27);
+        const buttons = [-1, 0, 1].map((dir) => {
+          const b = document.createElement('button');
+          root.append(b);
+          const tap = () => select(target + (dir || 1));
+          gesture(b, {
+            down() {
+              pressed = dir;
+              origin = position.x;
+              position.to(origin, 0);
+              press.to(1);
+            },
+            move(d) {
+              const t = -d.x / (root.clientWidth / 3);
+              position.to(origin + clamp(t, -2.5, 2.5));
+              lift.to(Math.tanh(d.y / 40) * 0.049);
+            },
+            up(d, cancel) {
+              press.to(0);
+              lift.to(0);
+              pressed = null;
+              const delta = -d.x / (root.clientWidth / 3);
+              if (cancel) select(target);
+              else if (Math.abs(d.x) < 6 && Math.abs(d.y) < 9) tap();
+              else select(Math.round(origin + clamp(delta * 1.15, -3, 3)));
+            },
+            tap,
+          });
+          arrows(b, (d) => select(target + d));
+          return b;
+        });
+        function sync() {
+          buttons.forEach((b, i) => {
+            b.setAttribute('aria-label', label(target + i - 1) + (letters ? '' : '日'));
+            if (i === 1) b.setAttribute('aria-current', 'true');
+          });
+        }
+        function select(n) {
+          target = n;
+          sync();
+          position.to(n);
+          squash.kick(6.4);
+        }
+        function draw() {
+          const step = Math.round(position.x),
+            phase = position.x - step,
+            width = root.clientWidth;
+          const strain = Math.min(0.23, Math.abs(position.v) * 0.014 + Math.abs(phase) * 0.15);
+          for (const { lens, cells, offset, plain } of track) {
+            const middle = offset === 0,
+              contact = middle || pressed === offset;
+            const p = contact ? press.x : 0,
+              j = squash.x * (middle ? 1 : -0.48);
+            const sx = plain ? 1 : 1 + strain * (middle ? 1 : 0.45) + p * 0.105 + j * 0.45;
+            const sy = plain ? 1 : 1 - strain * (middle ? 0.78 : 0.35) - p * 0.17 - j * 0.58;
+            const unit = letters ? (middle ? 1.455 : 0.725) : 1;
+            const shift = contact ? lift.x * width : 0;
+            lens.style.transform = tr(0, shift, sx, sy);
+            if (!plain) lens.style.borderRadius = `${clamp(50 - 60 * strain - 9 * p, 34, 50)}% / 50%`;
+            for (const { b, text, n } of cells) {
+              const value = label(step + n + offset);
+              if (text.data !== value) text.data = value;
+              const dx = (n - phase) * (letters ? (middle ? 0.34 : 0.191) : 1 / 3) * width;
+              b.style.transform = tr(dx / sx, 0, unit / sx, unit / sy);
+            }
+          }
+        }
+        root.addEventListener(
+          'wheel',
+          (e) => {
+            if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) {
+              e.preventDefault();
+              if (Math.abs(position.x - target) < 0.35 && Math.abs(e.deltaX) > 2)
+                select(target + Math.sign(e.deltaX));
+            }
+          },
+          { passive: false },
+        );
+        sync();
+        draw();
+        window.addEventListener('resize', draw);
+        return (d) => select(target + d);
+      }
+      const day = reel('#date', false),
+        letter = reel('#letters', true);
+
+      // Pull the arrow and bend its tray, with a slight lag between the two movements.
+      const transfers = $$('#transfer button').map((el, i) => {
+        const [arrow, tray] = $$('path', el),
+          key = $('.keycap', el);
+        const spring = motion(draw),
+          bend = spring(0, 420, 21),
+          fly = spring(0, 520, 23),
+          push = spring(0, 535, 23),
+          dx = spring(0, 520, 26);
+        let timer;
+        function draw() {
+          const b = bend.x,
+            a = fly.x,
+            p = push.x;
+          key.style.transform = tr(dx.x * 0.55, p * 2, 1 + 0.08 * p, 1 - 0.13 * p);
+          arrow.setAttribute(
+            'transform',
+            `translate(${dx.x} ${a * (i ? -40 : 36)}) rotate(${dx.x * 0.5} 88 80)`,
+          );
+          if (i) {
+            const y = 128 - 39 * b,
+              w = 43 - 4 * b;
+            tray.setAttribute(
+              'd',
+              `M${88 - w} 128 C${88 - w} ${128 - 24 * b} ${88 - w + 16 * b} ${y} 88 ${y} S${88 + w} ${128 - 24 * b} ${88 + w} 128`,
+            );
+          } else {
+            const y = 128 + 23 * b,
+              w = 43 + 8 * b,
+              r = clamp(3 + 25 * b, 1, 32);
+            tray.setAttribute(
+              'd',
+              `M${88 - w} 106 V${y - r} Q${88 - w} ${y} ${88 - w + r} ${y} H${88 + w - r} Q${88 + w} ${y} ${88 + w} ${y - r} V106`,
+            );
+          }
+        }
+        function hold() {
+          clearTimeout(timer);
+          el.setAttribute('aria-busy', 'true');
+          bend.to(1);
+          fly.to(1);
+          push.to(1);
+        }
+        function release() {
+          push.to(0);
+          dx.to(0);
+          fly.to(0, -6);
+          bend.to(0, -4);
+          timer = setTimeout(() => el.setAttribute('aria-busy', 'false'), 440);
+        }
+        function fire() {
+          hold();
+          timer = setTimeout(release, 235);
+        }
+        gesture(el, {
+          down: hold,
+          move(d) {
+            const a = clamp(1 + ((i ? -1 : 1) * d.y) / el.clientWidth, 0.25, 1.3);
+            fly.to(a);
+            bend.to(a);
+            dx.to(Math.tanh(d.x / 55) * 22);
+          },
+          up(d, cancel) {
+            if (cancel || fly.x > 0.62) release();
+            else timer = setTimeout(release, 165);
+          },
+          tap: fire,
+        });
+        return fire;
+      });
+
+      // Isotropic drag, a soft limit, and a second body following the knob like a rubber skirt.
+      const stick = $('#stick'),
+        knob = $('.knob'),
+        gel = $('.gel'),
+        socket = $('.socket');
+      const stickSpring = motion(drawStick),
+        ax = stickSpring(0, 900, 41),
+        ay = stickSpring(0, 900, 41),
+        skirtX = stickSpring(0, 460, 28),
+        skirtY = stickSpring(0, 460, 28),
+        squeeze = stickSpring();
+      function drawStick() {
+        const w = stick.clientWidth,
+          x = ax.x * w,
+          y = ay.x * w,
+          px = skirtX.x * w,
+          py = skirtY.x * w;
+        const length = Math.hypot(ax.x, ay.x),
+          p = squeeze.x;
+        gel.style.transform = tr(
+          px * 0.89,
+          py * 0.89,
+          1 + length * 1.06,
+          1 - length * 0.12,
+          (Math.atan2(py, px) * 180) / Math.PI,
+        );
+        socket.style.transform = tr(
+          px * 0.16,
+          py * 0.16,
+          1 + 0.13 * length,
+          1 - 0.08 * length,
+          (Math.atan2(py, px) * 180) / Math.PI,
+        );
+        knob.style.transform = tr(
+          x,
+          y,
+          1 + 0.07 * p + 0.17 * Math.abs(ax.x),
+          1 - 0.105 * p + 0.17 * Math.abs(ay.x),
+        );
+      }
+      function steer(x, y) {
+        const r = Math.hypot(x, y),
+          f = r ? (Math.tanh(r / 0.325) * 0.325) / r : 0;
+        ax.k = ay.k = 900;
+        ax.d = ay.d = 41;
+        ax.to(x * f);
+        ay.to(y * f);
+        skirtX.to(x * f);
+        skirtY.to(y * f);
+        squeeze.to(1);
+        const direction =
+          (Math.abs(y) > 0.09 ? (y < 0 ? '上' : '下') : '') +
+          (Math.abs(x) > 0.09 ? (x < 0 ? '左' : '右') : '');
+        stick.setAttribute('aria-label', '模拟摇杆，' + (direction || '居中'));
+      }
+      function centerStick() {
+        ax.k = ay.k = 360;
+        ax.d = ay.d = 15;
+        ax.to(0);
+        ay.to(0);
+        skirtX.to(0);
+        skirtY.to(0);
+        squeeze.to(0, -4);
+        stick.setAttribute('aria-label', '模拟摇杆，居中');
+      }
+      function pull(d) {
+        const b = stick.getBoundingClientRect();
+        steer((d.px - b.left) / b.width - 0.5, (d.py - b.top) / b.height - 0.5);
+      }
+      let stickTimer;
+      gesture(stick, {
+        down(d) {
+          clearTimeout(stickTimer);
+          pull(d);
+        },
+        move: pull,
+        up: centerStick,
+        tap() {
+          clearTimeout(stickTimer);
+          steer(0.29, -0.23);
+          stickTimer = setTimeout(centerStick, 240);
+        },
+      });
+      const dirs = { ArrowRight: [1, 0], ArrowLeft: [-1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] };
+      stick.addEventListener('keydown', (e) => {
+        if (dirs[e.key]) {
+          e.preventDefault();
+          steer(...dirs[e.key]);
+        }
+      });
+      stick.addEventListener('keyup', (e) => {
+        if (dirs[e.key]) centerStick();
+      });
+      stick.addEventListener('blur', centerStick);
+
+      const output = $('output');
+      let count = 0;
+      const numberMotion = motion(() => {
+        const fit = Math.min(1, 2.72 / output.value.length);
+        output.style.transform = tr(
+          0,
+          bump.x * output.clientWidth * 0.68,
+          fit * (1 - 0.5 * bump.x),
+          fit * (1 + 0.75 * bump.x),
+        );
+      });
+      const bump = numberMotion(0, 470, 19);
+      const keys = $$('#counter button').map((button, index) => {
+        const key = $('.key', button),
+          dir = index ? 1 : -1;
+        const spring = motion(() => {
+          const p = depth.x,
+            w = button.clientWidth,
+            dx = drag.x;
+          key.style.transform = tr(
+            dx * w,
+            p * w * 0.21,
+            1 + 0.045 * p + Math.abs(dx) * 0.48,
+            1 - 0.013 * p - Math.abs(dx) * 0.35,
+            dx * 25,
+          );
+          key.style.boxShadow = `inset 0 ${Math.max(0, p) * w * 0.062}px ${w * 0.095}px rgb(0 0 0 / ${clamp(p * 0.37, 0, 0.45)})`;
+        });
+        const depth = spring(0, 790, 29),
+          drag = spring(0, 740, 29);
+        let wait, repeat, release;
+        function change() {
+          count += dir;
+          output.value = String(count);
+          bump.kick(-dir * 10);
+        }
+        function stop() {
+          clearTimeout(wait);
+          clearInterval(repeat);
+          clearTimeout(release);
+          depth.to(0, -5);
+          drag.to(0);
+        }
+        function tap() {
+          clearTimeout(release);
+          depth.to(1);
+          change();
+          release = setTimeout(stop, 118);
+        }
+        gesture(button, {
+          down() {
+            clearTimeout(release);
+            depth.to(1);
+            change();
+            wait = setTimeout(() => {
+              change();
+              repeat = setInterval(change, 105);
+            }, 430);
+          },
+          move(d) {
+            drag.to(0.19 * Math.tanh((d.x / button.clientWidth) * 2));
+            depth.to(clamp(1 + d.y / button.clientWidth, 0.3, 1.08));
+          },
+          up(d, cancel) {
+            if (cancel || depth.x > 0.68) stop();
+            else {
+              clearTimeout(wait);
+              clearInterval(repeat);
+              release = setTimeout(stop, 92);
+            }
+          },
+          tap,
+        });
+        return tap;
+      });
+
+      // The optional sequence uses the same springs as the live controls. Any input takes over.
+      const play = $('#play');
+      let sequence = 0,
+        playing = false,
+        stickDemo = false;
+      function stopDemo() {
+        clearTimeout(sequence);
+        if (stickDemo) centerStick();
+        stickDemo = false;
+        playing = false;
+        play.setAttribute('aria-pressed', 'false');
+        $('span', play).textContent = '播放演示';
+      }
+      function demo() {
+        const actions = [
+          [340, () => light(0)],
+          [380, () => light(1)],
+          [500, () => light(2)],
+          [420, () => selectTab(0)],
+          [540, () => (tabItems().length > 1 ? selectTab(1) : newTab())],
+          [480, () => day(1)],
+          [510, () => day(-1)],
+          [440, () => radio(1)],
+          [530, () => radio(0)],
+          [310, transfers[0]],
+          [600, transfers[1]],
+          [
+            950,
+            () => {
+              stickDemo = true;
+              const start = performance.now();
+              function orbit(t) {
+                if (!stickDemo) return;
+                const a = ((t - start) / 930) * 2 * Math.PI;
+                steer(0.48 * Math.cos(a), 0.45 * Math.sin(a));
+                if (a < Math.PI * 2) requestAnimationFrame(orbit);
+              }
+              requestAnimationFrame(orbit);
+            },
+          ],
+          [
+            310,
+            () => {
+              stickDemo = false;
+              centerStick();
+            },
+          ],
+          [520, () => letter(1)],
+          [550, () => letter(-1)],
+          [340, keys[1]],
+          [660, keys[0]],
+          [500, () => light(1)],
+        ];
+        playing = true;
+        play.setAttribute('aria-pressed', 'true');
+        $('span', play).textContent = '停止演示';
+        function next() {
+          if (!actions.length) {
+            stopDemo();
+            return;
+          }
+          const [ms, run] = actions.shift();
+          run();
+          sequence = setTimeout(next, ms);
+        }
+        next();
+      }
+      play.addEventListener('click', () => (playing ? stopDemo() : demo()));
+      document.addEventListener(
+        'pointerdown',
+        (e) => {
+          if (playing && !play.contains(e.target)) stopDemo();
+        },
+        true,
+      );
+      document.addEventListener(
+        'keydown',
+        (e) => {
+          if (playing && (e.key === 'Escape' || !play.contains(e.target))) stopDemo();
+        },
+        true,
+      );
+      document.addEventListener('visibilitychange', () => {
+        if (document.hidden) {
+          stopDemo();
+          for (const cancel of cancels) cancel();
+        }
+      });
+      const pet = $('.pet');
+      pet.addEventListener('click', () => {
+        if (!reduce.matches)
+          pet.animate(
+            [
+              { transform: 'none' },
+              { transform: 'scale(1.18,.67)', offset: 0.18 },
+              { transform: 'translateY(-20%) scale(.91,1.15)', offset: 0.41 },
+              { transform: 'scale(1.1,.85)', offset: 0.68 },
+              { transform: 'scale(.97,1.04)', offset: 0.86 },
+              { transform: 'none' },
+            ],
+            { duration: 610, easing: 'ease-out' },
+          );
+      });
+    </script>
+  </body>
+</html>
