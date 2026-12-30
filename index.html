@@ -2454,6 +2454,12 @@
         height: 48em;
         border-radius: 20em;
       }
+      #refresh button > svg,
+      #zoom .zm-scene,
+      #sheet button > svg {
+        position: absolute;
+        inset: 0;
+      }
       #refresh .rf-drop {
         stroke: none;
         transition: fill 0.12s;
@@ -5689,10 +5695,10 @@
                 axis.set(origin - d.y / pitch);
               },
               up(d, cancel) {
-                if (cancel) return set(origin);
+                if (cancel) return set(target);
                 if (!moved) {
                   const rect = button.getBoundingClientRect();
-                  return set(origin + (d.py < rect.top + pitch ? -1 : 1));
+                  return set(target + (d.py < rect.top + pitch ? -1 : 1));
                 }
                 const fling = performance.now() - when > 90 ? 0 : clamp((velocity * 92) / pitch, -4, 4);
                 set(origin - d.y / pitch + fling);
