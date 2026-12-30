@@ -1,44 +1,42 @@
-# Jelly UI
+# Jelly UI · 50
 
-**[在线体验 · Try the live demo](https://libohan-ha.github.io/jelly-ui/)** · [中文说明](#中文说明) · [English](#english) · [MIT](LICENSE)
+[**在线体验 · Live demo**](https://libohan-ha.github.io/jelly-ui/)　·　[**下载单文件 · Download HTML**](https://github.com/libohan-ha/jelly-ui/raw/refs/heads/main/index.html)　·　[English](#english)　·　[MIT](LICENSE)
 
-把摇杆往右拉到底，松开。看它越过中心，再轻轻弹回来。
+50 个可以按、拨、拉的控件，装在一份 HTML 里。试试把摇杆拉到底再松开，或把一封信甩出屏幕，再按撤销接回来。
 
-Pull the joystick all the way to the right, then let go. Watch it travel past the center before it settles.
+[![Seven groups of spring-driven controls. 从开关到滑动解锁，七组控件的实际演示。](assets/preview.gif)](https://libohan-ha.github.io/jelly-ui/)
 
-[![Jelly UI 动效预览：切换信号灯、滑动日期、摇动摇杆、按下计数键。Animated preview of the eight spring-driven controls.](assets/preview.gif)](https://libohan-ha.github.io/jelly-ui/)
+最初 8 个控件的灵感来自 [ゆいどっと（@yu1dot）的动效演示](https://x.com/yu1dot/status/2120825584947487170)。这是独立编写的非官方实现，另有 42 个扩展示例，并非原作者发布的源码。
 
-灵感来自 **[ゆいどっと（@yu1dot）的动效演示](https://x.com/yu1dot/status/2120825584947487170)**。这是独立编写的非官方实现，并非原作者发布的源码。
+## 试一试
 
-Inspired by **[ゆいどっと (@yu1dot)'s motion study](https://x.com/yu1dot/status/2120825584947487170)**. This is an independent, unofficial implementation, not the creator's source code.
+点击下面任一组名，直接打开对应页面。右下角 **播放演示** 会依次演示当前组，按 `Esc` 停止，也可以直接接手操作。切换分组时，地址栏会更新，复制链接就能分享当前组。
 
-## 中文说明
+| 分组 | 控件 | 推荐动作 |
+| --- | --- | --- |
+| [经典 · 8](https://libohan-ha.github.io/jelly-ui/#original) | 信号灯、标签页、日期选择、单选按钮、下载与上传、模拟摇杆、字母指示器、加减计数 | 拉摇杆绕一圈，或左右拨动字母 |
+| [选择 · 7](https://libohan-ha.github.io/jelly-ui/#choose) | 星级评分、弹性开关、任务勾选、分段选择、颜色选择、点赞、收藏书签 | 按住第一颗星滑到第五颗 |
+| [调节 · 7](https://libohan-ha.github.io/jelly-ui/#tune) | 弹力滑杆、双端范围、音量调节、旋转调节、混音推子、刻度尺、二维触控板 | 把滑杆拖出边界，再松开 |
+| [导航 · 7](https://libohan-ha.github.io/jelly-ui/#nav) | 应用程序坞、菜单切换、分页器、步骤导航、面包屑、下拉选择、悬浮操作 | 在程序坞的图标之间来回扫过 |
+| [输入 · 7](https://libohan-ha.github.io/jelly-ui/#input) | 搜索框、密码显隐、验证码、标签输入、输入校验、消息发送、时间滚轮 | 搜索“柠”，或上下拨动时间 |
+| [手势 · 7](https://libohan-ha.github.io/jelly-ui/#gesture) | 左滑删除、下拉刷新、滑动解锁、拖拽排序、卡片堆叠、双击放大、底部抽屉 | 长距离左滑删除示例邮件，再撤销 |
+| [反馈 · 7](https://libohan-ha.github.io/jelly-ui/#feedback) | 播放进度、播放暂停、通知铃铛、消息提示、加载按钮、录音按键、卡片翻转 | 拖动波形定位，或把卡片翻过来 |
 
-八个可以按、拖、拨的控件，都在一个 [index.html](index.html) 里。下载这一个文件，用浏览器打开即可离线体验。无需安装依赖，也不需要启动服务器。
-
-点击右下角的 **播放演示**，就能看一遍全部动作。想自己试时，按下任意控件即可接手。按 `Esc` 可以停止演示。
-
-| 控件 | 试试看 |
-| --- | --- |
-| 信号灯 | 从红灯拖到绿灯，观察圆形怎样变成圆角方块。 |
-| 标签页 | 横拖切换，或用 `+` 和 `×` 新建、关闭标签。 |
-| 日期选择 | 左右拨动日期，让数字穿过黑色圆窗。日期在 1 到 31 之间循环。 |
-| 单选按钮 | 在两个选项之间来回切换，看外圈收缩、圆点弹出。 |
-| 下载与上传 | 按住箭头上下拉，托盘会跟着弯曲。仅演示动效，不传输文件。 |
-| 模拟摇杆 | 拉着摇杆绕一圈再松手，或试试键盘方向键。 |
-| 字母指示器 | 左右拖动，让 A 到 E 轮流滚进中央的大圆。 |
-| 加减计数 | 轻点一次加减 1，长按连续计数。 |
+**离线运行：** 下载 [index.html](index.html)，用现代浏览器打开。不用安装依赖、启动服务器或构建。输入内容只在当前页面处理；密码显隐使用固定样例。上传、收发消息、播放和录音只是界面模拟，不传输文件、不访问麦克风，也不播放音频。请勿输入真实密码或验证码。
 
 ## English
 
-Eight tactile controls live in a single [index.html](index.html). Download that file and open it in a modern browser. It runs offline, with no build step, package manager or server.
+**50 tactile UI studies in one HTML file.** Download `index.html` and open it locally. No framework, build step or server. Use the seven category buttons or the arrows to explore. Select **播放演示** (Play demo) to run the current set, then press a control to take over. `Esc` stops the tour.
 
-Select **播放演示** (Play) at the bottom right for a guided pass. Press a control to take over, or hit `Esc` to stop.
+- [Classics](https://libohan-ha.github.io/jelly-ui/#original) — pull the joystick to its limit and let it overshoot center.
+- [Selection](https://libohan-ha.github.io/jelly-ui/#choose) — sweep across the stars, slide the switch or pop a heart.
+- [Adjustment](https://libohan-ha.github.io/jelly-ui/#tune) — stretch a slider past its end stop, turn the dial or drag the XY pad.
+- [Navigation](https://libohan-ha.github.io/jelly-ui/#nav) — glide across the dock and open the floating action menu.
+- [Input](https://libohan-ha.github.io/jelly-ui/#input) — type into local search, validate a sum or spin the time wheels.
+- [Gestures](https://libohan-ha.github.io/jelly-ui/#gesture) — swipe to delete and undo, reorder tiles or double-tap to zoom.
+- [Feedback](https://libohan-ha.github.io/jelly-ui/#feedback) — scrub a waveform, ring a bell or turn a card by hand.
 
-- **Switch and scrub.** Drag across the signal lights or the radio group. Slide between tabs, add one with `+`, or close one with `×`.
-- **Spin the reels.** Swipe the dates (1–31) or letters (A–E). The characters move through a fixed opening while its edge stretches.
-- **Pull and release.** Drag an arrow to bend its tray, or circle the joystick and let it spring back. The transfer buttons animate only; no files are sent or received.
-- **Hold a key.** Tap `−` or `+` to change the count by one. Hold to repeat.
+Everything runs locally. File transfers, messages, recording and playback are UI simulations. No microphone access or audio. Use sample data only. The first eight studies were inspired by [ゆいどっと (@yu1dot)'s motion study](https://x.com/yu1dot/status/2120825584947487170). This unofficial project was implemented independently and adds 42 further studies.
 
 ### 弹簧是怎么动的？ · How it works
 

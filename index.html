@@ -4,15 +4,15 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="theme-color" content="#ffffff" />
-    <title>Jelly UI · 八个可以捏一捏的弹性控件</title>
+    <title>Jelly UI · 50 个可以捏一捏的弹性控件</title>
     <meta
       name="description"
-      content="试试拉动摇杆、拨动日期或长按计数键。八个用原生 JavaScript 实现的弹性控件，打开即玩。"
+      content="试试拉动摇杆、拨动日期或长按计数键。50 个用原生 JavaScript 实现的弹性控件，打开即玩。"
     />
     <meta property="og:title" content="Jelly UI · 弹性控件游乐场" />
     <meta
       property="og:description"
-      content="Eight spring-driven interactions in one HTML file. Press, drag and let go."
+      content="50 spring-driven interactions in one HTML file. Press, drag and let go."
     />
     <meta property="og:type" content="website" />
     <meta property="og:image" content="https://libohan-ha.github.io/jelly-ui/assets/cover.png" />
@@ -726,6 +726,2279 @@
           margin-left: 0.55cqw;
         }
       }
+      /* The category rail stays still while the active group changes. */
+      :root {
+        --snap: cubic-bezier(0.22, 1.62, 0.38, 1);
+        --coral: #f37a84;
+        --mint: #79e0ae;
+        --sun: #f0c562;
+        --w: min(92vw, 1580px, max(860px, 164svh));
+      }
+      [hidden] {
+        display: none !important;
+      }
+      .frame {
+        padding-block: calc(0.043 * var(--col));
+      }
+      header {
+        height: calc(0.405 * var(--col));
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding-bottom: calc(0.042 * var(--col));
+      }
+      h1 {
+        width: calc(0.64 * var(--col));
+        position: relative;
+        bottom: auto;
+        left: 1%;
+        transform: rotate(-5deg);
+      }
+      nav {
+        display: flex;
+        align-items: center;
+        position: absolute;
+        left: 50%;
+        translate: -50% 0;
+        gap: calc(0.009 * var(--col));
+      }
+      nav button {
+        color: #616161;
+        padding: 0 0.95em;
+        height: 2.5em;
+        border-radius: 2em;
+        line-height: 1;
+        touch-action: manipulation;
+        letter-spacing: 0.035em;
+        white-space: nowrap;
+        transition:
+          color 0.2s,
+          background 0.24s;
+      }
+      nav button:hover:not([aria-current]) {
+        background: #f1f1f1;
+        color: var(--ink);
+      }
+      nav button[aria-current] {
+        color: white;
+      }
+      nav i {
+        position: absolute;
+        background: var(--ink);
+        height: 2.5em;
+        border-radius: 2em;
+        left: 0;
+        top: 0;
+        pointer-events: none;
+      }
+      .turns {
+        display: flex;
+        gap: calc(0.042 * var(--col));
+      }
+      .turns button {
+        border-radius: 50%;
+        background: var(--tile);
+        width: clamp(36px, calc(0.157 * var(--col)), 56px);
+        aspect-ratio: 1;
+        touch-action: manipulation;
+        transition:
+          background 0.18s,
+          transform 0.35s var(--snap);
+      }
+      .turns button svg {
+        width: 50%;
+        height: 50%;
+      }
+      .turns button:hover {
+        background: var(--soft);
+        transform: scale(1.085);
+      }
+      .turns button:active {
+        transform: scale(1.12, 0.81);
+      }
+      main.mosaic {
+        grid-template-areas: none;
+        grid-auto-rows: calc(var(--col) * 355 / 480);
+      }
+      .study {
+        overflow: hidden;
+        aspect-ratio: auto;
+        min-height: 0;
+      }
+      .study.wide {
+        grid-column: span 2;
+        border-radius: calc(0.175 * var(--col));
+      }
+      .stage {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 100%;
+        height: 56em;
+        top: 3.2em;
+        position: relative;
+        font-size: calc(var(--col) / 100);
+        line-height: 1.15;
+      }
+      .stage :is(button, input) {
+        -webkit-tap-highlight-color: transparent;
+      }
+      .stage input {
+        user-select: text;
+        -webkit-user-select: text;
+        color: var(--ink);
+        min-width: 0;
+        font-family: inherit;
+      }
+      .stage input::selection {
+        background: #f0c562;
+        color: var(--ink);
+      }
+      .txt {
+        font-size: var(--caption);
+      }
+      .sm {
+        font-size: var(--detail);
+      }
+      .md {
+        font-size: var(--medium);
+      }
+      .lg {
+        font-size: var(--large);
+      }
+      .stage button:focus-visible {
+        outline-offset: 2px;
+      }
+      .stage button:focus-visible:active {
+        outline: none;
+      }
+      .source {
+        padding-inline: 0.35em;
+      }
+      #play {
+        padding-inline: 0.3em;
+      }
+      @media (max-width: 720px), (max-width: 980px) and (orientation: portrait) {
+        :root {
+          --w: min(93vw, 685px, max(350px, 47svh));
+        }
+        header {
+          height: calc(0.38 * var(--col) + 52px);
+          align-items: start;
+          justify-content: center;
+          padding-top: calc(0.027 * var(--col));
+        }
+        h1 {
+          left: auto;
+          width: calc(0.69 * var(--col));
+        }
+        nav {
+          width: 100%;
+          justify-content: space-between;
+          bottom: calc(0.05 * var(--col));
+          gap: 0;
+        }
+        nav button {
+          height: max(34px, 2.5em);
+          width: 14.28%;
+          padding: 0;
+          font-size: var(--caption);
+        }
+        nav i {
+          height: max(34px, 2.5em);
+        }
+        .turns {
+          position: absolute;
+          width: 100%;
+          justify-content: space-between;
+          top: calc(0.07 * var(--col));
+          pointer-events: none;
+        }
+        .turns button {
+          pointer-events: auto;
+        }
+      }
+
+      /* choose */
+      .stars {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .stars button {
+        width: 33em;
+        height: 40em;
+        border-radius: 50%;
+      }
+      .stars i {
+        width: 29em;
+        height: 29em;
+        display: block;
+        transition: transform 0.36s var(--snap);
+      }
+      .stars button:active i {
+        transform: scale(1.15, 0.76);
+      }
+      .stars svg {
+        color: #bdbdbd;
+        fill: white;
+        transition:
+          color 0.13s,
+          fill 0.13s;
+      }
+      .stars .lit svg {
+        color: var(--sun);
+        fill: var(--sun);
+      }
+      #switch button {
+        width: 60em;
+        height: 33em;
+        background: #d2d2d2;
+        border-radius: 18em;
+        display: flex;
+        padding-left: 3em;
+        transition: background 0.24s;
+      }
+      #switch button[aria-checked='true'] {
+        background: var(--mint);
+      }
+      #switch span {
+        width: 27em;
+        height: 27em;
+        background: white;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 4.2em;
+        box-shadow: 0 1em 1.7em #18251b17;
+      }
+      #switch i {
+        width: 2.3em;
+        height: 2.3em;
+        background: var(--ink);
+        border-radius: 3em;
+        transition: transform 0.26s var(--snap);
+      }
+      #switch [aria-checked='true'] i {
+        transform: scale(1, 1.85);
+      }
+      #switch [aria-checked='false'] i {
+        transform: scale(1.67, 0.73);
+      }
+      #check button {
+        display: flex;
+        align-items: center;
+        gap: 6em;
+        min-height: 30em;
+        padding: 0 6em;
+        border-radius: 8em;
+        background: white;
+      }
+      #check i {
+        display: block;
+        width: 16em;
+        height: 16em;
+        padding: 1em;
+        border-radius: 5em;
+        box-shadow: inset 0 0 0 1.8em var(--ink);
+        color: white;
+        transition: background 0.2s;
+      }
+      #check path {
+        stroke-dasharray: 26;
+        stroke-dashoffset: 26;
+        transition: stroke-dashoffset 0.26s ease-out;
+      }
+      #check [aria-checked='true'] i {
+        background: var(--ink);
+      }
+      #check [aria-checked='true'] path {
+        stroke-dashoffset: 0;
+      }
+      #check span {
+        position: relative;
+      }
+      #check span:after {
+        content: '';
+        position: absolute;
+        top: 48%;
+        height: 0.105em;
+        left: -4%;
+        width: 108%;
+        border-radius: 1em;
+        background: var(--ink);
+        transform: scaleX(0);
+        transform-origin: 0 50%;
+        transition: transform 0.35s var(--snap);
+      }
+      #check [aria-checked='true'] span:after {
+        transform: scaleX(1);
+      }
+      .seg {
+        position: relative;
+        display: flex;
+        border-radius: 18em;
+        padding: 2em;
+        background: #dfdfdf;
+      }
+      .seg i {
+        position: absolute;
+        width: 25em;
+        height: 23em;
+        background: var(--ink);
+        border-radius: 15em;
+        transform: translateX(100%);
+      }
+      .seg button {
+        width: 25em;
+        height: 23em;
+        border-radius: 15em;
+        transition: color 0.18s;
+      }
+      .seg button[aria-pressed='true'] {
+        color: white;
+      }
+      #palette button {
+        width: 21em;
+        height: 32em;
+        border-radius: 50%;
+      }
+      #palette i {
+        display: grid;
+        place-items: center;
+        width: 15em;
+        height: 15em;
+        border-radius: 50%;
+        background: var(--paint);
+        color: white;
+        transition:
+          transform 0.38s var(--snap),
+          border-radius 0.35s var(--snap);
+      }
+      #palette i.picked {
+        transform: translateY(-22%) scale(1.45);
+        border-radius: 33%;
+      }
+      #palette button svg {
+        width: 66%;
+        opacity: 0;
+        transition: opacity 0.2s;
+      }
+      #palette i.picked svg {
+        opacity: 1;
+      }
+      #like button {
+        display: flex;
+        align-items: center;
+        gap: 5em;
+        background: white;
+        padding: 7em 10em;
+        border-radius: 23em;
+        font-variant-numeric: tabular-nums;
+      }
+      #like i {
+        position: relative;
+        width: 20em;
+        height: 20em;
+      }
+      #like svg {
+        fill: white;
+        transition:
+          color 0.18s,
+          fill 0.18s;
+      }
+      #like [aria-pressed='true'] svg {
+        color: var(--coral);
+        fill: currentColor;
+      }
+      #like b {
+        background: var(--coral);
+        opacity: 0;
+        position: absolute;
+        width: 2.3em;
+        height: 3.6em;
+        border-radius: 3em;
+        left: calc(50% - 1.15em);
+        top: calc(50% - 1.8em);
+      }
+      #like b:nth-child(odd) {
+        background: var(--sun);
+      }
+      #save button {
+        width: 38em;
+        height: 38em;
+        border-radius: 6em;
+        transform-origin: 50% 12%;
+      }
+      #save button > svg {
+        fill: white;
+        transition: fill 0.18s;
+      }
+      #save [aria-pressed='true'] > svg {
+        fill: var(--ink);
+      }
+      #save i {
+        position: absolute;
+        top: 18%;
+        width: 41%;
+        height: 44%;
+        color: white;
+        transform: scale(0);
+        transition: transform 0.4s var(--snap);
+      }
+      #save [aria-pressed='true'] i {
+        transform: scale(1);
+      }
+
+      /* tune */
+      #slider button {
+        width: 177em;
+        height: 39em;
+        display: flex;
+        align-items: center;
+        justify-content: space-around;
+      }
+      #slider i {
+        position: relative;
+        display: block;
+        width: 124em;
+        height: 7em;
+        background: var(--soft);
+        border-radius: 8em;
+      }
+      #slider b {
+        position: absolute;
+        left: 0;
+        top: 0;
+        height: 100%;
+        border-radius: inherit;
+        background: var(--ink);
+      }
+      #slider span {
+        width: 18em;
+        height: 18em;
+        background: white;
+        box-shadow: 0 0.9em 2.4em #0002;
+        position: absolute;
+        top: 50%;
+        translate: -50% -50%;
+        border-radius: 50%;
+        border: 2.6em solid var(--ink);
+      }
+      #slider strong {
+        width: 3.8em;
+        font-variant-numeric: tabular-nums;
+      }
+      .limits {
+        position: relative;
+        width: 63em;
+        background: #d5d5d5;
+        height: 4em;
+        border-radius: 3em;
+        margin-top: 11em;
+      }
+      .limits i {
+        position: absolute;
+        height: 100%;
+        background: var(--ink);
+      }
+      .limits button {
+        position: absolute;
+        top: 50%;
+        translate: -50% -50%;
+        width: 20em;
+        height: 35em;
+      }
+      .limits button:before {
+        content: '';
+        display: block;
+        width: 15em;
+        height: 15em;
+        border-radius: 50%;
+        background: white;
+        border: 2.5em solid var(--ink);
+        box-sizing: border-box;
+      }
+      .limits span {
+        position: absolute;
+        top: -0.35em;
+        font-variant-numeric: tabular-nums;
+      }
+      .sound-btn {
+        width: 24em;
+        height: 36em;
+      }
+      .sound-btn svg {
+        width: 84%;
+      }
+      .loud {
+        height: 36em;
+        display: flex;
+        gap: 2em;
+        align-items: center;
+        padding-inline: 4em;
+      }
+      .loud i {
+        display: block;
+        border-radius: 5em;
+        width: 4em;
+        height: 17em;
+        transition: background 0.08s;
+        transform-origin: center;
+      }
+      #dial button {
+        width: 46em;
+        height: 46em;
+        border-radius: 50%;
+      }
+      #dial svg {
+        position: absolute;
+      }
+      #dial i {
+        position: absolute;
+        display: block;
+        width: 32em;
+        height: 32em;
+        border-radius: 50%;
+        background: var(--ink);
+      }
+      #dial i:before {
+        content: '';
+        position: absolute;
+        top: 2.8em;
+        left: 50%;
+        translate: -50% 0;
+        border-radius: 50%;
+        width: 4.2em;
+        height: 4.2em;
+        background: var(--sun);
+      }
+      #dial span {
+        position: absolute;
+        color: white;
+        font-variant-numeric: tabular-nums;
+      }
+      #mixer button {
+        width: 19em;
+        height: 50em;
+      }
+      #mixer i {
+        position: relative;
+        height: 32em;
+        width: 3em;
+        background: #d1d1d1;
+        border-radius: 4em;
+      }
+      #mixer b {
+        position: absolute;
+        left: 50%;
+        translate: -50% 50%;
+        width: 14em;
+        height: 10em;
+        border-radius: 4em;
+        background: var(--ink);
+      }
+      #mixer b:after {
+        content: '';
+        position: absolute;
+        inset: 42% 25%;
+        background: white;
+        border-radius: 2em;
+      }
+      #ruler button {
+        width: 80em;
+        height: 43em;
+        overflow: hidden;
+        background: white;
+        border-radius: 10em;
+      }
+      #ruler strong {
+        position: absolute;
+        top: 0.65em;
+        font-variant-numeric: tabular-nums;
+      }
+      #ruler i {
+        position: absolute;
+        display: flex;
+        bottom: 6em;
+        left: 49%;
+        align-items: end;
+        transform-origin: bottom;
+      }
+      #ruler b {
+        width: 1.45em;
+        margin-right: 2.55em;
+        background: var(--ink);
+        border-radius: 1em;
+      }
+      #ruler em {
+        position: absolute;
+        bottom: 3em;
+        width: 2.4em;
+        height: 19em;
+        border-radius: 2em;
+        background: var(--coral);
+      }
+      #pad button {
+        width: 70em;
+        height: 43em;
+        overflow: hidden;
+        background: white;
+        border-radius: 8em;
+      }
+      #pad button:before {
+        content: '';
+        position: absolute;
+        inset: 10%;
+        background-image: radial-gradient(#d0d0d0 16%, transparent 19%);
+        background-size: 7em 7em;
+      }
+      #pad b,
+      #pad i {
+        position: absolute;
+        background: #aaa;
+      }
+      #pad b {
+        height: 100%;
+        width: 0.6em;
+        translate: -50% 0;
+      }
+      #pad i {
+        width: 100%;
+        height: 0.6em;
+        translate: 0 -50%;
+      }
+      #pad span {
+        position: absolute;
+        width: 11em;
+        height: 11em;
+        translate: -50% -50%;
+        border-radius: 50%;
+        background: var(--ink);
+      }
+
+      /* nav */
+      /* Dock */
+      .jd-tray {
+        position: relative;
+        display: flex;
+        height: 44em;
+        touch-action: none;
+      }
+      .jd-tray button {
+        width: 27em;
+        height: 100%;
+        border-radius: 7em;
+      }
+      .jd-lift,
+      .jd-cap {
+        display: grid;
+        place-items: center;
+        pointer-events: none;
+      }
+      .jd-cap {
+        width: 22.8em;
+        height: 22.8em;
+        background: #fff;
+        border-radius: 6.5em;
+        transition:
+          background 0.18s,
+          color 0.18s,
+          border-radius 0.35s var(--snap),
+          transform 0.14s;
+      }
+      .jd-cap svg {
+        width: 13.6em;
+        height: 13.6em;
+      }
+      .jd-tray button:nth-child(2) .jd-cap {
+        background: #79e0ae;
+      }
+      .jd-tray button:nth-child(5) .jd-cap {
+        background: #f0c562;
+      }
+      .jd-tray button:nth-child(6) .jd-cap {
+        background: #f37a84;
+      }
+      .jd-tray button:nth-child(6) svg {
+        fill: currentColor;
+      }
+      .jd-tray button[aria-pressed='true'] .jd-cap {
+        border-radius: 50%;
+        background: #292929;
+        color: #fff;
+      }
+      .jd-tray button:active .jd-cap {
+        transform: translateY(1em) scale(1.07, 0.88);
+      }
+      .jd-tray button::after {
+        content: '';
+        position: absolute;
+        bottom: 3.2em;
+        translate: var(--jd-shift, 0em) 0;
+        width: 3.3em;
+        height: 3.3em;
+        border-radius: 50%;
+        background: #292929;
+        transform: scale(0);
+        transition: transform 0.22s ease-out;
+      }
+      .jd-tray button[aria-pressed='true']::after {
+        transform: scale(1);
+        transition: transform 0.43s var(--snap);
+      }
+
+      /* Split-bar menu */
+      .jm-main {
+        width: 37em;
+        height: 37em;
+        border-radius: 11em;
+        background: #fff;
+        z-index: 1;
+        transition:
+          transform 0.42s var(--snap),
+          background 0.22s,
+          color 0.22s;
+      }
+      .jm-main span {
+        display: grid;
+        gap: 3.8em;
+        transition: transform 0.16s;
+      }
+      .jm-main:active span {
+        transform: scale(1.14, 0.75);
+      }
+      .jm-main i {
+        position: relative;
+        width: 19em;
+        height: 2.8em;
+        transition:
+          transform 0.43s var(--snap),
+          opacity 0.2s;
+      }
+      .jm-main i::before,
+      .jm-main i::after {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 56%;
+        height: 100%;
+        background: currentColor;
+        border-radius: 3em;
+        transition: width 0.3s var(--snap);
+      }
+      .jm-main i::after {
+        left: auto;
+        right: 0;
+      }
+      #menu .stage:not(.jm-open) .jm-grid i::before,
+      #menu .stage:not(.jm-open) .jm-grid i::after {
+        width: 39%;
+      }
+      .jm-open .jm-main {
+        transform: translateX(-26em) scale(0.76);
+        background: #292929;
+        color: #fff;
+      }
+      .jm-open .jm-main i:first-child {
+        transform: translateY(6.6em) rotate(45deg);
+      }
+      .jm-open .jm-main i:nth-child(2) {
+        transform: scaleX(0);
+        opacity: 0;
+      }
+      .jm-open .jm-main i:last-child {
+        transform: translateY(-6.6em) rotate(-45deg);
+      }
+      #jm-layouts {
+        display: flex;
+        gap: 2em;
+        position: absolute;
+        left: 43em;
+      }
+      #jm-layouts button {
+        width: 23em;
+        height: 27em;
+        border-radius: 7em;
+        background: #fff;
+        transform: translateX(-5em) scale(0.35);
+        opacity: 0;
+        transition:
+          transform 0.24s,
+          opacity 0.15s;
+      }
+      #jm-layouts svg {
+        width: 13em;
+        height: 13em;
+      }
+      #jm-layouts [aria-pressed='true'] {
+        background: #79e0ae;
+      }
+      .jm-open #jm-layouts button {
+        transform: none;
+        opacity: 1;
+        transition:
+          transform 0.4s var(--snap),
+          opacity 0.2s;
+      }
+      .jm-open #jm-layouts button:last-child {
+        transition-delay: 0.065s;
+      }
+      #jm-layouts button:active svg {
+        transform: scale(0.83);
+      }
+
+      /* Pager */
+      .jp-strip,
+      .jp-dots {
+        position: relative;
+        display: flex;
+        align-items: center;
+      }
+      .jp-strip > button {
+        width: 20em;
+        height: 24em;
+        border-radius: 7em;
+        background: #fff;
+        transition: transform 0.2s var(--snap);
+      }
+      .jp-strip > button:active {
+        transform: scale(0.86, 1.04);
+      }
+      .jp-strip svg {
+        width: 12em;
+        height: 12em;
+      }
+      .jp-dots button {
+        width: 12em;
+        height: 22em;
+        border-radius: 6em;
+      }
+      .jp-dots button::before,
+      .jp-dots i {
+        content: '';
+        width: 5em;
+        height: 5em;
+        border-radius: 50%;
+        background: #bcbcbc;
+      }
+      .jp-dots i {
+        position: absolute;
+        left: 2.5em;
+        width: 7em;
+        height: 7em;
+        background: #292929;
+        pointer-events: none;
+      }
+
+      /* Progress trail */
+      .jst-path {
+        position: relative;
+        display: flex;
+        align-items: center;
+      }
+      .jst-path::before,
+      .jst-path i {
+        content: '';
+        position: absolute;
+        left: 11em;
+        right: 11em;
+        height: 2em;
+        background: #dcdcdc;
+      }
+      .jst-path i {
+        background: #79e0ae;
+        transform-origin: left;
+        transition: transform 0.35s cubic-bezier(0.22, 0.96, 0.36, 1);
+      }
+      .jst-path button {
+        width: 22em;
+        height: 25em;
+        border-radius: 10em;
+      }
+      .jst-disc {
+        position: relative;
+        display: grid;
+        place-items: center;
+        width: 16em;
+        height: 16em;
+        background: #fff;
+        border-radius: 50%;
+        transition:
+          transform 0.42s var(--snap),
+          background 0.2s,
+          color 0.2s;
+      }
+      .jst-disc .md {
+        font-weight: 900;
+        transition: transform 0.26s var(--snap);
+      }
+      .jst-disc svg {
+        position: absolute;
+        width: 9em;
+        height: 9em;
+        transform: scale(0) rotate(-30deg);
+        transition: transform 0.3s var(--snap);
+      }
+      .jst-path .jst-done .jst-disc {
+        background: #79e0ae;
+      }
+      .jst-path .jst-done .md {
+        transform: scale(0);
+      }
+      .jst-path .jst-done svg {
+        transform: none;
+        transition-delay: 0.08s;
+      }
+      .jst-path [aria-current] .jst-disc {
+        background: #292929;
+        color: #fff;
+        transform: scale(1.28);
+      }
+      .jst-path button:active .jst-disc {
+        transform: scale(1.04, 0.87);
+      }
+
+      /* Collapsing path */
+      .jc-trail,
+      .jc-trail div {
+        display: flex;
+        align-items: center;
+      }
+      .jc-trail [hidden] {
+        display: none;
+      }
+      .jc-trail div > svg {
+        width: 6.2em;
+        height: 6.2em;
+        margin-inline: 1.2em;
+        color: #909090;
+      }
+      .jc-trail button {
+        width: 20em;
+        height: 25em;
+        border-radius: 8em;
+        background: #fff;
+        transition:
+          transform 0.2s,
+          background 0.2s;
+      }
+      .jc-trail button svg {
+        width: 12em;
+        height: 12em;
+      }
+      .jc-trail span,
+      .jc-trail [aria-current] svg {
+        display: none;
+      }
+      .jc-trail [aria-current] {
+        width: 28em;
+        color: #fff;
+        background: #292929;
+      }
+      .jc-trail [aria-current] span {
+        display: block;
+      }
+      .jc-trail > button {
+        background: transparent;
+        margin-left: 2em;
+      }
+      .jc-trail button:active {
+        transform: scale(0.84, 1.06);
+      }
+
+      /* Weather dropdown */
+      .jw-select {
+        display: flex;
+        justify-content: space-evenly;
+        width: 72em;
+        height: 27em;
+        border-radius: 9em;
+        background: #fff;
+        transition: transform 0.36s var(--snap);
+      }
+      .jw-mark {
+        width: 12.5em;
+        height: 12.5em;
+      }
+      .jw-sun .jw-mark {
+        color: #292929;
+      }
+      .jw-sun .jw-mark svg {
+        fill: #f0c562;
+      }
+      .jw-select > svg {
+        width: 9em;
+        height: 9em;
+        transition: transform 0.4s var(--snap);
+      }
+      .jw-open .jw-select {
+        transform: translateY(-11em) scale(0.93, 0.9);
+      }
+      .jw-open .jw-select > svg {
+        transform: rotate(180deg);
+      }
+      #jw-list {
+        position: absolute;
+        display: flex;
+        bottom: 4em;
+        transform: translateY(-7em) scale(0.8, 0.2);
+        transform-origin: center top;
+        background: #fff;
+        border-radius: 7em;
+        opacity: 0;
+        transition:
+          opacity 0.14s,
+          transform 0.26s;
+      }
+      .jw-open #jw-list {
+        opacity: 1;
+        transform: none;
+        transition:
+          opacity 0.2s,
+          transform 0.37s var(--snap);
+      }
+      #jw-list button {
+        width: 25em;
+        height: 20em;
+        border-radius: inherit;
+      }
+      #jw-list button[aria-selected='true'] {
+        color: #fff;
+        background: #292929;
+      }
+      #jw-list button:active span {
+        transform: scale(0.8);
+      }
+
+      /* Stamp launcher */
+      .jf-main,
+      #jf-stamps button {
+        border-radius: 50%;
+        transition:
+          transform 0.41s var(--snap),
+          background 0.2s,
+          opacity 0.16s;
+      }
+      .jf-main {
+        z-index: 1;
+        width: 34em;
+        height: 34em;
+        background: #292929;
+        color: #fff;
+      }
+      .jf-main > svg,
+      .jf-main span {
+        position: absolute;
+        width: 18em;
+        height: 18em;
+        transition:
+          transform 0.37s var(--snap),
+          opacity 0.16s;
+      }
+      .jf-main span {
+        color: #292929;
+      }
+      .jf-main span svg,
+      #jf-stamps svg {
+        fill: currentColor;
+      }
+      .jf-main:active > svg {
+        transform: rotate(18deg) scale(0.76);
+      }
+      .jf-main.jf-inked {
+        background: var(--stamp);
+      }
+      .jf-main.jf-inked > svg {
+        opacity: 0;
+        transform: scale(0.1);
+      }
+      .jf-open .jf-main {
+        transform: translateY(12em) scale(0.73);
+        background: #292929;
+      }
+      .jf-open .jf-main > svg {
+        transform: rotate(135deg);
+        opacity: 1;
+      }
+      .jf-open .jf-main span {
+        transform: scale(0);
+        opacity: 0;
+      }
+      #jf-stamps {
+        display: flex;
+        position: absolute;
+        gap: 6em;
+      }
+      #jf-stamps button {
+        width: 21em;
+        height: 21em;
+        opacity: 0;
+        transform: translateX(27em) scale(0.3);
+      }
+      #jf-stamps button:nth-child(2) {
+        transform: scale(0.3);
+      }
+      #jf-stamps button:nth-child(3) {
+        transform: translateX(-27em) scale(0.3);
+      }
+      #jf-stamps svg {
+        width: 11em;
+        height: 11em;
+      }
+      .jf-open #jf-stamps button {
+        opacity: 1;
+        transform: translateY(-3em) rotate(-12deg);
+      }
+      .jf-open #jf-stamps button:nth-child(2) {
+        transform: translateY(-14em);
+        transition-delay: 0.04s;
+      }
+      .jf-open #jf-stamps button:nth-child(3) {
+        transform: translateY(-3em) rotate(12deg);
+        transition-delay: 0.08s;
+      }
+      #jf-stamps button:active svg {
+        transform: scale(0.73);
+      }
+      #fab [role='status'] {
+        position: absolute;
+        width: 1em;
+        height: 1em;
+        clip-path: inset(50%);
+        overflow: hidden;
+        white-space: nowrap;
+      }
+
+      /* input */
+      /* Preserve native editing inside the otherwise non-selectable gallery. */
+      :is(#search, #pin, #tags, #field, #send) .stage input {
+        appearance: none;
+        -webkit-appearance: none;
+        min-width: 0;
+        width: 100%;
+        height: 100%;
+        margin: 0;
+        border: 0;
+        outline: none;
+        padding: 0;
+        font-family: inherit;
+        font-weight: 750;
+        line-height: normal;
+        background: transparent;
+        color: inherit;
+        caret-color: #292929;
+        user-select: text;
+        -webkit-user-select: text;
+        touch-action: manipulation;
+      }
+      :is(#search, #pin, #tags, #field, #send) .stage input::placeholder {
+        color: #707070;
+        opacity: 1;
+      }
+      :is(#search, #pin, #tags, #field, #send) .stage input::selection {
+        color: #292929;
+        background: #79e0ae;
+      }
+      :is(#search, #tags) .stage [hidden] {
+        display: none;
+      }
+      :is(.jsr-box, .jt-edit, .jv-answer, .jms-compose):focus-within {
+        box-shadow: inset 0 0 0 1.05em #292929;
+      }
+
+      /* Fruit search */
+      .jsr-box {
+        display: flex;
+        position: relative;
+        align-items: center;
+        width: 157em;
+        height: 29em;
+        padding: 0 3.5em 0 9em;
+        gap: 6em;
+        border-radius: 16em;
+        background: #fff;
+        transition:
+          transform 0.38s var(--snap),
+          box-shadow 0.14s;
+      }
+      .jsr-glass {
+        flex: none;
+        width: 12em;
+        height: 12em;
+        transition: transform 0.35s var(--snap);
+      }
+      .jsr-open .jsr-box {
+        transform: translateY(-10.5em);
+      }
+      .jsr-open .jsr-glass {
+        transform: rotate(-15deg);
+      }
+      .jsr-box button {
+        width: 18em;
+        height: 20em;
+        border-radius: 50%;
+      }
+      .jsr-box button svg {
+        width: 9em;
+        height: 9em;
+      }
+      .jsr-box .jsr-go {
+        width: 22em;
+        height: 22em;
+        color: #fff;
+        background: #292929;
+      }
+      .jsr-box .jsr-go svg {
+        width: 12em;
+        height: 12em;
+        transition: transform 0.22s var(--snap);
+      }
+      .jsr-box button:active svg {
+        transform: scale(0.78) rotate(24deg);
+      }
+      .jsr-box .jsr-go:active svg {
+        transform: translateX(2em) scale(0.8, 1.1);
+      }
+      #jsr-results,
+      .jsr-none {
+        position: absolute;
+        top: 35em;
+        display: flex;
+        gap: 3em;
+      }
+      #jsr-results button {
+        display: flex;
+        gap: 3em;
+        padding-inline: 6em;
+        height: 18em;
+        border-radius: 10em;
+        background: #fff;
+        animation: jsr-unfold 0.35s var(--snap) backwards;
+        transition:
+          background 0.16s,
+          color 0.16s;
+      }
+      #jsr-results button:nth-child(2) {
+        animation-delay: 0.045s;
+      }
+      #jsr-results button:nth-child(3) {
+        animation-delay: 0.09s;
+      }
+      #jsr-results svg {
+        width: 9em;
+        height: 9em;
+        fill: var(--fruit);
+        stroke: #292929;
+        transition: transform 0.25s var(--snap);
+      }
+      #jsr-results button[aria-selected='true'] {
+        background: #292929;
+        color: #fff;
+      }
+      #jsr-results button:is(:hover, [aria-selected='true']) svg {
+        transform: rotate(-15deg) scale(1.17);
+      }
+      .jsr-none {
+        line-height: 18em;
+        pointer-events: none;
+      }
+      .jsr-none span {
+        line-height: 1.2;
+      }
+      .jsr-open .jsr-none {
+        top: 40em;
+      }
+      @keyframes jsr-unfold {
+        from {
+          opacity: 0;
+          transform: translateY(-6em) scale(0.86, 0.53);
+        }
+        to {
+          opacity: 1;
+          transform: none;
+        }
+      }
+
+      /* The sleeping eye */
+      .jpw-eye {
+        width: 82em;
+        height: 29em;
+        display: flex;
+        justify-content: space-evenly;
+        border-radius: 10em;
+        background: #fff;
+      }
+      .jpw-word {
+        width: 44em;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+      .jpw-word > span {
+        position: relative;
+        width: 8em;
+        height: 14em;
+        display: grid;
+        place-items: center;
+      }
+      .jpw-word i {
+        position: absolute;
+        width: 4em;
+        height: 4em;
+        border-radius: 50%;
+        background: #292929;
+      }
+      .jpw-word .lg {
+        font-weight: 900;
+        line-height: 1;
+      }
+      .jpw-eye[aria-pressed='true'] .jpw-word i {
+        display: none;
+      }
+      .jpw-eye > svg {
+        width: 17em;
+        height: 15em;
+      }
+      .jpw-eye :is(.jpw-open, .jpw-shut) {
+        transform-origin: center;
+        transition:
+          transform 0.3s var(--snap),
+          opacity 0.14s;
+      }
+      .jpw-eye[aria-pressed='false'] .jpw-open,
+      .jpw-eye[aria-pressed='true'] .jpw-shut {
+        transform: scaleY(0.1);
+        opacity: 0;
+      }
+      .jpw-eye:active svg {
+        transform: scale(1.08, 0.77);
+      }
+
+      /* Verification code */
+      .jpn-row {
+        position: relative;
+        display: flex;
+        gap: 2.8em;
+      }
+      .jpn-digit {
+        position: relative;
+        display: grid;
+        place-items: center;
+        width: 19em;
+        height: 26em;
+        border-radius: 6.5em;
+        background: #fff;
+        font-weight: 900;
+        font-variant-numeric: tabular-nums;
+        transition:
+          background 0.25s,
+          box-shadow 0.15s;
+      }
+      .jpn-digit .lg:empty::before {
+        content: '';
+        display: block;
+        width: 0.54em;
+        height: 0.17em;
+        border-radius: 1em;
+        background: #dcdcdc;
+      }
+      .jpn-row:focus-within .jpn-current {
+        box-shadow: inset 0 0 0 1.1em #292929;
+      }
+      .jpn-full .jpn-digit {
+        background: #79e0ae;
+      }
+      .jpn-full .jpn-digit:nth-child(2) {
+        transition-delay: 0.04s;
+      }
+      .jpn-full .jpn-digit:nth-child(3) {
+        transition-delay: 0.08s;
+      }
+      .jpn-full .jpn-digit:nth-child(4) {
+        transition-delay: 0.12s;
+      }
+      #pin .stage input {
+        position: absolute;
+        inset: 0;
+        opacity: 0;
+        cursor: text;
+      }
+
+      /* Tag strip and inline editor */
+      .jt-row,
+      .jt-chips,
+      .jt-edit,
+      .jt-chips button {
+        display: flex;
+        align-items: center;
+      }
+      .jt-row {
+        max-width: 89em;
+        gap: 2.5em;
+      }
+      .jt-chips {
+        position: relative;
+        gap: 2.5em;
+        padding-block: 6em;
+        overflow-x: auto;
+        overscroll-behavior-inline: contain;
+        scrollbar-width: none;
+      }
+      .jt-chips::-webkit-scrollbar {
+        display: none;
+      }
+      .jt-chips button {
+        height: 20em;
+        gap: 1.8em;
+        padding-inline: 4em 3em;
+        background: #79e0ae;
+        border-radius: 7em;
+        touch-action: pan-x;
+        outline-offset: -1.2em;
+      }
+      .jt-chips button:nth-child(2n) {
+        background: #f0c562;
+      }
+      .jt-chips button:nth-child(3n) {
+        background: #fff;
+      }
+      .jt-chips .txt {
+        max-width: 5em;
+        overflow: hidden;
+        white-space: nowrap;
+        text-overflow: ellipsis;
+      }
+      .jt-chips svg {
+        width: 6.4em;
+        height: 6.4em;
+        transition: transform 0.2s var(--snap);
+      }
+      .jt-chips button:active svg {
+        transform: rotate(45deg) scale(0.68);
+      }
+      .jt-add {
+        width: 20em;
+        height: 20em;
+        background: #292929;
+        color: #fff;
+        border-radius: 50%;
+      }
+      .jt-add svg,
+      .jt-edit svg {
+        width: 10em;
+        height: 10em;
+      }
+      .jt-add:active svg {
+        transform: rotate(20deg);
+      }
+      .jt-edit {
+        width: 87em;
+        height: 25em;
+        background: #fff;
+        border-radius: 9em;
+        padding-inline: 6em 3em;
+      }
+      .jt-edit button {
+        width: 19em;
+        height: 19em;
+        border-radius: 50%;
+      }
+      .jt-edit button:last-child {
+        background: #79e0ae;
+      }
+
+      /* Arithmetic validation */
+      .jv-sum {
+        display: flex;
+        gap: 3em;
+        align-items: center;
+        font-weight: 900;
+      }
+      .jv-sum > svg {
+        width: 8em;
+        height: 8em;
+      }
+      .jv-answer {
+        display: block;
+        width: 19em;
+        height: 24em;
+        border-radius: 6.5em;
+        background: #fff;
+      }
+      .jv-answer input {
+        text-align: center;
+      }
+      .jv-sum button {
+        width: 21em;
+        height: 21em;
+        background: #292929;
+        color: #fff;
+        border-radius: 50%;
+        transition:
+          background 0.17s,
+          color 0.17s;
+      }
+      .jv-sum button svg {
+        width: 11em;
+        height: 11em;
+      }
+      .jv-sum button:active svg {
+        transform: scale(0.85);
+      }
+      .jv-yes button {
+        background: #79e0ae;
+        color: #292929;
+      }
+      .jv-no button {
+        background: #f37a84;
+        color: #292929;
+      }
+
+      /* Paper plane */
+      .jms-compose {
+        display: flex;
+        align-items: center;
+        gap: 3em;
+        position: relative;
+        width: 82em;
+        height: 28em;
+        padding-inline: 8em 3em;
+        border-radius: 14em;
+        background: #fff;
+      }
+      .jms-compose button {
+        width: 22em;
+        height: 22em;
+        border-radius: 50%;
+        color: #fff;
+        background: #292929;
+        transition: background 0.18s;
+      }
+      .jms-plane,
+      .jms-ok {
+        position: absolute;
+        width: 12em;
+        height: 12em;
+      }
+      .jms-plane {
+        transform: translate(-0.5em, 0.5em);
+        transition:
+          transform 0.3s var(--snap),
+          opacity 0.17s;
+      }
+      .jms-ok {
+        opacity: 0;
+        color: #292929;
+        transform: scale(0);
+        transition:
+          transform 0.3s var(--snap),
+          opacity 0.12s;
+      }
+      .jms-compose button:active .jms-plane {
+        transform: translate(-2em, 2em) rotate(-22deg);
+      }
+      .jms-compose [role='status'] {
+        position: absolute;
+        left: 8em;
+        pointer-events: none;
+      }
+      .jms-sent .jms-compose button {
+        background: #79e0ae;
+      }
+      .jms-sent .jms-plane {
+        transform: scale(0.4);
+        opacity: 0;
+      }
+      .jms-sent .jms-ok {
+        opacity: 1;
+        transform: none;
+        transition-delay: 0.24s;
+      }
+      #send .jms-sent input::placeholder {
+        opacity: 0;
+      }
+      #send .jms-sent input {
+        caret-color: transparent;
+      }
+
+      /* Twin scroll wheels */
+      .jtm-clock {
+        position: relative;
+        display: flex;
+        align-items: center;
+        width: 76em;
+        height: 50em;
+        justify-content: center;
+        gap: 6em;
+        overflow: hidden;
+      }
+      .jtm-clock::before {
+        content: '';
+        position: absolute;
+        width: 100%;
+        height: 20em;
+        border-radius: 8em;
+        background: #292929;
+      }
+      .jtm-clock button {
+        width: 32em;
+        height: 50em;
+        cursor: ns-resize;
+        border-radius: 6em;
+        font-variant-numeric: tabular-nums;
+        font-weight: 900;
+        outline-offset: -1em;
+      }
+      .jtm-clock button > span {
+        position: absolute;
+        display: grid;
+        place-items: center;
+        width: 100%;
+        height: 16em;
+        pointer-events: none;
+      }
+      .jtm-clock i {
+        display: grid;
+        position: absolute;
+        gap: 3em;
+        pointer-events: none;
+      }
+      .jtm-clock i::before,
+      .jtm-clock i::after {
+        content: '';
+        width: 2.5em;
+        height: 2.5em;
+        background: #fff;
+        border-radius: 50%;
+      }
+
+      /* gesture */
+      /* An envelope and a bin travel on the same horizontal rail. */
+      #swipe button {
+        position: absolute;
+        height: 34em;
+      }
+      #swipe .sw-letter {
+        width: 132em;
+        border-radius: 10em;
+        background: white;
+        z-index: 1;
+        cursor: grab;
+      }
+      #swipe .sw-letter:active,
+      #sort button:active,
+      #deck button:active {
+        cursor: grabbing;
+      }
+      #swipe .sw-letter svg:first-child {
+        position: absolute;
+        left: 9em;
+        width: 19em;
+        height: 17em;
+      }
+      #swipe .sw-lines {
+        position: absolute;
+        left: 36em;
+        top: 10em;
+        width: 52em;
+        height: 5em;
+        border-radius: 3em;
+        background: currentColor;
+      }
+      #swipe .sw-lines::after {
+        content: '';
+        position: absolute;
+        left: 0;
+        top: 10em;
+        background: #dcdcdc;
+        width: 70%;
+        height: 80%;
+        border-radius: inherit;
+      }
+      #swipe .sw-letter svg:last-child {
+        position: absolute;
+        right: 8em;
+        width: 14em;
+        height: 14em;
+      }
+      #sw-action {
+        width: 34em;
+        border-radius: 50%;
+        background: #f37a84;
+        color: white;
+        transition: background 0.18s;
+      }
+      #sw-action svg {
+        width: 19em;
+        height: 19em;
+      }
+      #sw-action .sw-lid {
+        transform-origin: 80% 25%;
+      }
+      #sw-action svg:last-child,
+      #sw-action.sw-undo .sw-bin {
+        display: none;
+      }
+      #sw-action.sw-undo svg:last-child {
+        display: block;
+      }
+      #sw-action.sw-undo {
+        background: #292929;
+      }
+
+      #refresh button {
+        width: 60em;
+        height: 48em;
+        border-radius: 20em;
+      }
+      #refresh .rf-drop {
+        stroke: none;
+        transition: fill 0.12s;
+      }
+      #refresh .rf-wheel,
+      #refresh .rf-count {
+        position: absolute;
+        display: grid;
+        place-items: center;
+        width: 29em;
+        height: 29em;
+      }
+      #refresh .rf-count {
+        font-weight: 850;
+        font-variant-numeric: tabular-nums;
+      }
+
+      #unlock button {
+        width: 84em;
+        height: 32em;
+        border-radius: 16em;
+        background: #dcdcdc;
+      }
+      #unlock .ul-fill {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        border-radius: inherit;
+        transform-origin: left;
+        background: #79e0ae;
+      }
+      #unlock button > svg {
+        position: absolute;
+        width: 15em;
+        height: 15em;
+      }
+      #unlock .ul-lock {
+        position: absolute;
+        left: 2em;
+        display: grid;
+        place-items: center;
+        width: 28em;
+        height: 28em;
+        border-radius: 50%;
+        background: #292929;
+        color: white;
+      }
+      #unlock .ul-lock svg {
+        width: 16em;
+        height: 16em;
+      }
+      #unlock .ul-lock path:first-child {
+        transform-origin: 29% 46%;
+      }
+
+      #sort button {
+        position: absolute;
+        width: 24em;
+        height: 34em;
+        border-radius: 7em;
+        background: white;
+        cursor: grab;
+      }
+      #sort .st-gold {
+        background: #f0c562;
+      }
+      #sort .lg {
+        transform: translateY(-15%);
+        font-weight: 850;
+      }
+      #sort svg {
+        position: absolute;
+        bottom: 3.9em;
+        width: 8.5em;
+        height: 5em;
+        opacity: 0.58;
+      }
+
+      #deck button {
+        width: 78em;
+        height: 44em;
+        border-radius: 8em;
+        cursor: grab;
+      }
+      #deck span {
+        position: absolute;
+        display: grid;
+        place-items: center;
+        width: 32em;
+        height: 39em;
+        border-radius: 6em;
+        background: white;
+        color: #f37a84;
+      }
+      #deck span:nth-child(2) {
+        background: #f0c562;
+        color: #292929;
+      }
+      #deck span:nth-child(3) {
+        background: #79e0ae;
+        color: #292929;
+      }
+      #deck svg {
+        width: 15em;
+        height: 15em;
+        fill: currentColor;
+      }
+
+      #zoom button,
+      #sheet button {
+        background: white;
+        overflow: hidden;
+        border-radius: 9em;
+      }
+      #zoom button {
+        width: 70em;
+        height: 40em;
+        cursor: zoom-in;
+      }
+      #zoom button[aria-pressed='true'] {
+        cursor: move;
+      }
+      #zoom .zm-lens {
+        position: absolute;
+        right: 2em;
+        bottom: 2em;
+        display: grid;
+        place-items: center;
+        width: 18em;
+        height: 18em;
+        border-radius: 50%;
+        color: white;
+        background: #292929;
+        cursor: pointer;
+      }
+      #zoom .zm-lens svg {
+        width: 11.5em;
+        height: 11.5em;
+      }
+      #zoom [aria-pressed='true'] .zm-lens path:last-child {
+        display: none;
+      }
+      #sheet button {
+        width: 76em;
+        height: 44em;
+        cursor: ns-resize;
+      }
+
+      /* feedback */
+      /* Wave, spring-loaded playhead and clock */
+      #seek button {
+        width: 176em;
+        height: 50em;
+        cursor: ew-resize;
+      }
+      #seek .fb-bubble {
+        position: absolute;
+        left: -14em;
+        top: -6em;
+        width: 28em;
+        height: 12em;
+        display: grid;
+        place-items: center;
+        background: #292929;
+        color: white;
+        border-radius: 7em;
+        font-variant-numeric: tabular-nums;
+        pointer-events: none;
+      }
+
+      /* Transport */
+      #playback .stage {
+        flex-direction: column;
+        gap: 4em;
+      }
+      #playback .fb-transport {
+        display: flex;
+        align-items: center;
+      }
+      #playback .fb-skip {
+        width: 25em;
+        height: 32em;
+        border-radius: 8em;
+      }
+      #playback .fb-skip svg {
+        width: 17em;
+        height: 17em;
+        fill: currentColor;
+        transition: transform 110ms;
+      }
+      #playback .fb-skip:active svg {
+        transform: scale(0.7);
+      }
+      #playback .fb-play,
+      #playback .fb-play span {
+        width: 34em;
+        height: 34em;
+        border-radius: 50%;
+      }
+      #playback .fb-play span {
+        display: grid;
+        place-items: center;
+        color: white;
+        background: #292929;
+        transition: transform 120ms;
+      }
+      #playback .fb-play:active span {
+        transform: scale(0.82);
+      }
+      #playback .fb-play svg {
+        width: 19em;
+        height: 19em;
+      }
+      #playback .fb-progress {
+        width: 68em;
+        height: 2.6em;
+        background: #dcdcdc;
+        border-radius: 2em;
+        overflow: hidden;
+      }
+      #playback .fb-progress span {
+        display: block;
+        width: 100%;
+        height: 100%;
+        background: #292929;
+        transform-origin: left;
+        transition: transform 90ms linear;
+      }
+
+      /* Clapper, shell and mute slash have separate pivots. */
+      #bell button {
+        width: 54em;
+        height: 39.6em;
+      }
+      #bell svg {
+        transition: transform 130ms;
+      }
+      #bell button:active svg {
+        transform: scale(1.04, 0.84) translateY(2em);
+      }
+      #bell .fb-shell {
+        transform-origin: 50% 12%;
+      }
+      #bell .fb-clapper {
+        transform-origin: 50% 48%;
+      }
+      #bell .fb-brass {
+        fill: white;
+        transition: fill 150ms;
+      }
+      #bell [aria-pressed='true'] .fb-brass {
+        fill: #f0c562;
+      }
+      #bell .fb-chime,
+      #bell .fb-mute {
+        transform-origin: center;
+        transition:
+          transform 290ms var(--snap),
+          opacity 125ms;
+      }
+      #bell [aria-pressed='false'] .fb-chime,
+      #bell [aria-pressed='true'] .fb-mute {
+        opacity: 0;
+        transform: scale(0.5);
+      }
+
+      /* Message */
+      #toast button {
+        width: 58em;
+        height: 48em;
+        border-radius: 8em;
+      }
+      #toast button svg {
+        width: 46em;
+        height: 32.58em;
+        transition: transform 380ms var(--snap);
+      }
+      #toast button:active svg {
+        transform: scale(1.06, 0.8);
+      }
+      #toast .fb-flap {
+        transform-origin: 50% 6%;
+        transition: transform 170ms ease-out;
+      }
+      #toast [aria-expanded='true'] svg {
+        transform: translateY(14em) scale(0.55);
+      }
+      #toast [aria-expanded='true'] .fb-flap {
+        transform: scaleY(-0.78);
+      }
+      #toast #fb-message {
+        position: absolute;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 3em;
+        width: 56em;
+        height: 17em;
+        background: #292929;
+        color: white;
+        border-radius: 9em;
+        pointer-events: none;
+        opacity: 0;
+        transform: scale(0.3);
+        transition:
+          transform 160ms ease-in,
+          opacity 90ms;
+      }
+      #toast #fb-message svg {
+        width: 9em;
+        height: 9em;
+        color: #79e0ae;
+      }
+      #toast [aria-expanded='true'] + #fb-message {
+        opacity: 1;
+        transform: translateY(-13em);
+        transition:
+          transform 455ms var(--snap) 65ms,
+          opacity 90ms 65ms;
+      }
+
+      /* Dot relay */
+      #loading button {
+        width: 60em;
+        height: 32em;
+        border-radius: 17em;
+      }
+      #loading button::before {
+        content: '';
+        position: absolute;
+        width: 60em;
+        height: 29em;
+        border-radius: 17em;
+        background: #292929;
+        transition:
+          transform 390ms var(--snap),
+          background 210ms;
+      }
+      #loading .fb-dots {
+        position: relative;
+        display: flex;
+        gap: 4.2em;
+        color: white;
+        transition:
+          color 180ms,
+          transform 180ms,
+          opacity 120ms;
+      }
+      #loading .fb-dots i {
+        width: 6em;
+        height: 6em;
+        border-radius: 50%;
+        background: currentColor;
+      }
+      #loading button:active::before {
+        transform: scale(0.87, 0.8);
+      }
+      #loading [data-state='busy']::before {
+        transform: scaleX(0.87);
+        background: white;
+      }
+      #loading [data-state='busy'] .fb-dots {
+        color: #292929;
+      }
+      #loading [data-state='busy'] i {
+        animation: fb-hop 560ms ease-in-out infinite;
+      }
+      #loading [data-state='busy'] i:nth-child(2) {
+        animation-delay: 85ms;
+      }
+      #loading [data-state='busy'] i:nth-child(3) {
+        animation-delay: 170ms;
+      }
+      @keyframes fb-hop {
+        0%,
+        65%,
+        100% {
+          transform: none;
+        }
+        12% {
+          transform: translateY(2em) scale(1.28, 0.7);
+        }
+        37% {
+          transform: translateY(-5em) scale(0.88, 1.26);
+        }
+        56% {
+          transform: translateY(1em) scale(1.15, 0.86);
+        }
+      }
+      #loading button svg {
+        position: absolute;
+        width: 17em;
+        height: 17em;
+        transform: rotate(-55deg) scale(0);
+        transition: transform 145ms;
+      }
+      #loading [data-state='done']::before {
+        width: 32em;
+        height: 32em;
+        background: #79e0ae;
+        animation: fb-fold 420ms ease-out;
+      }
+      @keyframes fb-fold {
+        from {
+          transform: scale(1.65, 0.88);
+        }
+        42% {
+          transform: scale(0.84, 1.13);
+        }
+        68% {
+          transform: scale(1.09, 0.94);
+        }
+        to {
+          transform: none;
+        }
+      }
+      #loading [data-state='done'] .fb-dots {
+        opacity: 0;
+        transform: scaleX(0.2);
+      }
+      #loading [data-state='done'] svg {
+        transform: none;
+        transition: transform 340ms var(--snap) 70ms;
+      }
+
+      /* Visual recording simulation */
+      #record .stage {
+        gap: 6em;
+      }
+      #record button {
+        width: 34em;
+        height: 34em;
+        border-radius: 50%;
+        border: 2.6em solid #292929;
+        transition: transform 300ms var(--snap);
+      }
+      #record button:active {
+        transform: scale(0.83);
+        transition-duration: 100ms;
+      }
+      #record button span {
+        width: 22em;
+        height: 22em;
+        background: #f37a84;
+        border-radius: 50%;
+        transition:
+          transform 420ms var(--snap),
+          border-radius 230ms;
+      }
+      #record [aria-pressed='true'] span {
+        transform: scale(0.68) rotate(90deg);
+        border-radius: 24%;
+      }
+      #record .fb-readout {
+        display: grid;
+        justify-items: center;
+        gap: 3em;
+      }
+      #record [role='timer'] {
+        font-variant-numeric: tabular-nums;
+      }
+      #record .fb-levels {
+        display: flex;
+        gap: 2.3em;
+        align-items: center;
+        height: 9em;
+      }
+      #record .fb-levels i {
+        width: 2.4em;
+        height: 2.4em;
+        background: #bcbcbc;
+        border-radius: 2em;
+      }
+      #record [aria-pressed='true'] + .fb-readout i {
+        background: #f37a84;
+        height: 8em;
+        animation: fb-peaks 640ms ease-in-out infinite alternate;
+        animation-delay: var(--fb-beat, 0ms);
+      }
+      #record .fb-levels i:nth-child(2) {
+        --fb-beat: -375ms;
+      }
+      #record .fb-levels i:nth-child(3) {
+        --fb-beat: -96ms;
+      }
+      #record .fb-levels i:nth-child(4) {
+        --fb-beat: -540ms;
+      }
+      #record .fb-levels i:nth-child(5) {
+        --fb-beat: -180ms;
+      }
+      #record .fb-levels i:nth-child(6) {
+        --fb-beat: -290ms;
+      }
+      #record .fb-levels i:nth-child(7) {
+        --fb-beat: -60ms;
+      }
+      @keyframes fb-peaks {
+        0%,
+        100% {
+          transform: scaleY(0.3);
+        }
+        25% {
+          transform: scaleY(1.25);
+        }
+        50% {
+          transform: scaleY(0.55);
+        }
+        75% {
+          transform: scaleY(1);
+        }
+      }
+
+      /* Two-sided playing card */
+      #flip button {
+        width: 60em;
+        height: 44em;
+        perspective: 140em;
+        cursor: grab;
+      }
+      #flip .fb-card {
+        position: relative;
+        width: 56em;
+        height: 36em;
+        transform-style: preserve-3d;
+        pointer-events: none;
+      }
+      #flip .fb-card span {
+        position: absolute;
+        inset: 0;
+        border-radius: 6em;
+        color: #f37a84;
+        background: white;
+        backface-visibility: hidden;
+      }
+      #flip .fb-card span + span {
+        transform: rotateY(180deg);
+        background: #292929;
+        color: white;
+      }
+      #flip .fb-card svg {
+        fill: currentColor;
+        stroke: none;
+      }
+
       @media (prefers-reduced-motion: reduce) {
         *,
         *::before,
@@ -739,7 +3012,7 @@
   <body>
     <div class="frame">
       <header>
-        <h1 aria-label="Jelly，弹性界面互动演示">
+        <h1 aria-label="Jelly，50 个弹性控件">
           <svg viewBox="0 0 370 165" aria-hidden="true">
             <defs>
               <g id="script" stroke-width="12.5">
@@ -758,8 +3031,10 @@
             <use href="#script" />
           </svg>
         </h1>
+        <nav aria-label="控件分类"><i aria-hidden="true"></i></nav>
+        <div class="turns"><button aria-label="上一组"></button><button aria-label="下一组"></button></div>
       </header>
-      <main aria-label="八种弹性控件">
+      <main aria-label="50 个弹性控件">
         <section id="signals" aria-label="信号灯">
           <div class="row">
             <button class="lamp" aria-label="红灯" aria-pressed="false">
@@ -1486,7 +3761,7 @@
       });
       stick.addEventListener('blur', centerStick);
 
-      const output = $('output');
+      const output = $('#counter output');
       let count = 0;
       const numberMotion = motion(() => {
         const fit = Math.min(1, 2.72 / output.value.length);
@@ -1576,45 +3851,47 @@
         $('span', play).textContent = '播放演示';
       }
       function demo() {
-        const actions = [
-          [340, () => light(0)],
-          [380, () => light(1)],
-          [500, () => light(2)],
-          [420, () => selectTab(0)],
-          [540, () => (tabItems().length > 1 ? selectTab(1) : newTab())],
-          [480, () => day(1)],
-          [510, () => day(-1)],
-          [440, () => radio(1)],
-          [530, () => radio(0)],
-          [310, transfers[0]],
-          [600, transfers[1]],
-          [
-            950,
-            () => {
-              stickDemo = true;
-              const start = performance.now();
-              function orbit(t) {
-                if (!stickDemo) return;
-                const a = ((t - start) / 930) * 2 * Math.PI;
-                steer(0.48 * Math.cos(a), 0.45 * Math.sin(a));
-                if (a < Math.PI * 2) requestAnimationFrame(orbit);
-              }
-              requestAnimationFrame(orbit);
-            },
-          ],
-          [
-            310,
-            () => {
-              stickDemo = false;
-              centerStick();
-            },
-          ],
-          [520, () => letter(1)],
-          [550, () => letter(-1)],
-          [340, keys[1]],
-          [660, keys[0]],
-          [500, () => light(1)],
-        ];
+        const actions = activePage
+          ? galleryPages[activePage].demos.map((fn) => [960, fn])
+          : [
+              [340, () => light(0)],
+              [380, () => light(1)],
+              [500, () => light(2)],
+              [420, () => selectTab(0)],
+              [540, () => (tabItems().length > 1 ? selectTab(1) : newTab())],
+              [480, () => day(1)],
+              [510, () => day(-1)],
+              [440, () => radio(1)],
+              [530, () => radio(0)],
+              [310, transfers[0]],
+              [600, transfers[1]],
+              [
+                950,
+                () => {
+                  stickDemo = true;
+                  const start = performance.now();
+                  function orbit(t) {
+                    if (!stickDemo) return;
+                    const a = ((t - start) / 930) * 2 * Math.PI;
+                    steer(0.48 * Math.cos(a), 0.45 * Math.sin(a));
+                    if (a < Math.PI * 2) requestAnimationFrame(orbit);
+                  }
+                  requestAnimationFrame(orbit);
+                },
+              ],
+              [
+                310,
+                () => {
+                  stickDemo = false;
+                  centerStick();
+                },
+              ],
+              [520, () => letter(1)],
+              [550, () => letter(-1)],
+              [340, keys[1]],
+              [660, keys[0]],
+              [500, () => light(1)],
+            ];
         playing = true;
         play.setAttribute('aria-pressed', 'true');
         $('span', play).textContent = '停止演示';
@@ -1665,6 +3942,2958 @@
             { duration: 610, easing: 'ease-out' },
           );
       });
+      // Shared gallery infrastructure. This file is the entire app; no assets are fetched.
+      const pages = [
+        ['original', '经典'],
+        ['choose', '选择'],
+        ['tune', '调节'],
+        ['nav', '导航'],
+        ['input', '输入'],
+        ['gesture', '手势'],
+        ['feedback', '反馈'],
+      ];
+      const gallery = $('main'),
+        rail = $('nav');
+      const galleryPages = pages.map(([key, title]) => ({ key, title, items: [], demos: [], leaves: [] }));
+      let activePage = 0;
+      function icon(d, weight = 2.8, viewBox = '0 0 24 24') {
+        return `<svg aria-hidden="true" viewBox="${viewBox}" stroke-width="${weight}"><path d="${d}"/></svg>`;
+      }
+      const crosshair = (el, px) => {
+        const b = el.getBoundingClientRect();
+        return (px - b.left) / b.width;
+      };
+      const runningFx = new WeakMap();
+      function bounce(el, frames, duration = 440, delay = 0) {
+        if (!el || reduce.matches) return;
+        runningFx.get(el)?.cancel();
+        const fx = el.animate(frames, { duration, delay, easing: 'ease-out' });
+        runningFx.set(el, fx);
+        return fx;
+      }
+      function pop(el) {
+        return bounce(
+          el,
+          [
+            { transform: 'scale(1.12,.75)' },
+            { transform: 'scale(.93,1.13)', offset: 0.36 },
+            { transform: 'scale(1.04,.96)', offset: 0.66 },
+            { transform: 'none' },
+          ],
+          390,
+        );
+      }
+      for (const s of $$('section', gallery)) {
+        s.dataset.group = 'original';
+        galleryPages[0].items.push(s);
+      }
+      let registration;
+      function card(id, title, markup) {
+        const page = registration;
+        const section = document.createElement('section');
+        section.className = page.items.length ? 'study' : 'study wide';
+        section.hidden = true;
+        section.dataset.group = page.key;
+        section.id = id;
+        section.setAttribute('aria-label', title);
+        section.innerHTML = `<div class="stage">${markup}</div><h2>${title}</h2>`;
+        const stage = section.firstElementChild;
+        gallery.append(section);
+        page.items.push(section);
+        return {
+          stage,
+          q: (s) => $(s, stage),
+          qa: (s) => $$(s, stage),
+          demo: (fn) => page.demos.push(fn),
+          leave: (fn) => page.leaves.push(fn),
+        };
+      }
+
+      // choose
+      registration = galleryPages[1];
+      {
+        // Stretchable end stops and velocity-dependent squish let direct manipulation interrupt a spring.
+        const checkPath = 'M5 12l5 5L20 6';
+        function snapRow(buttons, initial, draw) {
+          let index = initial,
+            hover = initial;
+          const select = (n, commit) => {
+            hover = clamp(n, 0, buttons.length - 1);
+            if (commit) {
+              index = hover;
+              buttons.forEach((el, i) => el.setAttribute('aria-pressed', String(i === index)));
+            }
+            draw(hover, commit);
+          };
+          buttons.forEach((el, i) => {
+            const nearest = ({ px }) => {
+              let dist = Infinity,
+                k = 0;
+              buttons.forEach((b, j) => {
+                const box = b.getBoundingClientRect(),
+                  v = Math.abs(px - box.left - box.width / 2);
+                if (v < dist) {
+                  dist = v;
+                  k = j;
+                }
+              });
+              select(k, false);
+            };
+            gesture(el, {
+              down() {
+                select(i, false);
+              },
+              move: nearest,
+              up(d, cancel) {
+                if (!cancel) nearest(d);
+                select(cancel ? index : hover, true);
+              },
+              tap() {
+                select(i, true);
+              },
+            });
+            arrows(el, (d) => {
+              select(index + d, true);
+              buttons[index].focus();
+            });
+          });
+          select(initial, true);
+          return () => select(wrap(index + 1, buttons.length), true);
+        }
+        {
+          const star = 'M12 2.5 15.1 8.8 22 9.7 17 14.6 18.2 21.3 12 18.1 5.8 21.3 7 14.6 2 9.7 8.9 8.8Z';
+          const { stage, q, qa, demo } = card(
+            'rating',
+            '星级评分',
+            `<div class="stars">${[1, 2, 3, 4, 5].map((n) => `<button aria-label="${n} 星"><i>${icon(star, 1.65)}</i></button>`).join('')}</div>`,
+          );
+          const stars = qa('button'),
+            row = q('.stars');
+          let value = 3,
+            over = value;
+          function show(n, commit = false) {
+            stars.forEach((b, i) => {
+              const fill = i < n;
+              if (b.classList.contains('lit') !== fill) {
+                b.classList.toggle('lit', fill);
+                bounce(
+                  $('i', b),
+                  [
+                    { transform: 'scale(.74,1.08) rotate(-12deg)' },
+                    { transform: `translateY(-18%) rotate(${fill ? 14 : -9}deg) scale(1.16)`, offset: 0.4 },
+                    { transform: 'scale(1.07,.9)', offset: 0.7 },
+                    { transform: 'none' },
+                  ],
+                  470,
+                  Math.abs(i - n + 1) * 30,
+                );
+              }
+              if (commit) b.setAttribute('aria-pressed', String(fill));
+            });
+            over = n;
+            if (commit) value = n;
+          }
+          stars.forEach((b, i) => {
+            gesture(b, {
+              down() {
+                show(i + 1);
+              },
+              move(d) {
+                show(clamp(Math.ceil(5 * crosshair(row, d.px)), 1, 5));
+              },
+              up(d, cancel) {
+                show(cancel ? value : over, true);
+                if (!cancel) pop(stars[value - 1]);
+              },
+              tap() {
+                show(i + 1, true);
+                pop(b);
+              },
+            });
+            arrows(b, (d) => {
+              show(clamp(value + d, 1, 5), true);
+              stars[value - 1].focus();
+            });
+          });
+          show(3, true);
+          demo(() => show(value === 5 ? 2 : 5, true));
+        }
+        {
+          const { q, demo } = card(
+            'switch',
+            '弹性开关',
+            `<button role="switch" aria-label="弹性开关"><span><i></i><i></i></span></button>`,
+          );
+          const b = q('button'),
+            knob = q('span');
+          let on = true;
+          const axis = motion(() => {
+            const speed = Math.min(0.29, Math.abs(x.v) * 0.021);
+            knob.style.transform = `translateX(${x.x * 100}%) scale(${1 + speed + hold.x * 0.12},${1 - speed * 0.72 - hold.x * 0.16})`;
+            knob.style.borderRadius = `${50 - speed * 56}%`;
+            knob.style.rotate = `${Math.min(7, x.v * 0.4)}deg`;
+          });
+          const x = axis(1, 465, 23),
+            hold = axis();
+          function toggle(next = !on) {
+            on = next;
+            b.setAttribute('aria-checked', String(on));
+            x.to(+on);
+            hold.to(0, -3);
+          }
+          toggle(true);
+          gesture(b, {
+            down() {
+              hold.to(1);
+            },
+            move(d) {
+              x.to(clamp(+on + (d.x * 2.22) / b.clientWidth, -0.09, 1.09));
+            },
+            up(d, cancel) {
+              toggle(cancel ? on : Math.abs(d.x) < 5 ? !on : d.x > 0);
+            },
+            tap: () => toggle(),
+          });
+          arrows(b, (d) => toggle(d > 0));
+          demo(() => toggle());
+        }
+        {
+          const { q, demo } = card(
+            'check',
+            '任务勾选',
+            `<button role="checkbox" aria-checked="false"><i>${icon(checkPath, 3.4)}</i><span class="md">喝杯水</span></button>`,
+          );
+          const b = q('button');
+          b.onclick = () => {
+            b.setAttribute('aria-checked', String(b.ariaChecked !== 'true'));
+            pop(q('i'));
+            bounce(q('span'), [
+              { transform: 'translateX(-7%)' },
+              { transform: 'translateX(4%)', offset: 0.43 },
+              { transform: 'none' },
+            ]);
+          };
+          demo(() => b.click());
+        }
+        {
+          const { stage, q, qa, demo } = card(
+            'segment',
+            '分段选择',
+            `<div class="seg"><i></i>${['日', '周', '月'].map((s) => `<button><span class="md">${s}</span></button>`).join('')}</div>`,
+          );
+          const bg = q('i'),
+            axis = motion(() => {
+              const f = Math.min(0.32, Math.abs(x.v) * 0.021);
+              bg.style.transform = `translateX(${100 * x.x}%) scale(${1 + f},${1 - 0.55 * f})`;
+            }),
+            x = axis(1, 440, 24);
+          demo(
+            snapRow(qa('button'), 1, (n, c) => {
+              x.to(n);
+              if (c) pop(qa('span')[n]);
+            }),
+          );
+        }
+        {
+          const { stage, qa, demo } = card(
+            'palette',
+            '颜色选择',
+            ['珊瑚红', '蜂蜜黄', '薄荷绿', '炭黑']
+              .map(
+                (s, i) =>
+                  `<button aria-label="${s}" style="--paint:${['#f37a84', '#f0c562', '#79e0ae', '#292929'][i]}"><i>${icon(checkPath, 3.5)}</i></button>`,
+              )
+              .join(''),
+          );
+          const ink = qa('i');
+          demo(
+            snapRow(qa('button'), 2, (n, c) => {
+              ink.forEach((el, i) => el.classList.toggle('picked', i === n));
+              if (c) pop(qa('button')[n]);
+            }),
+          );
+        }
+        {
+          const { q, qa, demo } = card(
+            'like',
+            '点赞',
+            `<button aria-label="点赞" aria-pressed="false"><i>${icon('M12 21C11 20 2 14 2 8A5.4 5.4 0 0 1 12 5 5.4 5.4 0 0 1 22 8C22 14 13 20 12 21Z', 2.2)}${'<b></b>'.repeat(8)}</i><span class="lg">24</span></button>`,
+          );
+          const b = q('button');
+          b.onclick = () => {
+            const yes = b.ariaPressed !== 'true';
+            b.setAttribute('aria-pressed', String(yes));
+            q('span').textContent = yes ? 25 : 24;
+            bounce(
+              q('svg'),
+              [
+                { transform: 'scale(.67)' },
+                { transform: 'scale(1.34) rotate(-9deg)', offset: 0.37 },
+                { transform: 'scale(.94,1.05)', offset: 0.68 },
+                { transform: 'none' },
+              ],
+              510,
+            );
+            bounce(
+              q('span'),
+              [
+                { transform: `translateY(${yes ? 40 : -40}%)`, opacity: 0 },
+                { transform: `translateY(${yes ? -12 : 12}%)`, opacity: 1, offset: 0.59 },
+                { transform: 'none' },
+              ],
+              355,
+            );
+            if (yes)
+              qa('b').forEach((a, i) =>
+                bounce(
+                  a,
+                  [
+                    { transform: `rotate(${i * 45}deg) translateY(-9em) scale(.3)`, opacity: 0 },
+                    { opacity: 1, offset: 0.25 },
+                    {
+                      transform: `rotate(${i * 45}deg) translateY(-${i % 2 ? 18 : 22}em) scale(1.2)`,
+                      opacity: 0,
+                    },
+                  ],
+                  490,
+                ),
+              );
+          };
+          demo(() => b.click());
+        }
+        {
+          const { q, demo } = card(
+            'save',
+            '收藏书签',
+            `<button aria-label="收藏书签" aria-pressed="false">${icon('M5 3Q5 2 6 2H18Q19 2 19 3V22L12 17 5 22Z', 2.1)}<i>${icon(checkPath, 3)}</i></button>`,
+          );
+          const b = q('button');
+          b.onclick = () => {
+            let yes = b.ariaPressed !== 'true';
+            b.setAttribute('aria-pressed', String(yes));
+            bounce(
+              b,
+              [
+                { transform: 'translateY(-16%) scale(1.15,.77)' },
+                { transform: 'translateY(12%) scale(.9,1.22)', offset: 0.42 },
+                { transform: 'translateY(-4%) scale(1.08,.93)', offset: 0.71 },
+                { transform: 'none' },
+              ],
+              510,
+            );
+          };
+          demo(() => b.click());
+        }
+      }
+
+      // tune
+      registration = galleryPages[2];
+      {
+        // A shared value model keeps keyboard steps, direct manipulation and replay in sync.
+        function adjust(
+          button,
+          initial,
+          draw,
+          { min = 0, max = 100, step = 1, position, begin, finish, overpull } = {},
+        ) {
+          let held = initial;
+          const spring = motion(() => draw(axis.x, pressure.x, axis.v));
+          const axis = spring(initial, 565, 29),
+            pressure = spring(0, 485, 22);
+          button.setAttribute('role', 'slider');
+          function set(n, instant = false) {
+            const low = typeof min === 'function' ? min() : min,
+              high = typeof max === 'function' ? max() : max;
+            const value = clamp(Math.round(n / step) * step, low, high);
+            for (const [attr, v] of Object.entries({ min: low, max: high, now: value }))
+              button.setAttribute('aria-value' + attr, v);
+            if (instant) axis.set(value);
+            else axis.to(value);
+          }
+          const move = (d) => {
+            if (position) {
+              const n = position(d, held);
+              if (Number.isFinite(n)) {
+                overpull?.(n - clamp(n, 0, 100));
+                set(n);
+              }
+            }
+          };
+          function tap() {
+            set(axis.goal > 80 ? 20 : axis.goal + 15);
+            pressure.kick(11);
+          }
+          gesture(button, {
+            down(d) {
+              held = axis.goal;
+              begin?.(d);
+              pressure.to(1);
+              move(d);
+            },
+            move,
+            up(d, cancel) {
+              if (cancel) set(held);
+              else move(d);
+              pressure.to(0);
+              overpull?.(0);
+              finish?.(cancel);
+            },
+            tap,
+          });
+          arrows(button, (d) => {
+            set(axis.goal + step * d);
+            pressure.kick(6);
+          });
+          button.addEventListener('keydown', (e) => {
+            if (e.key === 'Home' || e.key === 'End') {
+              e.preventDefault();
+              set(e.key === 'Home' ? -Infinity : Infinity);
+            }
+          });
+          set(initial, true);
+          draw(initial, 0, 0);
+          return { set, axis, pressure };
+        }
+        {
+          const { q, demo } = card(
+            'slider',
+            '弹力滑杆',
+            `<button aria-label="进度"><i><b></b><span></span></i><strong class="md"></strong></button>`,
+          );
+          const rail = q('i'),
+            fill = q('b'),
+            tip = q('span'),
+            number = q('strong');
+          const stretch = motion(() => {
+              tip.style.translate = `calc(-50% + ${pull.x}em) -50%`;
+              rail.style.scale = `${1 + Math.abs(pull.x) / 90} 1`;
+              rail.style.transformOrigin = pull.x < 0 ? 'right' : 'left';
+            }),
+            pull = stretch(0, 430, 18);
+          const ctl = adjust(
+            q('button'),
+            38,
+            (v, p, speed) => {
+              const n = clamp(v, 0, 100),
+                w = Math.min(0.38, Math.abs(speed) / 720);
+              fill.style.width = n + '%';
+              tip.style.left = n + '%';
+              tip.style.transform = `scale(${1 + w + p * 0.23},${1 - w * 0.57 + p * 0.22})`;
+              number.textContent = Math.round(n) + '%';
+              number.style.transform = `scale(${1 + p * 0.16})`;
+              rail.style.transform = `scaleY(${1 + p * 0.4})`;
+            },
+            { position: (d) => crosshair(rail, d.px) * 100, overpull: (n) => pull.to(4 * Math.tanh(n / 18)) },
+          );
+          demo(() => {
+            ctl.set(ctl.axis.goal > 60 ? 27 : 87);
+            ctl.pressure.kick(14);
+          });
+        }
+        {
+          const { q, qa, demo } = card(
+            'range',
+            '双端范围',
+            `<div class="limits"><i></i><button aria-label="最小值"><span class="txt"></span></button><button aria-label="最大值"><span class="txt"></span></button></div>`,
+          );
+          const handles = qa('button'),
+            limits = q('.limits'),
+            fill = q('i');
+          let target = [20, 75];
+          const pair = handles.map((b, i) =>
+            adjust(
+              b,
+              target[i],
+              (v, p) => {
+                b.style.left = v + '%';
+                b.style.transform = `scale(${1 + p * 0.19},${1 - p * 0.11})`;
+                b.style.zIndex = p > 0.2 ? 2 : 1;
+                $('span', b).textContent = Math.round(clamp(v, 0, 100));
+                fill.style[i ? 'right' : 'left'] = (i ? 100 - v : v) + '%';
+              },
+              {
+                min: () => (i ? target[0] + 22 : 0),
+                max: () => (i ? 100 : target[1] - 22),
+                position: (d) => crosshair(limits, d.px) * 100,
+              },
+            ),
+          );
+          const sync = () => {
+            target = pair.map((c) => c.axis.goal);
+            handles[0].setAttribute('aria-valuemax', target[1] - 22);
+            handles[1].setAttribute('aria-valuemin', target[0] + 22);
+          };
+          for (const type of ['pointermove', 'pointerup', 'pointercancel', 'click', 'keydown', 'pointerdown'])
+            limits.addEventListener(type, sync);
+          demo(() => {
+            const a = target[0] < 27;
+            pair[0].set(a ? 35 : 10);
+            sync();
+            pair[1].set(a ? 62 : 87);
+            sync();
+          });
+        }
+        {
+          const { q, qa, demo } = card(
+            'volume',
+            '音量调节',
+            `<button class="sound-btn" aria-label="静音" aria-pressed="false"><svg viewBox="0 0 32 32" stroke-width="3"><path d="M3 12H9L16 6V26L9 20H3Z" fill="currentColor"/><path d="M21 12Q25 16 21 20"/><path d="M25 7Q34 16 25 25"/><path d="M21 12L29 20M29 12L21 20"/></svg></button><button class="loud" aria-label="音量">${'<i></i>'.repeat(8)}</button>`,
+          );
+          let last = 60;
+          const levels = qa('i'),
+            waves = qa('path'),
+            speaker = q('.sound-btn');
+          const ctl = adjust(
+            q('.loud'),
+            60,
+            (v, p) => {
+              waves[1].style.opacity = clamp(v / 19, 0, 1);
+              waves[2].style.opacity = clamp((v - 32) / 26, 0, 1);
+              waves[3].style.opacity = clamp(1 - v * 0.5, 0, 1);
+              levels.forEach((bar, i) => {
+                bar.style.background = i + 0.5 < v * 0.08 ? '#292929' : '#cfcfcf';
+                bar.style.transform = `scaleY(${1 + p * 0.5 * Math.exp(-Math.abs(i - v * 0.08))})`;
+              });
+              speaker.setAttribute('aria-pressed', String(v < 1));
+            },
+            { step: 5, position: (d) => crosshair(q('.loud'), d.px) * 100 },
+          );
+          speaker.onclick = () => {
+            if (ctl.axis.goal) {
+              last = ctl.axis.goal;
+              ctl.set(0);
+            } else ctl.set(last);
+            pop(speaker);
+          };
+          demo(() => speaker.click());
+        }
+        {
+          const { q, demo } = card(
+            'dial',
+            '旋转调节',
+            `<button aria-label="旋钮"><svg viewBox="0 0 100 100" stroke-width="6"><path stroke="#dbdbdb" d="M20 80A42.43 42.43 0 1 1 80 80"/><path pathLength="100" d="M20 80A42.43 42.43 0 1 1 80 80" stroke-dasharray="100"/></svg><i></i><span class="txt"></span></button>`,
+          );
+          const knob = q('i'),
+            value = q('span'),
+            arc = q('path:last-child');
+          let box;
+          const ctl = adjust(
+            q('button'),
+            64,
+            (v, p, s) => {
+              knob.style.transform = `rotate(${v * 2.7 - 135}deg) scale(${1 - p * 0.08})`;
+              arc.style.strokeDashoffset = 100 - clamp(v, 0, 100);
+              value.textContent = Math.round(clamp(v, 0, 100));
+            },
+            {
+              begin() {
+                box = q('button').getBoundingClientRect();
+              },
+              position(d, origin) {
+                const x = d.px - box.x - box.width / 2,
+                  y = d.py - box.y - box.height / 2;
+                if (Math.hypot(x, y) < box.width * 0.11) return origin;
+                return (Math.atan2(x, -y) * 180) / Math.PI / 2.7 + 50;
+              },
+            },
+          );
+          demo(() => ctl.set(ctl.axis.goal > 50 ? 14 : 85));
+        }
+        {
+          const { qa, demo } = card(
+            'mixer',
+            '混音推子',
+            [1, 2, 3, 4]
+              .map(
+                (i) =>
+                  `<button aria-label="第 ${i} 路推子" aria-orientation="vertical"><i><b></b></i></button>`,
+              )
+              .join(''),
+          );
+          const lanes = qa('button').map((b, i) => {
+            const thumb = $('b', b),
+              track = $('i', b);
+            return adjust(
+              b,
+              [67, 32, 86, 51][i],
+              (v, p) => {
+                thumb.style.bottom = v + '%';
+                thumb.style.transform = `scale(${1 + p * 0.26},${1 - p * 0.2})`;
+              },
+              {
+                position(d) {
+                  const box = track.getBoundingClientRect();
+                  return ((box.bottom - d.py) / box.height) * 100;
+                },
+              },
+            );
+          });
+          demo(() => lanes.forEach((c) => c.set(100 - c.axis.goal)));
+        }
+        {
+          const { q, qa, demo } = card(
+            'ruler',
+            '刻度尺',
+            `<button aria-label="标尺"><strong class="md"></strong><i>${Array.from({ length: 141 }, (_, i) => `<b style="height:${i % 10 ? (i % 5 ? 5 : 8) : 12}em"></b>`).join('')}</i><em></em></button>`,
+          );
+          const track = q('i'),
+            value = q('strong'),
+            button = q('button');
+          const ctl = adjust(
+            button,
+            42,
+            (v, p) => {
+              track.style.transform = `translateX(${-(20 + v) * 4}em) scaleY(${1 + p * 0.15})`;
+              value.textContent = Math.round(clamp(v, 0, 100)) + ' mm';
+              value.style.transform = `scale(${1 + p * 0.17})`;
+            },
+            { position: (d, start) => start - (d.x / button.clientWidth) * 20 },
+          );
+          demo(() => ctl.set(ctl.axis.goal > 60 ? 42 : 74));
+        }
+        {
+          const { q, demo } = card(
+            'pad',
+            '二维触控板',
+            `<button aria-label="水平位置，方向键调整坐标"><b></b><i></i><span></span></button>`,
+          );
+          const btn = q('button'),
+            xLine = q('b'),
+            yLine = q('i'),
+            dot = q('span');
+          let box, startY;
+          const spring = motion(() => {
+              yLine.style.top = dot.style.top = y.x + '%';
+              btn.setAttribute('aria-valuetext', `X ${x.axis.goal}，Y ${y.goal}`);
+            }),
+            y = spring(37, 585, 29);
+          const x = adjust(
+            btn,
+            63,
+            (v, p) => {
+              xLine.style.left = dot.style.left = v + '%';
+              dot.style.transform = `scale(${1 + p * 0.35})`;
+              btn.setAttribute('aria-valuetext', `X ${Math.round(v)}，Y ${Math.round(y.goal)}`);
+            },
+            {
+              min: 9,
+              max: 91,
+              begin() {
+                startY = y.goal;
+                box = btn.getBoundingClientRect();
+              },
+              position(d) {
+                y.to(clamp(Math.round(((d.py - box.y) / box.height) * 100), 14, 86));
+                return ((d.px - box.x) / box.width) * 100;
+              },
+              finish(cancel) {
+                if (cancel) y.to(startY);
+              },
+            },
+          );
+          btn.addEventListener(
+            'keydown',
+            (e) => {
+              if (['ArrowUp', 'ArrowDown'].includes(e.key)) {
+                e.preventDefault();
+                e.stopImmediatePropagation();
+                y.to(clamp(y.goal + (e.key === 'ArrowUp' ? -4 : 4), 14, 86));
+              }
+            },
+            true,
+          );
+          y.set(37);
+          demo(() => {
+            x.set(100 - x.axis.goal);
+            y.to(100 - y.goal);
+            x.pressure.kick(12);
+          });
+        }
+      }
+
+      // nav
+      registration = galleryPages[3];
+      {
+        // The dock bends around the pointer. Only the drawing moves, not the hit grid.
+        {
+          const apps = [
+            ['主页', 'M3 10.5 10 4Q12 2 14 4L21 10.5V18Q21 21 18 21H6Q3 21 3 18ZM12 16V21', -12],
+            [
+              '对话',
+              'M4 20 5 16Q3 14 3 11C3 6 7 3 12 3S21 6 21 11 17 19 12 19Q10 19 9 18ZM8.5 11.5Q12 15.5 15.5 11.5',
+              12,
+            ],
+            [
+              '音乐',
+              'M9 16V5L20 3V14M9 9 20 7M9 16.5a3.2 2.8 0 1 1-6.4 0 3.2 2.8 0 1 1 6.4 0M20 14.5a3.2 2.8 0 1 1-6.4 0 3.2 2.8 0 1 1 6.4 0',
+              -21,
+            ],
+            ['时钟', 'M21.5 12a9.5 9.5 0 1 1-19 0 9.5 9.5 0 1 1 19 0M12 6.5V12L16 14', 360],
+            [
+              '相册',
+              'M3 7Q3 3 7 3H17Q21 3 21 7V17Q21 21 17 21H7Q3 21 3 17ZM3 16 7.5 12 12 16 16 12 21 17M14.5 7.8h.1',
+              13,
+            ],
+            [
+              '喜欢',
+              'M12 21C9 19 2.5 14 2.5 8.7A5.2 5.2 0 0 1 12 5.9 5.2 5.2 0 0 1 21.5 8.7C21.5 14 15 19 12 21Z',
+              -11,
+            ],
+          ];
+          let current = 2;
+          const { q, qa, demo, leave } = card(
+            'dock',
+            '应用程序坞',
+            `<div class="jd-tray">${apps
+              .map(
+                ([name, path], i) => `
+    <button aria-label="${name}" aria-pressed="${i === current}"><span class="jd-lift"><span class="jd-cap">${icon(path, 2.65)}</span></span></button>`,
+              )
+              .join('')}</div>`,
+          );
+          const tray = q('.jd-tray'),
+            buttons = qa('button'),
+            faces = qa('.jd-lift');
+          const spring = motion(draw),
+            lifts = buttons.map(() => spring(0, 650, 34)),
+            shifts = buttons.map(() => spring(0, 650, 34));
+          function draw() {
+            faces.forEach((face, i) => {
+              const v = lifts[i].x;
+              face.style.transform = `translate(${shifts[i].x}em,${-5.8 * v}em) scale(${1 + 0.43 * v})`;
+              buttons[i].style.setProperty('--jd-shift', `${shifts[i].x}em`);
+            });
+          }
+          function magnify(at) {
+            lifts.forEach((lift, i) => {
+              const d = i - at;
+              lift.to(at === null ? 0 : Math.exp(-d * d * 1.12));
+              shifts[i].to(at === null ? 0 : 8.4 * Math.tanh(1.35 * d));
+            });
+          }
+          function select(i) {
+            buttons[current].setAttribute('aria-pressed', 'false');
+            current = i;
+            buttons[i].setAttribute('aria-pressed', 'true');
+            bounce(
+              faces[i].firstElementChild,
+              [
+                { transform: 'translateY(2em) scale(1.13,.74)' },
+                { transform: 'translateY(-4em) scale(.92,1.14)', offset: 0.34 },
+                { transform: 'translateY(1em) scale(1.07,.93)', offset: 0.68 },
+                { transform: 'none' },
+              ],
+              510,
+            );
+            bounce(
+              buttons[i].querySelector('svg'),
+              [
+                { transform: `rotate(${apps[i][2]}deg)` },
+                { transform: `rotate(${i === 3 ? -6 : -0.45 * apps[i][2]}deg)`, offset: 0.69 },
+                { transform: 'none' },
+              ],
+              520,
+            );
+          }
+          let bounds,
+            dragging = false,
+            touch = false;
+          function indexAt(x) {
+            return clamp(((x - bounds.left) / bounds.width) * apps.length - 0.5, 0, apps.length - 1);
+          }
+          tray.addEventListener('pointerenter', () => {
+            bounds = tray.getBoundingClientRect();
+          });
+          tray.addEventListener('pointermove', (e) => {
+            if (!dragging && e.pointerType !== 'touch' && bounds?.width) magnify(indexAt(e.clientX));
+          });
+          tray.addEventListener('pointerleave', () => {
+            if (!dragging) magnify(null);
+          });
+          tray.addEventListener(
+            'pointerdown',
+            (e) => {
+              touch = e.pointerType === 'touch';
+            },
+            true,
+          );
+          buttons.forEach((button, i) => {
+            gesture(button, {
+              down(d) {
+                dragging = true;
+                bounds = tray.getBoundingClientRect();
+                magnify(indexAt(d.px));
+              },
+              move: (d) => magnify(indexAt(d.px)),
+              up(d, cancel) {
+                dragging = false;
+                const inside =
+                  !cancel &&
+                  d.px >= bounds.left &&
+                  d.px <= bounds.right &&
+                  d.py >= bounds.top &&
+                  d.py <= bounds.bottom;
+                if (inside) select(Math.round(indexAt(d.px)));
+                if (touch || !inside) magnify(null);
+              },
+              tap: () => select(i),
+            });
+            button.onfocus = () => {
+              if (button.matches(':focus-visible')) magnify(i);
+            };
+            button.onblur = () => {
+              if (!dragging) magnify(null);
+            };
+            arrows(button, (dir) => {
+              const next = wrap(i + dir, apps.length);
+              buttons[next].focus({ preventScroll: true });
+              select(next);
+            });
+          });
+          draw();
+          demo(() => {
+            select(wrap(current + 1, apps.length));
+            lifts.forEach((lift, i) => lift.kick(Math.abs(current - i) === 1 ? 15 : 0));
+          });
+          leave(() => {
+            dragging = false;
+            magnify(null);
+          });
+        }
+
+        // The hamburger splits into the chosen layout when the tray closes.
+        {
+          const { stage, q, qa, demo, leave } = card(
+            'menu',
+            '菜单切换',
+            `
+    <button class="jm-main" aria-label="布局菜单" aria-expanded="false" aria-controls="jm-layouts">
+      <span><i></i><i></i><i></i></span>
+    </button>
+    <div id="jm-layouts" inert>
+      <button aria-label="列表" aria-pressed="true">${icon('M4 5H20M4 12H20M4 19H20', 3.6)}</button>
+      <button aria-label="网格" aria-pressed="false">${icon('M4 5H8M16 5H20M4 12H8M16 12H20M4 19H8M16 19H20', 3.6)}</button>
+    </div>`,
+          );
+          const main = q('.jm-main'),
+            layouts = q('#jm-layouts'),
+            options = qa('#jm-layouts button');
+          function show(open) {
+            stage.classList.toggle('jm-open', open);
+            main.setAttribute('aria-expanded', open);
+            layouts.inert = !open;
+          }
+          main.onclick = () => show(layouts.inert);
+          options.forEach(
+            (option, i) =>
+              (option.onclick = () => {
+                options.forEach((b) => b.setAttribute('aria-pressed', b === option));
+                main.classList.toggle('jm-grid', i === 1);
+                if (layouts.contains(document.activeElement)) main.focus({ preventScroll: true });
+                show(false);
+              }),
+          );
+          stage.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+              show(false);
+              main.focus({ preventScroll: true });
+            }
+          });
+          demo(() => main.click());
+          leave(() => show(false));
+        }
+
+        // The page indicator stretches between dots, then catches up with its tip.
+        {
+          const { q, qa, demo } = card(
+            'pager',
+            '分页器',
+            `<div class="jp-strip">
+    <button aria-label="上一页">${icon('M15 5 8 12 15 19', 4)}</button>
+    <div class="jp-dots">${[1, 2, 3, 4].map((n) => `<button aria-label="第 ${n} 页"></button>`).join('')}<i></i></div>
+    <button aria-label="下一页">${icon('M9 5 16 12 9 19', 4)}</button></div>`,
+          );
+          const dots = qa('.jp-dots button'),
+            ink = q('.jp-dots i'),
+            [prev, next] = qa('.jp-strip > button');
+          let current = 1;
+          const spring = motion(draw),
+            tip = spring(current, 640, 30),
+            tail = spring(current, 315, 21);
+          function draw() {
+            const delta = Math.abs(tip.x - tail.x);
+            ink.style.transform = `translateX(${6 * (tip.x + tail.x)}em) scale(${1 + delta * 1.45},${1 / (1 + delta * 0.5)})`;
+          }
+          function go(n) {
+            dots[current].removeAttribute('aria-current');
+            current = wrap(n, dots.length);
+            dots[current].setAttribute('aria-current', 'page');
+            tip.to(current);
+            tail.to(current);
+          }
+          dots.forEach(
+            (dot, i) =>
+              (dot.onclick = () => {
+                go(i);
+                pop(dot);
+              }),
+          );
+          [prev, next].forEach(
+            (button, i) =>
+              (button.onclick = () => {
+                const dir = i ? 1 : -1;
+                go(current + dir);
+                bounce(
+                  button.firstElementChild,
+                  [
+                    { transform: `translateX(${dir * 3}em) scaleX(.62)` },
+                    { transform: `translateX(${-dir}em)` },
+                    { transform: 'none' },
+                  ],
+                  330,
+                );
+              }),
+          );
+          arrows(q('.jp-strip'), (dir) => go(current + dir));
+          dots[current].setAttribute('aria-current', 'page');
+          draw();
+          demo(() => next.click());
+        }
+
+        // Numbered stepping stones leave a checked trail behind the current step.
+        {
+          const { q, qa, demo } = card(
+            'steps',
+            '步骤导航',
+            `<div class="jst-path"><i></i>${[1, 2, 3, 4]
+              .map(
+                (n) => `
+    <button><span class="jst-disc"><span class="md">${n}</span>${icon('M4 12 10 18 20 6', 4)}</span></button>`,
+              )
+              .join('')}</div>`,
+          );
+          const steps = qa('button'),
+            line = q('.jst-path i');
+          let current = 1;
+          function go(i) {
+            current = i;
+            line.style.transform = `scaleX(${i / (steps.length - 1)})`;
+            steps.forEach((step, index) => {
+              const finished = index < current;
+              step.setAttribute('aria-label', `第 ${index + 1} 步${finished ? '，已完成' : ''}`);
+              step.classList.toggle('jst-done', finished);
+              if (index === current) step.setAttribute('aria-current', 'step');
+              else step.removeAttribute('aria-current');
+            });
+          }
+          steps.forEach((step, i) => {
+            step.onclick = () => {
+              go(i);
+              pop(step);
+            };
+            arrows(step, (dir) => {
+              const next = steps[wrap(i + dir, steps.length)];
+              next.focus({ preventScroll: true });
+              next.click();
+            });
+          });
+          go(current);
+          demo(() => steps[wrap(current + 1, steps.length)].click());
+        }
+
+        // An ancestor folds away its children, leaving a route back down the trail.
+        {
+          const path = [
+            ['主页', 'M3 11 12 3 21 11V19Q21 21 19 21H5Q3 21 3 19ZM12 16V21'],
+            ['相册', 'M3 7Q3 4 6 4H10L13 7H18Q21 7 21 10V17Q21 20 18 20H6Q3 20 3 17ZM3 10H21'],
+            ['山野', 'M2 19 9 6 14 15 17 10 22 19Z'],
+          ];
+          const { q, qa, demo } = card(
+            'crumbs',
+            '面包屑',
+            `<div class="jc-trail">${path
+              .map(
+                ([name, d], i) => `
+    <div>${i ? icon('M9 5 16 12 9 19', 4) : ''}<button aria-label="${name}">${icon(d)}<span class="sm">${name}</span></button></div>`,
+              )
+              .join('')}
+    <button aria-label="前进">${icon('M4 12H20M13 5 20 12 13 19', 3.4)}</button></div>`,
+          );
+          const nodes = qa('.jc-trail div button'),
+            next = q('.jc-trail > button');
+          let current = 2;
+          function visit(i) {
+            current = i;
+            nodes.forEach((node, n) => {
+              node.parentElement.hidden = n > i;
+              if (n === i) node.setAttribute('aria-current', 'page');
+              else node.removeAttribute('aria-current');
+            });
+            next.hidden = i === nodes.length - 1;
+          }
+          function jump(i) {
+            const dir = Math.sign(i - current);
+            visit(i);
+            bounce(
+              nodes[i],
+              [
+                { transform: `translateX(${dir * 8}em) scale(.62,1.12)` },
+                { transform: 'scale(1.12,.9)' },
+                { transform: 'none' },
+              ],
+              410,
+            );
+          }
+          nodes.forEach((node, n) => (node.onclick = () => jump(n)));
+          next.onclick = () => {
+            const keyboard = next.matches(':focus-visible');
+            jump(Math.min(current + 1, nodes.length - 1));
+            if (keyboard) nodes[current].focus({ preventScroll: true });
+          };
+          visit(current);
+          demo(() => jump(current ? current - 1 : 2));
+        }
+
+        // A weather picker unfolds into three short, tappable choices.
+        {
+          const weather = [
+            [
+              '晴天',
+              'M17 12A5 5 0 1 1 7 12 5 5 0 1 1 17 12M12 1V2M12 22V23M1 12H2M22 12H23M4 4 5 5M19 19 20 20M4 20 5 19M19 5 20 4',
+            ],
+            ['多云', 'M7 19A5 5 0 0 1 6 9A7 7 0 0 1 19.5 11A4 4 0 0 1 18 19Z'],
+            [
+              '小雨',
+              'M6 14A4 4 0 0 1 6 6.5A6.6 6.6 0 0 1 18.5 8A3 3 0 0 1 18 14ZM8 18 7 21M13 18 12 21M18 18 17 21',
+            ],
+          ];
+          const { stage, q, qa, demo, leave } = card(
+            'dropdown',
+            '下拉选择',
+            `
+    <button class="jw-select" aria-expanded="false" aria-haspopup="listbox" aria-controls="jw-list">
+      <span class="jw-mark"></span><span class="md"></span>${icon('M5 9 12 16 19 9', 3.8)}
+    </button>
+    <div id="jw-list" role="listbox" aria-label="天气" inert>${weather.map(([name]) => `<button role="option"><span class="sm">${name}</span></button>`).join('')}</div>`,
+          );
+          const toggle = q('.jw-select'),
+            list = q('#jw-list'),
+            options = qa('[role=option]'),
+            mark = q('.jw-mark');
+          let current = 0;
+          function outside(e) {
+            if (!stage.contains(e.target)) show(false);
+          }
+          function show(open) {
+            toggle.setAttribute('aria-expanded', open);
+            list.inert = !open;
+            stage.classList.toggle('jw-open', open);
+            if (open) document.addEventListener('pointerdown', outside);
+            else document.removeEventListener('pointerdown', outside);
+          }
+          function choose(i) {
+            current = i;
+            options.forEach((opt, n) => opt.setAttribute('aria-selected', i === n));
+            mark.innerHTML = icon(weather[i][1], 2.6);
+            q('.jw-select .md').textContent = weather[i][0];
+            toggle.classList.toggle('jw-sun', i === 0);
+          }
+          toggle.onclick = () => show(list.inert);
+          options.forEach(
+            (opt, i) =>
+              (opt.onclick = () => {
+                choose(i);
+                if (list.contains(document.activeElement)) toggle.focus({ preventScroll: true });
+                show(false);
+                bounce(
+                  mark,
+                  [
+                    { transform: 'rotate(-65deg) scale(.5)' },
+                    { transform: 'rotate(14deg) scale(1.14)' },
+                    { transform: 'none' },
+                  ],
+                  480,
+                );
+              }),
+          );
+          stage.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+              show(false);
+              toggle.focus({ preventScroll: true });
+            }
+            if (!['ArrowDown', 'ArrowUp', 'ArrowLeft', 'ArrowRight'].includes(e.key)) return;
+            e.preventDefault();
+            const dir = ['ArrowDown', 'ArrowRight'].includes(e.key) ? 1 : -1;
+            const n = options.indexOf(e.target);
+            show(true);
+            options[n < 0 ? current : wrap(n + dir, options.length)].focus({ preventScroll: true });
+          });
+          stage.addEventListener('focusout', (e) => {
+            if (e.relatedTarget && !stage.contains(e.relatedTarget)) show(false);
+          });
+          choose(current);
+          demo(() => (list.inert ? show(true) : options[(current + 1) % options.length].click()));
+          leave(() => show(false));
+        }
+
+        // Three stamps spring out from one floating button and snap back into it.
+        {
+          const stamps = [
+            ['星星', 'M12 2 15.1 8.3 22 9.5 17 14.3 18 21 12 17.8 6 21 7 14.3 2 9.5 8.9 8.3Z', '#f0c562'],
+            [
+              '爱心',
+              'M12 21C9 19 2.5 14 2.5 8.7A5.2 5.2 0 0 1 12 5.9 5.2 5.2 0 0 1 21.5 8.7C21.5 14 15 19 12 21Z',
+              '#f37a84',
+            ],
+            ['闪电', 'M14 2 4 14H11L10 22 20 10H13Z', '#79e0ae'],
+          ];
+          const { stage, q, qa, demo, leave } = card(
+            'fab',
+            '悬浮操作',
+            `
+    <button class="jf-main" aria-expanded="false" aria-controls="jf-stamps" aria-label="选择印章">${icon('M4 12H20M12 4V20', 3.8)}<span></span></button>
+    <div id="jf-stamps" inert>${stamps.map(([name, d, color]) => `<button aria-label="${name}" style="background:${color}">${icon(d)}</button>`).join('')}</div>
+    <span role="status"></span>`,
+          );
+          const main = q('.jf-main'),
+            panel = q('#jf-stamps'),
+            stamp = q('.jf-main span'),
+            items = qa('#jf-stamps button');
+          let current = -1;
+          function show(open) {
+            main.setAttribute('aria-expanded', open);
+            stage.classList.toggle('jf-open', open);
+            panel.inert = !open;
+          }
+          main.onclick = () => show(panel.inert);
+          items.forEach(
+            (item, i) =>
+              (item.onclick = () => {
+                current = i;
+                stamp.innerHTML = icon(stamps[i][1]);
+                main.style.setProperty('--stamp', stamps[i][2]);
+                main.classList.add('jf-inked');
+                q('[role=status]').textContent = stamps[i][0];
+                if (panel.contains(document.activeElement)) main.focus({ preventScroll: true });
+                show(false);
+                bounce(
+                  stamp.firstElementChild,
+                  [
+                    { transform: `translate(${(i - 1) * 24}em,-10em) rotate(${(i - 1) * 60}deg) scale(.5)` },
+                    { transform: 'translateY(1em) scale(1.24,.75)', offset: 0.6 },
+                    { transform: 'none' },
+                  ],
+                  460,
+                );
+              }),
+          );
+          stage.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+              show(false);
+              main.focus({ preventScroll: true });
+            }
+          });
+          demo(() => (panel.inert ? show(true) : items[(current + 1) % items.length].click()));
+          leave(() => show(false));
+        }
+      }
+
+      // input
+      registration = galleryPages[4];
+      {
+        // Local autocomplete. Fruit drawings double as a visual index of the results.
+        {
+          const fruits = [
+            [
+              '草莓',
+              'caomei strawberry',
+              '#f37a84',
+              'M12 6C2 3 1 11 8 19Q12 24 16 19C23 11 22 3 12 6ZM8 2 12 6 16 2M8 11h.2M15 11h.2M12 16h.2',
+            ],
+            [
+              '柠檬',
+              'ningmeng lemon',
+              '#f0c562',
+              'M5 21Q2 21 3 17C.5 10 9 1 16 3Q22 1 21 7C23 14 14 23 7 20ZM8 13Q8 10 12 8',
+            ],
+            [
+              '青梨',
+              'qingli pear',
+              '#79e0ae',
+              'M12 5Q8 5 8 9C8 12 4 12 4 16 4 24 20 24 20 16 20 12 16 12 16 9Q16 5 12 5ZM12 5Q12 2 15 1M8 16Q8 17 9 17',
+            ],
+          ];
+          const { stage, q, qa, demo, leave } = card(
+            'search',
+            '搜索框',
+            `
+    <div class="jsr-box">
+      <span class="jsr-glass">${icon('M17.5 10.5a7 7 0 1 1-14 0 7 7 0 1 1 14 0M16 16 21.5 21.5', 3.2)}</span>
+      <input type="text" class="md" role="combobox" aria-label="搜索水果" aria-controls="jsr-results" aria-expanded="false" aria-autocomplete="list" placeholder="搜索水果" autocomplete="off" maxlength="24" spellcheck="false">
+      <button aria-label="清空搜索" hidden>${icon('M6 6 18 18M18 6 6 18', 3.5)}</button>
+      <button aria-label="搜索" class="jsr-go">${icon('M4 12H20M13 5 20 12 13 19', 3.5)}</button>
+    </div>
+    <div id="jsr-results" role="listbox" aria-label="水果" hidden>${fruits
+      .map(
+        ([name, , color, d], i) => `
+      <button role="option" id="jsr-${i}" aria-selected="false" tabindex="-1" style="--fruit:${color}">${icon(d, 2.3)}<span class="txt">${name}</span></button>`,
+      )
+      .join('')}</div>
+    <span class="jsr-none" role="status"><span class="txt"></span></span>`,
+          );
+          const box = q('input'),
+            list = q('#jsr-results'),
+            options = qa('[role=option]'),
+            [clear, go] = qa('.jsr-box button');
+          let matches = [],
+            active = -1;
+          function highlight(i) {
+            active = i;
+            options.forEach((option, n) => option.setAttribute('aria-selected', i === n));
+            if (i < 0) box.removeAttribute('aria-activedescendant');
+            else box.setAttribute('aria-activedescendant', options[i].id);
+          }
+          function outside(e) {
+            if (!stage.contains(e.target)) close();
+          }
+          function close() {
+            stage.classList.remove('jsr-open');
+            list.hidden = true;
+            q('.jsr-none span').textContent = '';
+            box.setAttribute('aria-expanded', 'false');
+            highlight(-1);
+            document.removeEventListener('pointerdown', outside);
+          }
+          function search() {
+            const query = box.value.trim().toLowerCase();
+            clear.hidden = !box.value;
+            matches = [];
+            fruits.forEach(([name, aliases], i) => {
+              options[i].hidden = !!query && !name.includes(query) && !aliases.includes(query);
+              if (!options[i].hidden) matches.push(i);
+            });
+            list.hidden = !matches.length;
+            highlight(-1);
+            box.setAttribute('aria-expanded', !list.hidden);
+            q('.jsr-none span').textContent = matches.length ? '' : '没有匹配的水果';
+            stage.classList.add('jsr-open');
+            document.addEventListener('pointerdown', outside);
+          }
+          function choose(i) {
+            box.value = fruits[i][0];
+            clear.hidden = false;
+            close();
+            bounce(q('.jsr-glass'), [
+              { transform: 'rotate(-34deg) scale(.8)' },
+              { transform: 'rotate(15deg) scale(1.24)' },
+              { transform: 'none' },
+            ]);
+          }
+          function submit() {
+            if (active !== -1) return choose(active);
+            search();
+            if (matches.length === 1) choose(matches[0]);
+            else if (matches.length) highlight(matches[0]);
+            else
+              bounce(
+                q('.jsr-box'),
+                [{ transform: 'translateX(3em)' }, { transform: 'translateX(-2em)' }, { transform: 'none' }],
+                250,
+              );
+          }
+          box.oninput = box.onfocus = box.onclick = search;
+          box.onkeydown = (e) => {
+            if (e.isComposing) return;
+            if (e.key === 'Escape') return close();
+            if (e.key === 'Enter') {
+              e.preventDefault();
+              submit();
+              return;
+            }
+            if (!['ArrowDown', 'ArrowUp'].includes(e.key)) return;
+            e.preventDefault();
+            if (list.hidden) search();
+            if (!matches.length) return;
+            const dir = e.key === 'ArrowDown' ? 1 : -1;
+            const pos = active === -1 ? (dir > 0 ? -1 : 0) : matches.indexOf(active);
+            highlight(matches[wrap(pos + dir, matches.length)]);
+          };
+          options.forEach((option, i) => {
+            option.onpointerdown = (e) => e.preventDefault();
+            option.onclick = () => choose(i);
+          });
+          clear.onclick = () => {
+            box.value = '';
+            box.focus({ preventScroll: true });
+            search();
+          };
+          go.onclick = submit;
+          stage.addEventListener('focusout', (e) => {
+            if (e.relatedTarget && !stage.contains(e.relatedTarget)) close();
+          });
+          let example = 0;
+          demo(() => {
+            if (!list.hidden && matches.length) choose(active < 0 ? matches[0] : active);
+            else {
+              box.value = '';
+              search();
+              highlight(example);
+              example = wrap(example + 1, fruits.length);
+            }
+          });
+          leave(close);
+        }
+
+        // No password field: the eyelid only reveals a fixed, local sample.
+        {
+          const { q, qa, demo, leave } = card(
+            'password',
+            '密码显隐',
+            `
+    <button class="jpw-eye" aria-label="显示示例密码" aria-pressed="false">
+      <span class="jpw-word">${'<span><i></i><span class="lg"></span></span>'.repeat(5)}</span>
+      <svg viewBox="0 0 32 28" stroke-width="3" aria-hidden="true">
+        <g class="jpw-open"><path d="M2 14Q16 -6 30 14Q16 34 2 14Z"/><circle cx="16" cy="14" r="4.2" fill="currentColor" stroke="none"/></g>
+        <path class="jpw-shut" d="M3 11Q16 25 29 11M7 15L4 19M16 18V23M25 15L28 19"/>
+      </svg>
+    </button>`,
+          );
+          const eye = q('button'),
+            letters = qa('.jpw-word .lg');
+          function reveal(open) {
+            eye.setAttribute('aria-pressed', open);
+            letters.forEach((letter, i) => {
+              letter.textContent = open ? 'Jelly'[i] : '';
+            });
+          }
+          eye.onclick = () => {
+            reveal(eye.getAttribute('aria-pressed') !== 'true');
+            qa('.jpw-word > span').forEach((cell, i) =>
+              bounce(
+                cell,
+                [
+                  { transform: 'scale(1.16,.36)' },
+                  { transform: 'translateY(-1.8em) scale(.94,1.18)' },
+                  { transform: 'none' },
+                ],
+                340,
+                i * 34,
+              ),
+            );
+            bounce(
+              q('circle'),
+              [{ transform: 'translateX(-18%)' }, { transform: 'translateX(10%)' }, { transform: 'none' }],
+              520,
+            );
+          };
+          demo(() => eye.click());
+          leave(() => reveal(false));
+        }
+
+        // One numeric editor keeps paste, backspace, selection and mobile input native.
+        {
+          const { stage, q, qa, demo, leave } = card(
+            'pin',
+            '验证码',
+            `
+    <div class="jpn-row">
+      ${'<span class="jpn-digit" aria-hidden="true"><span class="lg"></span></span>'.repeat(4)}
+      <input type="text" class="md" inputmode="numeric" autocomplete="off" aria-label="四位示例验证码" spellcheck="false">
+    </div>`,
+          );
+          const box = q('input'),
+            cells = qa('.jpn-digit');
+          let seed = true;
+          function highlight() {
+            const start = box.selectionStart,
+              end = box.selectionEnd;
+            cells.forEach((cell, i) =>
+              cell.classList.toggle(
+                'jpn-current',
+                start === end ? i === Math.min(start, 3) : i >= start && i < end,
+              ),
+            );
+          }
+          function render(animate) {
+            const full = box.value.length === 4;
+            stage.classList.toggle('jpn-full', full);
+            cells.forEach((cell, i) => {
+              const digit = box.value[i] || '';
+              const changed = digit !== cell.textContent;
+              cell.firstElementChild.textContent = digit;
+              if (animate && (full || changed))
+                bounce(
+                  cell,
+                  [
+                    { transform: 'scale(1.13,.75)' },
+                    { transform: `translateY(${full ? -3 : -1.5}em) scale(.92,1.14)` },
+                    { transform: 'none' },
+                  ],
+                  350,
+                  full ? i * 46 : 0,
+                );
+            });
+            highlight();
+          }
+          function example(value, animate) {
+            box.value = value;
+            seed = true;
+            render(animate);
+          }
+          const digits = (s) => s.normalize('NFKC').replace(/\D/g, '').slice(0, 4);
+          box.oninput = (e) => {
+            if (e.isComposing) return;
+            const caret = digits(box.value.slice(0, box.selectionStart)).length;
+            box.value = digits(box.value);
+            box.setSelectionRange(caret, caret);
+            seed = false;
+            render(true);
+          };
+          box.oncompositionend = box.oninput;
+          box.onfocus = () => {
+            if (seed) box.select();
+            highlight();
+          };
+          box.onpointerdown = (e) => {
+            e.preventDefault();
+            box.focus({ preventScroll: true });
+            if (seed || box.value.length === 4) box.select();
+            else {
+              const r = box.getBoundingClientRect();
+              const i = clamp(Math.round(((e.clientX - r.left) / r.width) * 4), 0, box.value.length);
+              box.setSelectionRange(i, i);
+            }
+            highlight();
+          };
+          box.onselect = box.onkeyup = box.onselectionchange = highlight;
+          example('28', false);
+          demo(() => example(box.value.length === 4 ? '28' : '2835', true));
+          leave(() => example('28', false));
+        }
+
+        // Tags scroll independently so the add key stays within reach.
+        {
+          const { stage, q, demo, leave } = card(
+            'tags',
+            '标签输入',
+            `
+    <div class="jt-row"><div class="jt-chips"></div>
+      <button class="jt-add" aria-label="添加标签">${icon('M4 12H20M12 4V20', 3.7)}</button>
+    </div>
+    <div class="jt-edit" hidden>
+      <input type="text" class="md" placeholder="标签" aria-label="新标签" maxlength="12" autocomplete="off" spellcheck="false">
+      <button aria-label="取消">${icon('M6 6 18 18M18 6 6 18', 3.5)}</button>
+      <button aria-label="确认添加">${icon('M4 12 10 18 20 6', 3.5)}</button>
+    </div>`,
+          );
+          const row = q('.jt-row'),
+            list = q('.jt-chips'),
+            editor = q('.jt-edit'),
+            add = q('.jt-add'),
+            box = q('input');
+          const tags = new Map();
+          function edit(open, focus) {
+            row.hidden = open;
+            editor.hidden = !open;
+            if (focus) (open ? box : add).focus({ preventScroll: true });
+            if (!open) box.value = '';
+          }
+          function remove(tag) {
+            const chip = tags.get(tag);
+            if (!chip) return;
+            const next = chip.nextElementSibling || chip.previousElementSibling || add;
+            if (document.activeElement === chip) next.focus({ preventScroll: true });
+            chip.remove();
+            tags.delete(tag);
+            bounce(
+              next,
+              [
+                { transform: 'translateX(4em) scale(.8,1.15)' },
+                { transform: 'translateX(-1em)' },
+                { transform: 'none' },
+              ],
+              330,
+            );
+          }
+          function append(tag, animate) {
+            const chip = document.createElement('button');
+            chip.innerHTML = `<span class="txt"></span>${icon('M6 6 18 18M18 6 6 18', 4)}`;
+            chip.firstElementChild.textContent = tag;
+            chip.setAttribute('aria-label', `移除 ${tag}`);
+            chip.onclick = () => remove(tag);
+            list.append(chip);
+            tags.set(tag, chip);
+            if (!animate) return;
+            list.scrollLeft = list.scrollWidth;
+            bounce(
+              chip,
+              [
+                { transform: 'translateX(7em) scale(.2,1.12)' },
+                { transform: 'scale(1.12,.88)' },
+                { transform: 'none' },
+              ],
+              390,
+            );
+            pop(add);
+          }
+          function confirm() {
+            const tag = box.value.trim();
+            if (!tag) {
+              pop(editor);
+              return;
+            }
+            edit(false, true);
+            if (tags.has(tag)) {
+              const chip = tags.get(tag);
+              list.scrollLeft = chip.offsetLeft;
+              pop(chip);
+            } else append(tag, true);
+          }
+          add.onclick = () => {
+            edit(true, true);
+            pop(editor);
+          };
+          q('[aria-label="确认添加"]').onclick = confirm;
+          q('[aria-label="取消"]').onclick = () => edit(false, true);
+          box.onkeydown = (e) => {
+            if (e.isComposing) return;
+            if (['Enter', ',', '，'].includes(e.key)) {
+              e.preventDefault();
+              confirm();
+            }
+            if (e.key === 'Escape') edit(false, true);
+          };
+          list.addEventListener(
+            'wheel',
+            (e) => {
+              if (Math.abs(e.deltaY) <= Math.abs(e.deltaX) || list.scrollWidth <= list.clientWidth) return;
+              const before = list.scrollLeft;
+              list.scrollLeft += e.deltaY;
+              if (list.scrollLeft !== before) e.preventDefault();
+            },
+            { passive: false },
+          );
+          append('青提', false);
+          append('桃', false);
+          demo(() => {
+            if (!editor.hidden) edit(false, false);
+            else if (tags.has('桃')) remove('桃');
+            else append('桃', true);
+          });
+          leave(() => edit(false, false));
+        }
+
+        // A self-contained validation puzzle rather than a personal data field.
+        {
+          const { stage, q, demo } = card(
+            'field',
+            '输入校验',
+            `
+    <div class="jv-sum">
+      <span class="lg">3</span>${icon('M4 12H20M12 4V20', 3.6)}<span class="lg">4</span>${icon('M4 8H20M4 16H20', 3.6)}
+      <span class="jv-answer"><input type="text" inputmode="numeric" class="lg" placeholder="?" maxlength="2" aria-label="三加四等于几" autocomplete="off"></span>
+      <button aria-label="检查答案">${icon('M4 12 10 18 20 6', 3.8)}</button>
+    </div>`,
+          );
+          const box = q('input'),
+            check = q('button');
+          function reset() {
+            box.removeAttribute('aria-invalid');
+            stage.classList.remove('jv-yes', 'jv-no');
+            check.innerHTML = icon('M4 12 10 18 20 6', 3.8);
+          }
+          function validate() {
+            const correct = box.value.trim().normalize('NFKC') === '7';
+            box.setAttribute('aria-invalid', !correct);
+            stage.classList.toggle('jv-yes', correct);
+            stage.classList.toggle('jv-no', !correct);
+            check.innerHTML = icon(correct ? 'M4 12 10 18 20 6' : 'M6 6 18 18M18 6 6 18', 3.8);
+            if (correct) {
+              bounce(
+                check,
+                [
+                  { transform: 'rotate(-42deg) scale(.73)' },
+                  { transform: 'rotate(10deg) scale(1.22)' },
+                  { transform: 'none' },
+                ],
+                430,
+              );
+              pop(q('.jv-answer'));
+            } else {
+              bounce(
+                q('.jv-sum'),
+                [3, -3, 2, -1, 0].map((x) => ({ transform: `translateX(${x}em)` })),
+                340,
+              );
+            }
+            if (document.activeElement === box) box.select();
+          }
+          box.oninput = reset;
+          box.onfocus = () => box.select();
+          box.onkeydown = (e) => {
+            if (e.key === 'Enter' && !e.isComposing) {
+              e.preventDefault();
+              validate();
+            }
+          };
+          check.onclick = validate;
+          demo(() => {
+            box.value = box.value === '7' ? '9' : '7';
+            validate();
+          });
+        }
+
+        // Launch the plane locally; no message history or network request.
+        {
+          const { stage, q, demo, leave } = card(
+            'send',
+            '消息发送',
+            `
+    <div class="jms-compose">
+      <input type="text" class="md" aria-label="示例消息" autocomplete="off" maxlength="40" placeholder="消息" value="嗨！">
+      <button aria-label="发送消息"><span class="jms-plane">${icon('M2.7 10.5 21 3 14 21 10.5 13.5ZM10.5 13.5 21 3', 2.5)}</span>
+        <span class="jms-ok">${icon('M4 12 10 18 20 6', 3.8)}</span>
+      </button>
+      <span role="status"><span class="txt"></span></span>
+    </div>`,
+          );
+          const box = q('input'),
+            send = q('button'),
+            status = q('[role=status] span'),
+            plane = q('.jms-plane');
+          let timer;
+          function reset() {
+            clearTimeout(timer);
+            stage.classList.remove('jms-sent');
+            status.textContent = '';
+            send.setAttribute('aria-label', '发送消息');
+            plane.getAnimations().forEach((a) => a.cancel());
+          }
+          function launch() {
+            if (!box.value.trim()) {
+              reset();
+              box.focus({ preventScroll: true });
+              pop(q('.jms-compose'));
+              return;
+            }
+            clearTimeout(timer);
+            box.value = '';
+            stage.classList.add('jms-sent');
+            send.setAttribute('aria-label', '写新消息');
+            status.textContent = '已发送';
+            bounce(
+              plane,
+              [
+                { transform: 'none', opacity: 1 },
+                { transform: 'translate(-3em,3em) rotate(-18deg) scale(1.13)', offset: 0.32, opacity: 1 },
+                { transform: 'translate(16em,-19em) rotate(3deg) scale(.68)', offset: 0.83, opacity: 1 },
+                { transform: 'translate(23em,-28em) scale(.33)', opacity: 0 },
+              ],
+              470,
+            );
+            bounce(send, [
+              { transform: 'scale(1.1,.8)' },
+              { transform: 'scale(.86,1.16)' },
+              { transform: 'none' },
+            ]);
+            timer = setTimeout(reset, 1550);
+          }
+          box.oninput = reset;
+          box.onkeydown = (e) => {
+            if (e.key === 'Enter' && !e.isComposing) {
+              e.preventDefault();
+              launch();
+            }
+          };
+          send.onclick = launch;
+          demo(() => {
+            if (stage.classList.contains('jms-sent')) {
+              reset();
+              box.value = '嗨！';
+            } else {
+              box.value = '嗨！';
+              launch();
+            }
+          });
+          leave(reset);
+        }
+
+        // Recycle five labels around each wheel; values wrap without a long return trip.
+        {
+          const { qa, demo, leave } = card(
+            'time',
+            '时间滚轮',
+            `<div class="jtm-clock">${['小时', '分钟']
+              .map(
+                (label, i) => `
+    <button role="spinbutton" aria-label="${label}" aria-valuemin="0" aria-valuemax="${i ? 59 : 23}">
+      ${'<span aria-hidden="true"><span class="lg"></span></span>'.repeat(5)}
+    </button>`,
+              )
+              .join('<i aria-hidden="true"></i>')}</div>`,
+          );
+          const wheels = qa('button').map((button, i) => {
+            const labels = [...button.children],
+              count = i ? 60 : 24;
+            const spring = motion(draw),
+              axis = spring(i ? 30 : 9, 495, 25);
+            let origin,
+              target,
+              pitch,
+              moved = false,
+              velocity,
+              last,
+              when;
+            function draw() {
+              labels.forEach((label, n) => {
+                const offset = wrap(n - axis.x + 2.5, 5) - 2.5;
+                const digit = wrap(Math.round(axis.x + offset), count);
+                const str = String(digit).padStart(2, '0');
+                if (label.firstElementChild.textContent !== str) label.firstElementChild.textContent = str;
+                const distance = Math.abs(offset);
+                label.style.transform = `translateY(${offset * 16}em) scale(${1 - 0.21 * distance},${1 - 0.29 * distance})`;
+                label.style.opacity = clamp(1.14 - distance * 0.56, 0, 1);
+                label.style.color = distance < 0.56 ? '#fff' : '#292929';
+              });
+            }
+            function set(value) {
+              const step = Math.round(value);
+              axis.to(step);
+              button.setAttribute('aria-valuenow', wrap(step, count));
+              button.setAttribute(
+                'aria-valuetext',
+                `${String(wrap(step, count)).padStart(2, '0')}${i ? '分' : '时'}`,
+              );
+            }
+            function move(dir) {
+              set(axis.goal + dir);
+            }
+            gesture(button, {
+              down(d) {
+                origin = axis.x;
+                target = axis.goal;
+                axis.set(origin);
+                pitch = (button.getBoundingClientRect().height * 16) / 50;
+                last = d.py;
+                when = performance.now();
+                moved = false;
+                velocity = 0;
+              },
+              move(d) {
+                if (!moved && Math.abs(d.y) < pitch * 0.12) return;
+                moved = true;
+                const now = performance.now();
+                velocity = 0.45 * velocity + (0.55 * (last - d.py)) / Math.max(8, now - when);
+                last = d.py;
+                when = now;
+                axis.set(origin - d.y / pitch);
+              },
+              up(d, cancel) {
+                if (cancel) return set(origin);
+                if (!moved) {
+                  const rect = button.getBoundingClientRect();
+                  return set(origin + (d.py < rect.top + pitch ? -1 : 1));
+                }
+                const fling = performance.now() - when > 90 ? 0 : clamp((velocity * 92) / pitch, -4, 4);
+                set(origin - d.y / pitch + fling);
+              },
+              tap: () => move(1),
+            });
+            button.addEventListener(
+              'wheel',
+              (e) => {
+                if (!e.deltaY || e.ctrlKey) return;
+                e.preventDefault();
+                move(Math.sign(e.deltaY));
+              },
+              { passive: false },
+            );
+            arrows(button, move);
+            button.addEventListener('keydown', (e) => {
+              if (!['Home', 'End'].includes(e.key)) return;
+              e.preventDefault();
+              const target = e.key === 'Home' ? 0 : count - 1;
+              set(axis.goal + wrap(target - axis.goal + count / 2, count) - count / 2);
+            });
+            set(axis.x);
+            draw();
+            return {
+              move,
+              stop: () => {
+                set(axis.goal);
+                axis.set(axis.goal);
+              },
+            };
+          });
+          demo(() => {
+            wheels[0].move(1);
+            wheels[1].move(5);
+          });
+          leave(() => wheels.forEach((wheel) => wheel.stop()));
+        }
+      }
+
+      // gesture
+      registration = galleryPages[5];
+      {
+        // A short swipe reveals the bin. A long one throws the letter away.
+        {
+          const { stage, q, demo, leave } = card(
+            'swipe',
+            '左滑删除',
+            `
+    <button class="sw-letter" aria-label="邮件删除选项" aria-expanded="true" aria-controls="sw-action">
+      <svg viewBox="0 0 28 24" aria-hidden="true" stroke-width="3">
+        <rect x="2" y="3" width="24" height="18" rx="4"/><path d="m3.5 5 8 6.7q2.5 2 5 0l8-6.7"/>
+      </svg>
+      <span class="sw-lines"></span>
+      ${icon('M12 6l-6 6 6 6M21 6l-6 6 6 6', 3.4)}
+    </button>
+    <button id="sw-action" aria-label="删除邮件">
+      <svg class="sw-bin" viewBox="0 0 24 24" aria-hidden="true" stroke-width="2.7">
+        <path d="M6 9.5l.7 9Q7 21 9 21h6q2 0 2.3-2.5l.7-9M12 11v5"/>
+        <path class="sw-lid" d="M4 6h16M10 3h4"/>
+      </svg>
+      ${icon('M9 4l-6 6 6 6M4 10h10q7 0 7 6t-7 5', 3)}
+    </button>`,
+          );
+          const letter = q('.sw-letter'),
+            action = q('#sw-action'),
+            lid = q('.sw-lid');
+          const spring = motion(draw),
+            slide = spring(21, 305, 26),
+            squeeze = spring(0, 460, 18);
+          let open = true,
+            gone = false,
+            drag;
+          function draw() {
+            const x = slide.x,
+              reveal = clamp(x / 21, 0, 1),
+              toss = clamp((x - 21) / 48, 0, 1);
+            const stretch = clamp(Math.abs(slide.v) / 5200, 0, 0.11) + squeeze.x;
+            letter.style.transform = `translateX(${-x}em) scale(${1 + stretch},${1 - stretch})`;
+            action.style.transform = `translateX(${44 + 24 * reveal - 68 * toss}em) scale(${0.78 + 0.22 * reveal + 0.1 * Math.sin(toss * Math.PI)})`;
+            lid.style.transform = `rotate(${-45 * toss}deg)`;
+          }
+          function settle(expanded, deleted = false) {
+            drag = null;
+            open = expanded;
+            gone = deleted;
+            letter.disabled = gone;
+            letter.setAttribute('aria-expanded', String(open));
+            action.disabled = !open && !gone;
+            action.setAttribute('aria-label', gone ? '撤销删除' : '删除邮件');
+            action.classList.toggle('sw-undo', gone);
+            slide.to(gone ? 188 : open ? 21 : 0);
+            squeeze.to(0);
+          }
+          function toggle() {
+            if (!gone) settle(!open);
+          }
+          function removeOrRestore() {
+            settle(gone, !gone);
+            if (gone)
+              bounce(q('#sw-action svg:last-child'), [
+                { transform: 'scale(.4) rotate(-80deg)' },
+                { transform: 'scale(1.24) rotate(12deg)' },
+                { transform: 'none' },
+              ]);
+          }
+          gesture(letter, {
+            down() {
+              const start = clamp(slide.x, 0, 21);
+              drag = { start, unit: stage.getBoundingClientRect().width / 208, moved: false };
+              slide.set(start);
+              squeeze.to(0.055);
+            },
+            move(d) {
+              if (!drag) return;
+              if (Math.hypot(d.x, d.y) > 5) drag.moved = true;
+              const x = drag.start - d.x / drag.unit;
+              slide.set(x < 0 ? Math.max(-7, x * 0.2) : Math.min(145, x));
+            },
+            up(d, cancel) {
+              if (!drag) return;
+              if (cancel) return settle(open);
+              if (!drag.moved && Math.hypot(d.x, d.y) <= 5) return toggle();
+              const x = drag.start - d.x / drag.unit;
+              if (x >= 69) removeOrRestore();
+              else settle(x > 10);
+            },
+            tap: toggle,
+          });
+          arrows(letter, (dir) => settle(dir < 0));
+          letter.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') settle(false);
+            if (e.key === 'Delete' && !gone) {
+              removeOrRestore();
+              action.focus({ preventScroll: true });
+            }
+          });
+          action.addEventListener('click', removeOrRestore);
+          leave(() => {
+            if (drag) settle(open);
+          });
+          demo(removeOrRestore);
+          draw();
+        }
+
+        // The top of the drop stays pinned while the arrow stretches away from it.
+        {
+          const { q, stage, leave, demo } = card(
+            'refresh',
+            '下拉刷新',
+            `
+    <button aria-label="刷新，已刷新 0 次" aria-busy="false">
+      <svg viewBox="0 0 60 48" aria-hidden="true"><path class="rf-drop"/></svg>
+      <span class="rf-wheel">${icon('M21 11a9 9 0 1 0-2.2 7.1M16 8l5.1 3.8L24 6', 2.6)}</span>
+      <span class="rf-count"><span class="md">0</span></span>
+    </button>`,
+          );
+          const button = q('button'),
+            drop = q('.rf-drop'),
+            wheel = q('.rf-wheel'),
+            count = q('.rf-count'),
+            value = q('.md');
+          const spring = motion(draw),
+            pull = spring(0, 335, 18),
+            turn = spring(0, 148, 19);
+          let timer,
+            times = 0,
+            drag;
+          function draw() {
+            const p = pull.x,
+              y = 24 + p * 0.64,
+              r = 20 - p * 0.18;
+            drop.setAttribute(
+              'd',
+              `M30 4 C${30 + r * 0.56} 4 ${30 + r} ${y - 11} ${30 + r} ${y} a${r} ${r} 0 0 1 ${-2 * r} 0 C${30 - r} ${y - 11} ${30 - r * 0.56} 4 30 4Z`,
+            );
+            drop.style.fill = timer || p >= 9 ? '#79e0ae' : '#fff';
+            wheel.style.transform = `translateY(${y - 24}em) rotate(${turn.x + 6 * p}deg) scale(${r / 20})`;
+            const fit = Math.min(1, 2 / String(times).length);
+            count.style.transform = `translateY(${y - 24}em) scale(${(fit * r) / 20})`;
+          }
+          function finish(reset = false) {
+            drag = null;
+            clearTimeout(timer);
+            timer = null;
+            times = reset ? 0 : times + 1;
+            value.textContent = times;
+            button.setAttribute('aria-label', `刷新，已刷新 ${times} 次`);
+            button.setAttribute('aria-busy', 'false');
+            pull.to(0, reset ? 64 : -95);
+            pop(value);
+          }
+          function refresh() {
+            if (timer) return;
+            drag = null;
+            button.setAttribute('aria-busy', 'true');
+            timer = setTimeout(finish, 440);
+            pull.to(5, 72);
+            turn.set(0);
+            turn.to(360, 370);
+          }
+          gesture(button, {
+            down() {
+              if (timer) return;
+              drag = { unit: stage.getBoundingClientRect().width / 100, moved: false };
+              pull.to(2);
+            },
+            move(d) {
+              if (!drag) return;
+              if (Math.hypot(d.x, d.y) > 5) drag.moved = true;
+              const y = d.y / drag.unit;
+              pull.set(clamp(y > 9 ? 9 + 0.24 * (y - 9) : y, -2, 14));
+            },
+            up(d, cancel) {
+              if (!drag) return;
+              const tapped = !drag.moved && Math.hypot(d.x, d.y) <= 5;
+              if (!cancel && (tapped || d.y >= 9 * drag.unit)) refresh();
+              else {
+                drag = null;
+                pull.to(0);
+              }
+            },
+            tap: refresh,
+          });
+          button.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+              turn.to(0);
+              finish(true);
+            }
+          });
+          leave(() => {
+            drag = null;
+            clearTimeout(timer);
+            timer = null;
+            button.setAttribute('aria-busy', 'false');
+            pull.set(0);
+            turn.set(0);
+          });
+          demo(refresh);
+          draw();
+        }
+
+        // Drive the track, the squeeze at the end stop and the shackle independently.
+        {
+          const { stage, q, demo, leave } = card(
+            'unlock',
+            '滑动解锁',
+            `
+    <button role="switch" aria-label="解锁" aria-checked="false">
+      <span class="ul-fill"></span>
+      ${icon('M4 6l6 6-6 6M14 6l6 6-6 6', 3.4)}
+      <span class="ul-lock">
+        <svg viewBox="0 0 24 24" aria-hidden="true" stroke-width="3">
+          <path d="M7 11V8a5 5 0 0 1 10 0v3"/>
+          <rect x="4" y="10" width="16" height="12" rx="3" fill="currentColor" stroke="none"/>
+          <path d="M12 15v2" stroke="#292929" stroke-width="2.5"/>
+        </svg>
+      </span>
+    </button>`,
+          );
+          const button = q('button'),
+            lock = q('.ul-lock'),
+            shackle = q('.ul-lock path');
+          const fill = q('.ul-fill'),
+            chevrons = q('button > svg');
+          const spring = motion(draw),
+            pos = spring(0, 355, 25),
+            latch = spring(0, 318, 16),
+            press = spring();
+          let unlocked = false,
+            drag;
+          function draw() {
+            const x = clamp(pos.x, 0, 52),
+              progress = x / 52;
+            const squash = Math.min(Math.abs(pos.x - x) * 0.04, 0.2);
+            const stretch = clamp(Math.abs(pos.v) / 4500, 0, 0.12) - squash + press.x;
+            lock.style.transform = `translateX(${x}em) scale(${1 + stretch},${1 - stretch})`;
+            shackle.style.transform = `rotate(${-42 * latch.x}deg)`;
+            chevrons.style.transform = `translateX(${progress < 0.5 ? 17 : -17}em) scaleX(${progress < 0.5 ? 1 : -1})`;
+            chevrons.style.opacity = Math.abs(2 * progress - 1);
+            fill.style.transform = `scaleX(${progress})`;
+          }
+          function set(value) {
+            drag = null;
+            unlocked = value;
+            button.setAttribute('aria-checked', String(value));
+            pos.to(value ? 52 : 0);
+            latch.to(value ? 1 : 0);
+            press.to(0);
+          }
+          const toggle = () => set(!unlocked);
+          gesture(button, {
+            down() {
+              drag = {
+                start: clamp(pos.x, 0, 52),
+                unit: stage.getBoundingClientRect().width / 100,
+                moved: false,
+              };
+              pos.set(drag.start);
+              press.to(0.085);
+            },
+            move(d) {
+              if (!drag) return;
+              if (Math.hypot(d.x, d.y) > 5) drag.moved = true;
+              const x = drag.start + d.x / drag.unit;
+              pos.set(clamp(x, -5, 57));
+            },
+            up(d, cancel) {
+              if (!drag) return;
+              if (cancel) return set(unlocked);
+              if (!drag.moved && Math.hypot(d.x, d.y) <= 5) return toggle();
+              set(drag.start + d.x / drag.unit > (unlocked ? 19 : 33));
+            },
+            tap: toggle,
+          });
+          arrows(button, (dir) => set(dir > 0));
+          leave(() => {
+            if (drag) set(unlocked);
+          });
+          demo(toggle);
+          draw();
+        }
+
+        // Preview the insertion while dragging. Commit DOM order only after capture ends.
+        {
+          const { stage, qa, demo, leave } = card(
+            'sort',
+            '拖拽排序',
+            [1, 2, 3]
+              .map(
+                (n) => `
+    <button class="st-tile${n === 2 ? ' st-gold' : ''}">
+      <span class="lg">${n}</span>
+      ${icon('M3 4h.1M10 4h.1M17 4h.1M3 10h.1M10 10h.1M17 10h.1', 3.5, '0 0 20 14')}
+    </button>`,
+              )
+              .join(''),
+          );
+          const spring = motion(draw),
+            step = 28;
+          let order = qa('button').map((b, i) => ({ b, x: spring(i * step), lift: spring(0, 430, 19) }));
+          let drag;
+          function draw() {
+            for (const item of order) {
+              const { b, x, lift } = item,
+                z = lift.x;
+              b.style.zIndex = z > 0.1 ? '2' : '1';
+              b.style.transform = `translate(${x.x - step}em,${-4 * z}em) rotate(${z * 5 + clamp(x.v / 60, -7, 7)}deg) scale(${1 + z * 0.12},${1 + z * 0.08})`;
+            }
+          }
+          function describe() {
+            order.forEach(({ b }, i) =>
+              b.setAttribute('aria-label', `${b.textContent.trim()}，第 ${i + 1} 位`),
+            );
+          }
+          function insert(item, index) {
+            order.splice(order.indexOf(item), 1);
+            order.splice(index, 0, item);
+            order.forEach((other, i) => {
+              if (other !== item) other.x.to(i * step);
+            });
+          }
+          function drop(item, index) {
+            drag = null;
+            insert(item, index);
+            item.x.to(index * step);
+            item.lift.to(0);
+            const next = order[index + 1]?.b ?? null;
+            if (item.b.nextElementSibling !== next) {
+              const focused = document.activeElement === item.b;
+              stage.insertBefore(item.b, next);
+              if (focused) item.b.focus({ preventScroll: true });
+            }
+            describe();
+          }
+          function hop(item, dir) {
+            if (drag && drag.item !== item) return;
+            const from = order.indexOf(item);
+            item.lift.kick(29);
+            drop(item, clamp(from + (dir ?? (from === 2 ? -1 : 1)), 0, 2));
+          }
+          for (const item of order) {
+            gesture(item.b, {
+              down() {
+                if (drag) return;
+                drag = {
+                  item,
+                  from: order.indexOf(item),
+                  unit: stage.getBoundingClientRect().width / 100,
+                  moved: false,
+                };
+                item.lift.to(1);
+              },
+              move(d) {
+                if (drag?.item !== item) return;
+                if (Math.hypot(d.x, d.y) > 5) drag.moved = true;
+                const x = clamp(drag.from * step + d.x / drag.unit, -5, 2 * step + 5);
+                item.x.set(x);
+                const target = Math.round(x / step);
+                if (target !== order.indexOf(item)) insert(item, target);
+              },
+              up(d, cancel) {
+                if (drag?.item !== item) return;
+                if (cancel) return drop(item, drag.from);
+                if (!drag.moved && Math.hypot(d.x, d.y) <= 5) return hop(item);
+                drop(item, clamp(drag.from + Math.round(d.x / drag.unit / step), 0, 2));
+              },
+              tap: () => hop(item),
+            });
+            arrows(item.b, (dir) => hop(item, dir));
+          }
+          leave(() => {
+            if (drag) drop(drag.item, drag.from);
+          });
+          demo(() => hop(order[0]));
+          describe();
+          draw();
+        }
+
+        // A continuous three-lobed orbit lets a card pass behind its neighbours on either side.
+        {
+          const suits = ['红心', '方块', '梅花'];
+          const { q, qa, stage, leave, demo } = card(
+            'deck',
+            '卡片堆叠',
+            `
+    <button>
+      <span>${icon('M12 21C10 19 2 14 2 8a5.5 5.5 0 0 1 10-3 5.5 5.5 0 0 1 10 3c0 6-8 11-10 13Z', 1.2)}</span>
+      <span>${icon('M12 2L21 12 12 22 3 12Z', 1.8)}</span>
+      <span>${icon('M9 10a4.6 4.6 0 1 1 6 0 4.6 4.6 0 1 1-2 6q0 3 2 5H9q2-2 2-5a4.6 4.6 0 1 1-2-6Z', 1.2)}</span>
+    </button>`,
+          );
+          const b = q('button'),
+            cards = qa('span');
+          const spring = motion(draw),
+            phase = spring(0, 174, 18),
+            press = spring();
+          let front = 0,
+            drag;
+          function draw() {
+            cards.forEach((card, i) => {
+              const angle = ((i - phase.x) * Math.PI * 2) / 3,
+                depth = Math.cos(angle);
+              const x = 22 * Math.sin(angle) + 8.4 * Math.sin(2 * angle),
+                scale = 0.93 + 0.07 * depth;
+              card.style.zIndex = Math.round(100 + 99 * depth);
+              card.style.transform = `translate(${x}em,${depth}em) rotate(${19 * Math.sin(angle)}deg) scale(${scale + press.x},${scale - press.x})`;
+            });
+          }
+          function show(index, speed = 0) {
+            drag = null;
+            front = index;
+            const top = wrap(index, suits.length);
+            b.setAttribute('aria-label', `${suits[top]}，第 ${top + 1} 张，共 ${suits.length} 张`);
+            phase.to(index, speed);
+            press.to(0);
+          }
+          const next = () => show(front + 1);
+          gesture(b, {
+            down() {
+              drag = {
+                start: phase.x,
+                unit: stage.getBoundingClientRect().width / 100,
+                moved: false,
+                time: performance.now(),
+                last: 0,
+                speed: 0,
+              };
+              phase.set(phase.x);
+              press.to(0.065);
+            },
+            move(d) {
+              if (!drag) return;
+              if (Math.hypot(d.x, d.y) > 5) drag.moved = true;
+              const now = performance.now(),
+                distance = -d.x / drag.unit;
+              drag.speed = ((distance - drag.last) * 1000) / Math.max(8, now - drag.time);
+              drag.time = now;
+              drag.last = distance;
+              phase.set(drag.start + clamp(distance / 61, -1, 1));
+            },
+            up(d, cancel) {
+              if (!drag) return;
+              if (cancel) return show(front);
+              if (!drag.moved && Math.hypot(d.x, d.y) <= 5) return next();
+              const distance = -d.x / drag.unit;
+              const speed = performance.now() - drag.time < 90 ? clamp(drag.speed, -300, 300) : 0;
+              const flick = Math.abs(distance) > 5 && Math.abs(distance + speed * 0.045) > 13;
+              show(front + (flick ? Math.sign(distance) : 0), speed / 61);
+            },
+            tap: next,
+          });
+          arrows(b, (dir) => show(front + dir));
+          leave(() => {
+            if (drag) show(front);
+          });
+          demo(next);
+          b.setAttribute('aria-label', '红心，第 1 张，共 3 张');
+          draw();
+        }
+
+        // Double-tap the picture about the contact point. The loupe is a single-tap alternative.
+        {
+          const { q, demo, leave } = card(
+            'zoom',
+            '双击放大',
+            `
+    <button aria-pressed="false" aria-label="放大图片">
+      <svg class="zm-scene" viewBox="0 0 70 40" aria-hidden="true">
+        <circle cx="17" cy="12" r="6.5" fill="#f0c562" stroke="none"/>
+        <path d="M-4 44L15 25Q18 22 21 25L28 31 43 12Q46 8 49 12L75 43Z" fill="#79e0ae" stroke-width="3.1"/>
+        <path d="M36 21L43 12Q46 8 49 12L57 21 50 20 46 24 41 20Z" fill="white" stroke-width="3.1"/>
+      </svg>
+      <span class="zm-lens">
+        <svg viewBox="0 0 24 24" aria-hidden="true" stroke-width="2.6">
+          <circle cx="10.5" cy="10.5" r="7.8"/><path d="m16.5 16.5 5 5M7.5 10.5h6"/><path d="M10.5 7.5v6"/>
+        </svg>
+      </span>
+    </button>`,
+          );
+          const b = q('button'),
+            picture = q('.zm-scene'),
+            lens = q('.zm-lens');
+          const spring = motion(draw),
+            zoom = spring(1, 310, 23),
+            x = spring(0, 310, 23),
+            y = spring(0, 310, 23);
+          const factor = 2.25,
+            limitX = 35 * (factor - 1),
+            limitY = 20 * (factor - 1);
+          let enlarged = false,
+            previous,
+            drag;
+          function draw() {
+            const z = Math.max(1, zoom.x),
+              dx = 35 * (z - 1),
+              dy = 20 * (z - 1);
+            picture.style.transform = `translate(${clamp(x.x, -dx, dx)}em,${clamp(y.x, -dy, dy)}em) scale(${z})`;
+          }
+          function toggle(cx = 0, cy = 0) {
+            drag = previous = null;
+            enlarged = !enlarged;
+            b.setAttribute('aria-pressed', String(enlarged));
+            zoom.to(enlarged ? factor : 1);
+            x.to(enlarged ? clamp(cx * (1 - factor), -limitX, limitX) : 0);
+            y.to(enlarged ? clamp(cy * (1 - factor), -limitY, limitY) : 0);
+            pop(lens);
+          }
+          function stop() {
+            if (drag) {
+              x.to(drag.x);
+              y.to(drag.y);
+            }
+            drag = previous = null;
+          }
+          gesture(b, {
+            down() {
+              const rect = b.getBoundingClientRect();
+              drag = { rect, unit: rect.width / 70, x: x.x, y: y.x, moved: false };
+            },
+            move(d) {
+              if (!drag) return;
+              if (Math.hypot(d.x, d.y) > 5) drag.moved = true;
+              if (!enlarged || !drag.moved) return;
+              x.set(clamp(drag.x + d.x / drag.unit, -limitX, limitX));
+              y.set(clamp(drag.y + d.y / drag.unit, -limitY, limitY));
+            },
+            up(d, cancel) {
+              if (!drag) return;
+              if (cancel) return stop();
+              const { rect, unit, moved } = drag;
+              drag = null;
+              if (moved || Math.hypot(d.x, d.y) > 5) {
+                previous = null;
+                return;
+              }
+              const cx = (d.px - rect.left) / unit - 35,
+                cy = (d.py - rect.top) / unit - 20;
+              const now = performance.now();
+              if (
+                previous &&
+                now - previous.time < 360 &&
+                Math.hypot(previous.x - d.px, previous.y - d.py) < 28
+              ) {
+                if (!previous.lens) toggle(cx, cy);
+                previous = null;
+                return;
+              }
+              const onLens = cx > 14 && cy > -1;
+              if (onLens) toggle();
+              else zoom.kick(enlarged ? -4 : 2.4);
+              previous = { time: now, x: d.px, y: d.py, lens: onLens };
+            },
+            tap: () => toggle(),
+          });
+          b.addEventListener('keydown', (e) => {
+            if (!enlarged) return;
+            if (e.key === 'Escape') return toggle();
+            if (!['ArrowLeft', 'ArrowRight', 'ArrowDown', 'ArrowUp'].includes(e.key)) return;
+            e.preventDefault();
+            if (e.key === 'ArrowLeft' || e.key === 'ArrowRight')
+              x.to(clamp(x.goal + (e.key === 'ArrowLeft' ? 10 : -10), -limitX, limitX));
+            else y.to(clamp(y.goal + (e.key === 'ArrowUp' ? 10 : -10), -limitY, limitY));
+          });
+          leave(stop);
+          demo(() => toggle(9, -5));
+          draw();
+        }
+
+        // The lip tracks the finger, the corners lag, and the face wakes up underneath.
+        {
+          const { q, stage, demo, leave } = card(
+            'sheet',
+            '底部抽屉',
+            `
+    <button aria-label="底部抽屉" aria-expanded="false">
+      <svg viewBox="0 0 76 44" aria-hidden="true">
+        <path class="sh-body" fill="currentColor" stroke="none"/>
+        <path class="sh-handle" stroke="white" stroke-width="3.2"/>
+        <g class="sh-face" fill="white" stroke="none">
+          <ellipse cx="-10" rx="2.1" ry="3.1"/><ellipse cx="10" rx="2.1" ry="3.1"/>
+          <g class="sh-smile">
+            <path d="M-4 4Q0 9 4 4" fill="none" stroke="white" stroke-width="2.6"/>
+            <ellipse cx="-15" cy="4" rx="3.3" ry="1.8" fill="#f37a84"/>
+            <ellipse cx="15" cy="4" rx="3.3" ry="1.8" fill="#f37a84"/>
+          </g>
+        </g>
+      </svg>
+    </button>`,
+          );
+          const b = q('button'),
+            body = q('.sh-body'),
+            handle = q('.sh-handle'),
+            face = q('.sh-face'),
+            smile = q('.sh-smile');
+          const spring = motion(draw),
+            center = spring(0, 415, 22),
+            sides = spring(0, 225, 19);
+          let expanded = false,
+            drag;
+          function draw() {
+            const top = 18 - center.x,
+              edge = 18 - sides.x,
+              amount = clamp(center.x / 15, 0, 1);
+            body.setAttribute(
+              'd',
+              `M0 46V${edge + 10}Q0 ${edge} 10 ${edge}C24 ${edge} 25 ${top} 38 ${top}S52 ${edge} 66 ${edge}Q76 ${edge} 76 ${edge + 10}V46Z`,
+            );
+            const grip = top + 9 - 3 * amount,
+              bend = 3.6 - 7.2 * amount;
+            handle.setAttribute('d', `M30 ${grip}L38 ${grip - bend}L46 ${grip}`);
+            face.setAttribute(
+              'transform',
+              `translate(38 ${top + 19 + 3 * amount}) scale(1 ${0.46 + 0.54 * amount})`,
+            );
+            smile.style.opacity = amount;
+          }
+          function set(open) {
+            drag = null;
+            expanded = open;
+            b.setAttribute('aria-expanded', String(open));
+            center.to(open ? 15 : 0);
+            sides.to(open ? 15 : 0);
+          }
+          const toggle = () => set(!expanded);
+          gesture(b, {
+            down() {
+              drag = { start: center.x, unit: stage.getBoundingClientRect().width / 100, moved: false };
+              center.to(drag.start + (expanded ? -2 : 2));
+            },
+            move(d) {
+              if (!drag) return;
+              if (Math.hypot(d.x, d.y) > 5) drag.moved = true;
+              const height = clamp(drag.start - d.y / drag.unit, -3, 17);
+              center.set(height);
+              sides.to(height);
+            },
+            up(d, cancel) {
+              if (!drag) return;
+              if (cancel) return set(expanded);
+              if (!drag.moved && Math.hypot(d.x, d.y) <= 5) return toggle();
+              set(drag.start - d.y / drag.unit > 7.5);
+            },
+            tap: toggle,
+          });
+          arrows(b, (dir) => set(dir > 0));
+          b.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') set(false);
+          });
+          leave(() => {
+            if (drag) set(expanded);
+          });
+          demo(toggle);
+          draw();
+        }
+      }
+
+      // feedback
+      registration = galleryPages[6];
+      {
+        // The pin follows the finger; the clock and the surrounding wave have inertia.
+        {
+          const heights = [
+            3, 7, 14, 19, 12, 6, 9, 16, 25, 28, 21, 13, 7, 5, 10, 18, 14, 8, 5, 11, 17, 26, 21, 13, 7, 4, 10,
+            16, 10, 6, 8, 14, 24, 28, 20, 12, 8, 12, 17, 23, 18, 11, 7, 4, 2,
+          ];
+          const { q, demo, leave } = card(
+            'seek',
+            '播放进度',
+            `
+    <button role="slider" aria-label="播放进度" aria-valuemin="0" aria-valuemax="180">
+      <svg viewBox="0 0 176 50" aria-hidden="true" stroke-width="2.55">
+        <path class="fb-future" stroke="#d2d2d2"/><path class="fb-past"/>
+        <path class="fb-gap" stroke="#f2f2f2" stroke-width="7"/>
+        <path class="fb-pin" stroke="#f37a84" stroke-width="3.6"/>
+      </svg>
+      <span class="fb-bubble"><span class="fb-time md"></span></span>
+    </button>`,
+          );
+          const slider = q('button'),
+            clock = q('.fb-time'),
+            bubble = q('.fb-bubble');
+          const past = q('.fb-past'),
+            future = q('.fb-future'),
+            pin = q('.fb-pin'),
+            gap = q('.fb-gap');
+          const spring = motion(draw),
+            cursor = spring(72, 360, 32),
+            trail = spring(72, 205, 19);
+          const lift = spring(0, 390, 19),
+            wake = spring(0, 82, 14);
+          let drag;
+          function releaseWave() {
+            wake.set(1);
+            wake.to(0);
+          }
+          function draw() {
+            const x = clamp(cursor.x / 180, 0, 1) * 176;
+            const lag = clamp((trail.x - cursor.x) * 0.6, -8, 8);
+            const tension = clamp(lift.x, -0.6, 1.4);
+            const head = clamp(x + lag, 4, 172),
+              top = 8.2 - tension * 1.6;
+            bubble.style.transform = `translate(${head}em,${top}em) rotate(${-lag}deg) scale(${1 + tension * 0.09})`;
+            const line = `M${head} ${top} C${head} 20 ${x} 12 ${x} 30 V${46 + tension * 1.5}`;
+            pin.setAttribute('d', line);
+            gap.setAttribute('d', line);
+            let played = '',
+              remaining = '';
+            heights.forEach((height, i) => {
+              const dx = i * 4 - x;
+              const pull = Math.exp((-dx * dx) / 190);
+              const crest = Math.abs(dx) - 58 * (1 - wake.x);
+              const ripple = wake.x * Math.exp((-crest * crest) / 75);
+              const h = height * (1 + pull * tension * 0.28) + 9 * ripple;
+              const y = 31 - pull * tension * 2 - ripple * 1.5;
+              const bar = `M${i * 4 - lag * pull * 0.32} ${y - h / 2}v${h}`;
+              if (dx < 0) played += bar;
+              else remaining += bar;
+            });
+            past.setAttribute('d', played);
+            future.setAttribute('d', remaining);
+          }
+          function seek(value, direct = false) {
+            const position = clamp(value, 0, 180),
+              second = Math.round(position);
+            clock.textContent = `${Math.floor(second / 60)}:${String(second % 60).padStart(2, '0')}`;
+            slider.setAttribute('aria-valuenow', second);
+            slider.setAttribute('aria-valuetext', clock.textContent);
+            if (direct) cursor.set(position);
+            else {
+              cursor.to(second);
+              lift.to(0, 42);
+              releaseWave();
+            }
+            trail.to(direct ? position : second);
+          }
+          function scrub({ px, y }) {
+            if (!drag) return;
+            seek(((px - drag.left) / drag.width) * 180, true);
+            lift.to(clamp(0.85 - (y / drag.width) * 4, 0.2, 1.3));
+          }
+          gesture(slider, {
+            down(d) {
+              const { left, width } = slider.getBoundingClientRect();
+              drag = { left, width, start: cursor.goal };
+              scrub(d);
+            },
+            move: scrub,
+            up(d, cancel) {
+              if (!drag) return;
+              if (cancel) seek(drag.start, true);
+              else {
+                scrub(d);
+                cursor.to(Math.round(cursor.goal));
+                trail.to(cursor.goal);
+                releaseWave();
+              }
+              lift.to(0, -13);
+              drag = null;
+            },
+            tap: () => seek(cursor.goal < 90 ? cursor.goal + 72 : cursor.goal - 72),
+          });
+          arrows(slider, (dir) => seek(cursor.goal + dir));
+          slider.addEventListener('keydown', (e) => {
+            if (e.key !== 'Home' && e.key !== 'End') return;
+            e.preventDefault();
+            seek(e.key === 'Home' ? 0 : 180);
+          });
+          seek(72, true);
+          draw();
+          demo(() => slider.click());
+          leave(() => {
+            if (drag) seek(drag.start, true);
+            drag = null;
+            lift.set(0);
+            wake.set(0);
+            trail.set(cursor.goal);
+          });
+        }
+
+        // Split the play triangle into two rounded pause bars.
+        {
+          const { q, qa, demo, leave } = card(
+            'playback',
+            '播放暂停',
+            `
+    <div class="fb-transport">
+      <button class="fb-skip" aria-label="后退 4 秒">${icon('M20 5L10 12L20 19Z M5 5V19', 3)}</button>
+      <button class="fb-play" aria-label="播放或暂停" aria-pressed="false">
+        <span><svg viewBox="0 0 28 28" aria-hidden="true"><path stroke-width="2.8" fill="currentColor"/></svg></span>
+      </button>
+      <button class="fb-skip" aria-label="前进 4 秒">${icon('M4 5L14 12L4 19Z M19 5V19', 3)}</button>
+    </div>
+    <span class="fb-progress" role="progressbar" aria-label="播放进度"><span></span></span>`,
+          );
+          const play = q('.fb-play'),
+            shape = q('.fb-play path'),
+            bar = q('.fb-progress'),
+            fill = q('.fb-progress span');
+          const spring = motion(draw),
+            split = spring(0, 450, 24);
+          let elapsed = 4,
+            origin,
+            timer;
+          function draw() {
+            const t = split.x;
+            shape.setAttribute(
+              'd',
+              `M6 ${3 + t} L${15 - 5 * t} ${8.5 - 4.5 * t} V${19.5 + 4.5 * t} L6 ${25 - t}Z
+      M${15 + 3 * t} ${8.5 - 4.5 * t} L${24 - 2 * t} ${14 - 10 * t} V${14 + 10 * t} L${15 + 3 * t} ${19.5 + 4.5 * t}Z`,
+            );
+          }
+          function progress(seconds) {
+            elapsed = clamp(seconds, 0, 16);
+            fill.style.transform = `scaleX(${elapsed / 16})`;
+            bar.setAttribute('aria-valuenow', Math.round((elapsed * 1000) / 16) / 10);
+            if (elapsed === 16 && timer) pause();
+          }
+          function pause() {
+            clearInterval(timer);
+            timer = null;
+            play.setAttribute('aria-pressed', 'false');
+            split.to(0);
+          }
+          play.onclick = () => {
+            if (timer) pause();
+            else {
+              if (elapsed === 16) progress(0);
+              origin = performance.now() - elapsed * 1000;
+              timer = setInterval(() => progress((performance.now() - origin) / 1000), 80);
+              play.setAttribute('aria-pressed', 'true');
+              split.to(1);
+            }
+            bounce(q('.fb-play span'), [
+              { transform: 'scale(.78,.86)' },
+              { transform: 'scale(1.12,1.04)' },
+              { transform: 'scale(.96,1.02)' },
+              { transform: 'none' },
+            ]);
+          };
+          qa('.fb-skip').forEach((button, i) => {
+            const dir = i ? 1 : -1;
+            button.onclick = () => {
+              progress(elapsed + dir * 4);
+              origin = performance.now() - elapsed * 1000;
+              bounce(
+                button.querySelector('svg'),
+                [
+                  { transform: 'scaleX(.68)' },
+                  { transform: `translateX(${dir * 3}em) scaleX(1.12)` },
+                  { transform: `translateX(${-dir}em)` },
+                  { transform: 'none' },
+                ],
+                360,
+              );
+            };
+          });
+          draw();
+          progress(elapsed);
+          demo(() => play.click());
+          leave(pause);
+        }
+
+        // The clapper swings against the bell, just behind the shell.
+        {
+          const { q, demo } = card(
+            'bell',
+            '通知铃铛',
+            `
+    <button aria-label="通知" aria-pressed="true">
+      <svg viewBox="0 0 60 44" stroke-width="3" aria-hidden="true">
+        <g class="fb-chime"><path d="M12 12Q8 16 8 23M6 8Q1 14 1 22 M48 12Q52 16 52 23M54 8Q59 14 59 22"/></g>
+        <g class="fb-shell">
+          <path class="fb-clapper" fill="currentColor" d="M25 34a5 6 0 0 0 10 0Z"/>
+          <path d="M30 4V7" stroke-width="6"/>
+          <path class="fb-brass" d="M14 30C21 23 13 7 30 7S39 23 46 30Q49 34 43 34H17Q11 34 14 30Z"/>
+        </g>
+        <g class="fb-mute"><path d="M12 4L48 40" stroke="#f2f2f2" stroke-width="7"/><path d="M12 4L48 40" stroke-width="3.5"/></g>
+      </svg>
+    </button>`,
+          );
+          const button = q('button');
+          const swing = (angles) => angles.map((angle) => ({ transform: `rotate(${angle}deg)` }));
+          button.onclick = () => {
+            const on = button.getAttribute('aria-pressed') !== 'true';
+            button.setAttribute('aria-pressed', on);
+            bounce(q('.fb-shell'), swing(on ? [0, -19, 17, -12, 7, -3, 0] : [0, 10, -5, 0]), on ? 720 : 320);
+            bounce(q('.fb-clapper'), swing([0, 26, -29, 16, -9, 4, 0]), on ? 690 : 340, 45);
+            if (on)
+              bounce(
+                q('.fb-chime'),
+                [
+                  { transform: 'scaleX(.74)', opacity: 0 },
+                  { transform: 'scaleX(1.07)', opacity: 1 },
+                  { transform: 'scaleX(.93)' },
+                  { transform: 'none' },
+                ],
+                510,
+                75,
+              );
+          };
+          demo(() => button.click());
+        }
+
+        // The envelope opens to let a temporary message through.
+        {
+          const { q, demo, leave } = card(
+            'toast',
+            '消息提示',
+            `
+    <button aria-label="消息提示" aria-expanded="false" aria-controls="fb-message">
+      <svg viewBox="0 0 48 34" stroke-width="3" aria-hidden="true">
+        <rect x="2" y="2" width="44" height="30" rx="7" fill="white"/>
+        <path d="M5 29L19 17M43 29L29 17"/>
+        <path class="fb-flap" fill="white" d="M3 6Q5 2 9 2H39Q43 2 45 6L28 19Q24 22 20 19Z"/>
+      </svg>
+    </button>
+    <span id="fb-message" role="status">${icon('M4 12L10 18L20 6', 3.8)}<span class="txt"></span></span>`,
+          );
+          const button = q('button'),
+            message = q('.txt');
+          let timer;
+          function show(open) {
+            clearTimeout(timer);
+            button.setAttribute('aria-expanded', open);
+            message.textContent = open ? '收到啦' : '';
+            if (open) timer = setTimeout(() => show(false), 1900);
+          }
+          button.onclick = () => show(button.getAttribute('aria-expanded') !== 'true');
+          demo(() => button.click());
+          leave(() => show(false));
+        }
+
+        // A short, cancellable load. The three dots fold into a check.
+        {
+          const { q, demo, leave } = card(
+            'loading',
+            '加载按钮',
+            `
+    <button aria-label="加载" aria-busy="false" data-state="idle">
+      <span class="fb-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+      ${icon('M4 12L10 18L20 6', 3.8)}
+    </button>`,
+          );
+          const button = q('button');
+          let timer;
+          function setState(state) {
+            clearTimeout(timer);
+            const busy = state === 'busy';
+            button.dataset.state = state;
+            button.setAttribute('aria-busy', busy);
+            button.setAttribute(
+              'aria-label',
+              busy ? '取消加载' : state === 'done' ? '加载完成，重新加载' : '加载',
+            );
+            if (busy) timer = setTimeout(() => setState('done'), 1200);
+          }
+          button.onclick = () => setState(button.dataset.state === 'busy' ? 'idle' : 'busy');
+          demo(() => button.click());
+          leave(() => setState('idle'));
+        }
+
+        // Visual stopwatch only. No microphone, audio or storage.
+        {
+          const { q, demo, leave } = card(
+            'record',
+            '录音按键',
+            `
+    <button aria-label="模拟录音" aria-pressed="false"><span></span></button>
+    <div class="fb-readout">
+      <span role="timer" class="lg">00:00</span>
+      <span class="fb-levels" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+    </div>`,
+          );
+          const button = q('button'),
+            clock = q('[role="timer"]');
+          let timer, start;
+          function tick() {
+            const seconds = Math.min(5999, Math.floor((performance.now() - start) / 1000));
+            clock.textContent = [Math.floor(seconds / 60), seconds % 60]
+              .map((n) => String(n).padStart(2, '0'))
+              .join(':');
+            if (seconds === 5999) stop();
+          }
+          function stop() {
+            clearInterval(timer);
+            timer = null;
+            button.setAttribute('aria-pressed', 'false');
+          }
+          button.onclick = () => {
+            clearTimeout(demoTimer);
+            if (timer) {
+              tick();
+              stop();
+            } else {
+              start = performance.now();
+              tick();
+              timer = setInterval(tick, 250);
+              button.setAttribute('aria-pressed', 'true');
+            }
+          };
+          let demoTimer;
+          demo(() => {
+            if (!timer) button.click();
+            demoTimer = setTimeout(stop, 1550);
+          });
+          leave(() => {
+            clearTimeout(demoTimer);
+            stop();
+          });
+        }
+
+        // Tap to flip or turn the card by hand. Short drags snap back.
+        {
+          const suit = (d) => `<svg viewBox="0 0 56 36" aria-hidden="true" fill="currentColor" stroke="none">
+    <path d="${d}" transform="translate(18 8)"/>
+    <path d="${d}" transform="translate(4 4) scale(.34)"/>
+    <path d="${d}" transform="translate(52 32) scale(-.34)"/>
+  </svg>`;
+          const { q, demo, leave } = card(
+            'flip',
+            '卡片翻转',
+            `
+    <button aria-label="翻到背面" aria-pressed="false">
+      <span class="fb-card">
+        <span>${suit('M10 5C4 -3 -4 6 3 13L10 19L17 13C24 6 16 -3 10 5Z')}</span>
+        <span>${suit('M10 0C8 3 0 7 1 12Q2 18 9 14L6 20H14L11 14Q18 18 19 12C20 7 12 3 10 0Z')}</span>
+      </span>
+    </button>`,
+          );
+          const button = q('button'),
+            sheet = q('.fb-card');
+          const spring = motion(draw),
+            angle = spring(0, 235, 23),
+            held = spring(0, 380, 23);
+          let turn = 0,
+            drag;
+          function draw() {
+            const rad = (angle.x * Math.PI) / 180;
+            const height = Math.abs(Math.sin(rad));
+            sheet.style.transform = `rotateZ(${-6 * Math.cos(rad)}deg) rotateY(${angle.x}deg) scale(${1 + height * 0.18 - held.x * 0.07})`;
+          }
+          function flip(dir) {
+            turn += dir;
+            button.setAttribute('aria-pressed', turn % 2 !== 0);
+            angle.to(turn * 180);
+            held.to(0);
+          }
+          gesture(button, {
+            down() {
+              drag = { width: button.getBoundingClientRect().width, start: angle.x };
+              angle.set(angle.x);
+              held.to(1);
+            },
+            move(d) {
+              if (drag) angle.set(drag.start + 165 * clamp(d.x / drag.width, -1, 1));
+            },
+            up(d, cancel) {
+              if (!drag) return;
+              const distance = d.x / drag.width;
+              const tap = Math.hypot(d.x, d.y) < drag.width * 0.05;
+              flip(cancel ? 0 : tap ? 1 : Math.abs(distance) > 0.2 ? Math.sign(distance) : 0);
+              drag = null;
+            },
+            tap: () => flip(1),
+          });
+          arrows(button, flip);
+          draw();
+          demo(() => button.click());
+          leave(() => {
+            drag = null;
+            angle.set(turn * 180);
+            held.set(0);
+          });
+        }
+      }
+      // Keep group selection linkable without jumping to a different scroll position.
+      const pill = $('nav i');
+      const slideMotion = motion(() => {
+        const strain = Math.min(0.28, Math.abs(railX.v) * 0.00015);
+        pill.style.transform = `translateX(${railX.x}px) scale(${1 + strain},${1 - strain * 0.65})`;
+      });
+      const railX = slideMotion(0, 525, 31);
+      function placePill(instant = false) {
+        const b = galleryPages[activePage].button;
+        pill.style.width = b.offsetWidth + 'px';
+        if (instant) railX.set(b.offsetLeft);
+        else railX.to(b.offsetLeft);
+      }
+      function switchPage(n, { save = true, instant = false } = {}) {
+        n = wrap(n, pages.length);
+        stopDemo();
+        for (const cancel of cancels) cancel();
+        const from = galleryPages[activePage];
+        if (activePage !== n) from.leaves.forEach((f) => f());
+        const to = galleryPages[n],
+          direction =
+            n === wrap(activePage + 1, pages.length)
+              ? 1
+              : n === wrap(activePage - 1, pages.length)
+                ? -1
+                : Math.sign(n - activePage);
+        activePage = n;
+        gallery.classList.toggle('mosaic', n !== 0);
+        for (const group of galleryPages) {
+          group.button.removeAttribute('aria-current');
+          for (const section of group.items) section.hidden = group !== to;
+        }
+        to.button.setAttribute('aria-current', 'page');
+        placePill(instant);
+        if (n === 0) window.dispatchEvent(new Event('resize'));
+        if (!instant && direction) {
+          to.items.forEach((s, i) =>
+            bounce(
+              s,
+              [
+                { opacity: 0, transform: `translateX(${direction * 9}%) scale(.93,1.03)` },
+                { opacity: 1, transform: 'translateX(0) scale(1.014,.992)', offset: 0.66 },
+                { opacity: 1, transform: 'none' },
+              ],
+              300 + i * 14,
+            ),
+          );
+        }
+        if (save && location.hash !== '#' + to.key) {
+          try {
+            history.replaceState(null, '', '#' + to.key);
+          } catch {
+            location.hash = to.key;
+          }
+        }
+      }
+      for (const [i, group] of galleryPages.entries()) {
+        const b = document.createElement('button');
+        b.dataset.page = group.key;
+        b.textContent = group.title;
+        b.setAttribute('aria-label', `${group.title}，${group.items.length} 个控件`);
+        rail.append(b);
+        group.button = b;
+        b.addEventListener('click', () => switchPage(i));
+        arrows(b, (d) => {
+          switchPage(i + d);
+          galleryPages[activePage].button.focus();
+        });
+      }
+      for (const [i, b] of $$('.turns button').entries()) {
+        b.innerHTML = icon(i ? 'M9 5l7 7-7 7' : 'M15 5l-7 7 7 7', 3.6);
+        b.onclick = () => switchPage(activePage + (i ? 1 : -1));
+      }
+      function openLink() {
+        switchPage(
+          Math.max(
+            0,
+            galleryPages.findIndex((g) => g.key === location.hash.slice(1)),
+          ),
+          { save: false, instant: true },
+        );
+      }
+      window.addEventListener('hashchange', openLink);
+      window.addEventListener('resize', () => placePill(true));
+      openLink();
     </script>
   </body>
 </html>
